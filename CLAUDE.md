@@ -18,7 +18,9 @@ Run locally: `local_analysis/.venv-maia/bin/python run_experiment.py`
 All experiment results in `cognimax_run/`: `run1` `run2` `run3` `run4` `sweep1` `sweep2`
 
 ## Analysis scripts
-`local_analysis/*.py` — one script per study. Outputs in `local_analysis/out/`.
+`local_analysis/analysis/` — re-runnable tools (hypothesis tests, CIs, power analysis).
+`local_analysis/validation/` — engine parameter validation studies (already run).
+All outputs in `local_analysis/out/`.
 Key outputs: `FINDINGS.md`, `EVIDENCE_AUDIT.md`, `RUN3_DESIGN.md`
 
 ## Future experiments

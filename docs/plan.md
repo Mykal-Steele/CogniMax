@@ -1,7 +1,7 @@
 # CogniMax — Project Plan & Documentation
 
 This is the canonical documentation for the CogniMax research project. Read this file first.
-`inst.md` and the PDF proposal are the original brief — **some of their technical claims are wrong** (see "Deviations" below). This file records what is actually true, what was built, and why.
+`docs/INSTRUCTIONS.md` and the PDF proposal are the original brief — **some of their technical claims are wrong** (see "Deviations" below). This file records what is actually true, what was built, and why.
 
 ## 1. What this project is
 
@@ -15,13 +15,13 @@ This is the canonical documentation for the CogniMax research project. Read this
 
 | File | Role |
 |---|---|
-| `plan.md` | This file. Canonical docs. |
-| `CogniMax_Experiment.ipynb` | **The deliverable.** Upload to Google Colab (GPU runtime), run top-to-bottom. Generated — do not hand-edit (see below). |
+| `docs/plan.md` | This file. Canonical docs. |
+| `notebooks/CogniMax_Experiment.ipynb` | **The deliverable.** Upload to Google Colab (GPU runtime), run top-to-bottom. Generated — do not hand-edit (see below). |
 | `build_notebook.py` | **Canonical source of the notebook.** All cells live here as strings. To change the notebook: edit this, run `python build_notebook.py`, which regenerates the ipynb. |
 | `dashboard_template.html` | **Canonical source of the dashboard.** The notebook embeds this template (injected at build time) and fills in run data to produce `dashboard.html`. |
 | `test_local.py` | Stub tests: runs the notebook's pure-logic cells (SCES search, trap classification, game loop, dashboard build) with fake engines, no GPU/network needed. Run `python test_local.py` after any change. |
 | `local_analysis/` | Local verification campaign; see `local_analysis/out/FINDINGS.md`. |
-| `inst.md`, `CogniMax — Research Proposal final.pdf` | Original brief. Historical reference only. |
+| `docs/INSTRUCTIONS.md`, `docs/CogniMax — Research Proposal final.pdf` | Original brief. Historical reference only. |
 
 ## 3. What running the notebook produces (the dataset)
 

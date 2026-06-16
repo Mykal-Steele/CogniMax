@@ -26,7 +26,7 @@ A knob changes from its default ONLY if both gates pass; otherwise keep default 
 
 ## 2. Bands, game counts, baseline
 
-- Bands: 600–2000 every 200 (as in build_notebook.py — 8 bands; plan.md's 5-band list is stale and should be fixed when plan.md is next edited).
+- Bands: 600–2000 every 200 (8 bands — matches build_notebook.py and docs/plan.md).
 - **Game counts: 150/arm at 600 and 800; 100/arm at 1000–2000.** Rationale: per-band tests at 600/800 cannot reach significance for the observed 1–2-move deltas at any feasible n (FINDINGS §1.5); 150 games instead powers the per-move endpoints and the curve trend. Total = 2×(2×150+6×100) = 1800 games, resumable.
 - **Control (user decision, 2026-06-12): full-strength Stockfish at matched depth (`CONTROL_DEPTH = CANDIDATE_DEPTH = 8`) at every band — no Elo-weakened Stockfish anywhere.** Equal search budget, different selection policy: the fair test of "CogniMax beats low-Elo maia faster than an equally-resourced Stockfish, and trap usage decays with Elo". This matches what the current code already does (build_notebook.py:1145); the blend/Skill-0 machinery is run1-era history and study E (blend calibration) is cancelled.
 

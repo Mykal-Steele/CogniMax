@@ -29,34 +29,42 @@ Output artifacts are written to `cognimax_run/<RUN_ID>/`: `results.csv`, `moves.
 CogniMax/
 ├── build_notebook.py          # Canonical source — edit this, not the .ipynb
 ├── build_sweep_notebook.py    # Generates the lambda-sweep variant notebook
-├── build_report.py            # Generates the HTML report from run outputs
-├── CogniMax_Experiment.ipynb  # Generated notebook — upload to Colab to run
-├── CogniMax_Sweep.ipynb       # Generated sweep notebook
 ├── dashboard_template.html    # HTML dashboard template (injected at build time)
-├── generate_charts.py         # Standalone chart generator for run outputs
 ├── run_experiment.py          # Local experiment runner (CPU, for testing)
 ├── test_local.py              # Stub tests (no GPU/network required)
-├── plan.md                    # Canonical project documentation and design decisions
-├── essay.md                   # Research essay / write-up
-├── RESEARCH.md                # Research notes
-├── REPORT.html                # Latest generated HTML report
-├── inst.md                    # Original brief (historical; some claims are wrong — see plan.md §4)
-├── CogniMax — Research Proposal final.pdf  # Original proposal PDF
+├── README.md                  # This file
+├── CLAUDE.md                  # Project guide for Claude Code
+├── RESEARCH.md                # Full research lifecycle — every run, config, finding
+├── REPORT.html                # Visual report with all charts (open in browser)
+│
+├── notebooks/
+│   ├── CogniMax_Experiment.ipynb  # Generated notebook — upload to Colab to run
+│   └── CogniMax_Sweep.ipynb       # Generated sweep notebook
+│
+├── docs/
+│   ├── plan.md                # Codebase map and design decisions
+│   ├── essay.md               # Plain-English research narrative
+│   ├── INSTRUCTIONS.md        # Original brief (historical; some claims stale — see plan.md §4)
+│   ├── build_report2.py       # Report generation script
+│   └── CogniMax — Research Proposal final.pdf
 │
 ├── cognimax_run/
-│   ├── run3/                  # Run 3 outputs (quick mode, 10 games/arm)
-│   └── run4/                  # Run 4 outputs (full run, 100 games/arm)
+│   ├── run1/                  # 5 Elo bands, 100 games/arm (Colab)
+│   ├── run2/                  # 8 Elo bands, 100 games/arm (Colab)
+│   ├── run3/                  # 8 Elo bands, 10 games/arm — quick validation
+│   ├── run4/                  # 8 Elo bands, 100 games/arm — definitive run
+│   ├── sweep1/                # Stage-1 OFAT parameter sweep (Elo 800)
+│   └── sweep2/                # Stage-2 sweep with refined parameters
 │
 ├── local_analysis/            # Local verification campaign (June 2026)
-│   ├── *.py                   # Analysis scripts (A–F studies, decision replay, etc.)
-│   └── out/                   # All analysis outputs: FINDINGS.md, EVIDENCE_AUDIT.md,
+│   ├── analysis/              # Re-runnable analysis tools (hypothesis tests, CIs, etc.)
+│   ├── validation/            # One-time engine parameter validation studies
+│   └── out/                   # All outputs: FINDINGS.md, EVIDENCE_AUDIT.md,
 │                              #   per-study CSVs, markdown reports, RUN3_DESIGN.md
 │
-├── experiments/               # Planned future runs
-│   ├── run5_topup_600_1000/   # Top-up 600 & 1000 Elo to n=600 for significance
-│   ├── run6_adaptive_lambda/  # Elo-scheduled RISK_FACTOR
-│   ├── run7_higher_elo/       # Extend to Elo 2200–2600
-│   └── run8_curated_openings/ # Tactically rich opening suite
-│
-└── sample_run/                # Sample outputs for development/testing
+└── experiments/               # Planned future runs
+    ├── run5_topup_600_1000/   # Top-up 600 & 1000 Elo to n=600 for significance
+    ├── run6_adaptive_lambda/  # Elo-scheduled RISK_FACTOR
+    ├── run7_higher_elo/       # Extend to Elo 2200–2600
+    └── run8_curated_openings/ # Tactically rich opening suite
 ```

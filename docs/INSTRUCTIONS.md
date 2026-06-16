@@ -1,3 +1,7 @@
+> **HISTORICAL DOCUMENT** — This is the original project brief. Some install commands and URLs are stale. For accurate implementation details see `docs/plan.md §4`. Do not follow the install steps here.
+
+---
+
 You will write your code locally using Claude Code to generate the .ipynb file directly, and then you will upload that file to Google Colab to run the actual experiment.Google Colab is required for the execution phase because the maia3 engine needs a GPU to run its neural network predictions efficiently, while Python and Stockfish run on the CPU.  Local Workflow with Claude CodeCreate a new directory on your machine and open Claude Code:Bashmkdir cognimax-experiment
 
 ## Local Workflow with Claude Code
