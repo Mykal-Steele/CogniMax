@@ -1,58 +1,39 @@
-# local_analysis — CPU-side verification campaign (run while sweep2 occupies Colab)
+# local_analysis
 
-Self-contained; touches **nothing** in the main project. Inputs come from
-`~/Downloads/cognimax_results_run2` (read-only) and a private Stockfish copy
-in `local_analysis/stockfish/`. All outputs land in `local_analysis/out/`.
+Analysis scripts for the CogniMax experiment. All results are in `out/`.
+Run any script with: `local_analysis/.venv-maia/bin/python local_analysis/<script>.py`
 
-**Status (2026-06-12):** all run2-based studies done and independently audited;
-study E and R6–R8 blocked on the maia3 install; sweep2 still running on Colab.
-Open items: `out/FINDINGS.md` §6.
+Stockfish is at `local_analysis/stockfish/stockfish-ubuntu-x86-64-avx2`.
 
-## Key documents (single source of truth)
+---
 
-- `out/FINDINGS.md` — consolidated findings (status-tagged) + the preregistered sweep2 predictions (§5).
-- `out/EVIDENCE_AUDIT.md` — one-line verdict per engine constant / claim / design decision.
-- `out/RUN3_DESIGN.md` — run3 configuration decisions, endpoints, execution checklist.
-- `out/verification_pass.md` — independent adversarial audit of the campaign's numbers.
+## Analysis tools — run against any experiment's results
 
-## Scripts → reports
+| Script | What it does | Output |
+|---|---|---|
+| `hypothesis_tests.py` | Tests H1/H2/H3: does CogniMax win faster, and does the advantage change with Elo? | `out/hypothesis_tests.md` |
+| `induced_errors.py` | Checks whether CogniMax causes more opponent blunders than the baseline | `out/induced_errors.md` |
+| `bootstrap_ab.py` | Calculates confidence intervals for win-rate and induced-error differences | `out/bootstrap_ab.md` |
+| `power_analysis.py` | Works out how many games are needed to detect a given effect | `out/power_analysis.md` |
+| `predictor_calibration.py` | Checks how well the engine's blunder predictions match what actually happened | `out/predictor_calibration.md` |
+| `decision_replay.py` | Replays engine decisions from a moves.csv to test parameter changes offline | `out/decision_replay.md` |
+| `verify_pass.py` | Re-derives all headline numbers from scratch as an independent check | `out/verification_pass.md` |
 
-| Script | Study | Output | Status |
-|---|---|---|---|
-| `predictor_calibration.py` | A — reply coverage & blunder calibration | `out/predictor_calibration.md` | done |
-| `power_analysis.py` | B — variance & power | `out/power_analysis.md` | done |
-| `stockfish_studies.py` | C+D — leaf-eval fidelity & candidate-pool coverage | `out/stockfish_studies.md`, `out/stockfish_studies_v2.md` | done (two independent samples) |
-| `blend_calibration.py` | E — 600-Elo blend-baseline calibration | — | **CANCELLED** (2026-06-12 design decision: matched-depth control at every band; no weakened Stockfish) |
-| `induced_errors.py` | F — induced opponent errors | `out/induced_errors.md` | done |
-| `decision_replay.py` | R1/R7a — exact replay of run2 decisions; EV_TIEBREAK / TRAP_MARGIN / PROB_THRESHOLD grids | `out/decision_replay.md` | done |
-| `bootstrap_ab.py` | R2a — cluster-bootstrap CIs for studies A and F | `out/bootstrap_ab.md` | done |
-| `pool_ablation.py` | R3 — MAX_SACRIFICE × ROOT_MULTIPV ablation | `out/pool_ablation.md` | done |
-| `quickeval_fidelity.py` | R4 — QUICK_EVAL_NODES fidelity for the induced-error label | `out/quickeval_fidelity.md` | done |
-| `r5_reconciliation.py` | R5 — sweep1 vs run2 discrepancy | `out/r5_reconciliation.md` | done |
-| `verify_pass.py` | adversarial re-derivation of every headline number | `out/verification_pass.md` | done |
-| `sweep_crosscheck.py` | T3 — scores the preregistered predictions when sweep2 lands | — | waiting on sweep2 |
-| `check_code_cells.py` | utility — notebook code-cell integrity checks | — | utility |
+## Validation studies — engine parameter checks (already run, can re-run)
 
-## One-time setup
+| Script | What it checks | Output |
+|---|---|---|
+| `pool_ablation.py` | How many candidate moves to keep (MAX_SACRIFICE × ROOT_MULTIPV) | `out/pool_ablation.md` |
+| `quickeval_fidelity.py` | Whether the fast 10k-node eval agrees with a deep 200k-node eval | `out/quickeval_fidelity.md` |
+| `stockfish_studies.py` | Leaf-eval stability and candidate pool coverage at different node budgets | `out/stockfish_studies_v2.md` |
+| `risk_factor_study.py` | Validates that the λ (lambda) dial controls risk the way the math says it should | `out/risk_factor_study.md` |
+| `trap_threshold_experiment.py` | Tests whether RISK_FACTOR acts like a blunder-probability threshold on real positions | `out/trap_threshold_experiment.md` |
 
-Stockfish (same release the notebook uses):
+---
 
-```sh
-curl -sL -o local_analysis/sf.tar https://github.com/official-stockfish/Stockfish/releases/latest/download/stockfish-ubuntu-x86-64-avx2.tar
-tar -xf local_analysis/sf.tar -C local_analysis/
-```
+## Key findings documents
 
-maia3 CPU venv (only for study E and R6–R8; ~2 GB torch download):
-
-```sh
-python3 -m venv local_analysis/.venv-maia
-local_analysis/.venv-maia/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu
-local_analysis/.venv-maia/bin/pip install git+https://github.com/CSSLab/maia3.git pandas python-chess
-```
-
-## Run
-
-```sh
-.venv/bin/python local_analysis/<script>.py     # any study above; C+D ~5-10 min on 14 cores
-local_analysis/.venv-maia/bin/python local_analysis/blend_calibration.py   # E, ~1-2 h CPU, resumable (once maia3 installs)
-```
+- `out/FINDINGS.md` — every finding, tagged verified/provisional/refuted
+- `out/EVIDENCE_AUDIT.md` — verdict on each engine constant and design claim
+- `out/RUN3_DESIGN.md` — how run3 config was decided from the evidence
+- `out/verification_pass.md` — independent numeric re-derivation
