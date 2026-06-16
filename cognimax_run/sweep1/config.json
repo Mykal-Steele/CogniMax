@@ -1,0 +1,57 @@
+{
+  "sweep_elo": 800,
+  "games_per_arm": 10,
+  "grid": {
+    "MAX_SACRIFICE": [
+      0.1,
+      0.2,
+      0.25
+    ],
+    "EV_TIEBREAK_MAX": [
+      0.02,
+      0.06
+    ],
+    "K_ROOT": [
+      4.0,
+      6.0,
+      10.0
+    ],
+    "PROB_THRESHOLD": [
+      0.01,
+      0.05
+    ],
+    "K_INNER": [
+      1.0,
+      3.0
+    ],
+    "LEAF_NODES": [
+      10000.0
+    ],
+    "DEPTH_LIMIT": [
+      5.0
+    ]
+  },
+  "defaults": {
+    "MAX_SACRIFICE": 0.15,
+    "EV_TIEBREAK_MAX": 0.04,
+    "K_ROOT": 8.0,
+    "PROB_THRESHOLD": 0.02,
+    "K_INNER": 2.0,
+    "LEAF_NODES": 20000.0,
+    "DEPTH_LIMIT": 3.0
+  },
+  "prob_threshold": 0.02,
+  "depth_limit": 3,
+  "k_root": 8,
+  "root_multipv": 12,
+  "max_sacrifice": 0.15,
+  "ev_tiebreak_max": 0.04,
+  "ev_tiebreak_min": 0.01,
+  "k_inner": 2,
+  "leaf_nodes": 20000,
+  "candidate_depth": 8,
+  "maia_model": "maia3-5m",
+  "temperature": 1.0,
+  "seed": 42,
+  "config_hash": "9db725277e"
+}

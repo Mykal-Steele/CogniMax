@@ -7,9 +7,9 @@ __pycache__/
 .venv/
 local_analysis/.venv-maia/
 
-# Stockfish source (large, not needed in repo)
+# Stockfish binary (large)
+local_analysis/stockfish/stockfish-ubuntu-x86-64-avx2
 local_analysis/stockfish/src/
-stockfish/
 
 # Log files
 *.log
@@ -18,9 +18,13 @@ cognimax_run/logs/
 # Large archives
 *.zip
 
-# Large move logs (>50 MB)
-cognimax_run/run4/moves.csv
+# Large move logs (>50 MB each)
+cognimax_run/run1/moves.csv
+cognimax_run/run2/moves.csv
 cognimax_run/run3/moves.csv
+cognimax_run/run4/moves.csv
+cognimax_run/sweep1/moves.csv
+cognimax_run/sweep2/moves.csv
 
 # Explicitly NOT ignored (kept in repo):
 # All .py files

@@ -1,0 +1,150 @@
+[Event "CogniMax SCES Experiment"]
+[Site "Google Colab"]
+[Date "2026.06.11"]
+[Round "000"]
+[White "CogniMax-SCES"]
+[Black "maia3-800"]
+[Result "1-0"]
+[GameId "cm_PROB_THRESHOLD_0.01_e800_g000"]
+[OpponentElo "800"]
+[Phase "cm_PROB_THRESHOLD_0.01"]
+[Termination "checkmate"]
+[ConfigHash "9db725277e"]
+
+1. Nf3 { [%eval 0.01] trap_rejected(a3) ev_trap=0.4878 ev_safe=0.5957 } 1... b6 { [%eval 0.48] } 2. e4 { [%eval 0.55] trap_rejected(d4) ev_trap=0.5816 ev_safe=0.6678 } 2... Bb7 { [%eval 0.56] } 3. Nc3 { [%eval 0.6] trap_rejected(Bc4) ev_trap=0.6796 ev_safe=0.7351 } 3... g6 { [%eval 0.99] } 4. h4 { [%eval 1.1] trap_rejected(e5) ev_trap=0.7031 ev_safe=0.7465 } 4... h5 { [%eval 1.2] } 5. Bc4 { [%eval 1.17] trap_rejected(e5) ev_trap=0.8828 ev_safe=0.8871 } 5... Ba6 { [%eval 1.39] } 6. Qe2 { [%eval 1.28] trap_rejected(Bd5) ev_trap=0.8834 ev_safe=0.9508 } 6... b5 { [%eval 2.01] } 7. Bxb5 { [%eval 2.1] } 7... Bxb5 { [%eval 1.94] } 8. Qxb5 { [%eval 2.11] } 8... c6 { [%eval 4.14] } 9. Qb7 { [%eval 4.31] } 9... e6 { [%eval 4.44] } 10. b4 { [%eval 4.45] } 10... Bd6 { [%eval 4.98] } 11. b5 { [%eval 4.61] } 11... Qb6 { [%eval 4.96] } 12. Qxa8 { [%eval 4.89] } 12... Nf6 { [%eval 5.28] } 13. e5 { [%eval 4.7] } 13... Qd4 { [%eval 8.74] } 14. exd6 { [%eval 7.47] } 14... Qe5+ { [%eval 9.71] } 15. Nxe5 { [%eval 9.81] } 15... O-O { [%eval 9.9] } 16. Qb7 { [%eval 9.57] } 16... Ng4 { [%eval 9.49] } 17. Bb2 { [%eval 9.09] } 17... Nxe5 { [%eval 9.34] } 18. Ne4 { [%eval 9.41] } 18... cxb5 { [%eval 10.9] } 19. Nf6+ { [%eval 11.52] } 19... Kg7 { [%eval 11.49] } 20. f4 { [%eval 10.6] } 20... Nbc6 { [%eval 10.84] } 21. Ne8+ { [%eval 9.6] } 21... Rxe8 { [%eval 9.08] } 22. Rf1 { [%eval 8.93] } 22... f5 { [%eval 10.44] } 23. Rb1 { [%eval 9.5] } 23... Kh7 { [%eval 9.98] } 24. Bxe5 { [%eval 10.41] } 24... Rb8 { [%eval 999.97] } 25. Qxd7+ { [%eval 999.98] forced_mate } 25... Kh6 { [%eval 999.99] } 26. Qg7# { [%eval 99.0] forced_mate } 1-0
+
+[Event "CogniMax SCES Experiment"]
+[Site "Google Colab"]
+[Date "2026.06.11"]
+[Round "001"]
+[White "maia3-800"]
+[Black "CogniMax-SCES"]
+[Result "0-1"]
+[GameId "cm_PROB_THRESHOLD_0.01_e800_g001"]
+[OpponentElo "800"]
+[Phase "cm_PROB_THRESHOLD_0.01"]
+[Termination "checkmate"]
+[ConfigHash "9db725277e"]
+
+1. e4 { [%eval 0.51] } 1... c6 { [%eval 0.5] trap_rejected(d5) ev_trap=0.4884 ev_safe=0.4729 } 2. Nc3 { [%eval 0.27] } 2... d5 { [%eval 0.3] trap_rejected(e5) ev_trap=0.4188 ev_safe=0.4952 } 3. Nxd5 { [%eval -3.29] } 3... cxd5 { [%eval -3.0] } 4. Qe2 { [%eval -4.11] } 4... dxe4 { [%eval -4.14] } 5. Qe3 { [%eval -4.96] } 5... Qb6 { [%eval -4.0] } 6. Qxe4 { [%eval -4.0] } 6... Nf6 { [%eval -4.04] } 7. Qe5 { [%eval -4.68] } 7... Bd7 { [%eval -4.35] } 8. a4 { [%eval -4.74] } 8... Qd8 { [%eval -3.93] } 9. Bb5 { [%eval -4.41] } 9... h6 { [%eval -3.9] } 10. b3 { [%eval -4.28] } 10... Qb6 { [%eval -3.75] } 11. d4 { [%eval -4.39] } 11... Nc6 { [%eval -4.36] } 12. d5 { [%eval -7.44] } 12... Qxb5 { [%eval -5.63] } 13. axb5 { [%eval -5.86] } 13... Nxe5 { [%eval -5.83] } 14. c4 { [%eval -6.72] } 14... e6 { [%eval -6.42] } 15. Bf4 { [%eval -7.87] } 15... Ng6 { [%eval -6.53] } 16. dxe6 { [%eval -6.45] } 16... Bxe6 { [%eval -6.38] } 17. b6 { [%eval -7.97] } 17... Ba3 { [%eval -5.28] } 18. Rxa3 { [%eval -5.43] } 18... Ke7 { [%eval -3.93] } 19. Bc7 { [%eval -4.59] } 19... axb6 { [%eval -4.64] } 20. Rxa8 { [%eval -4.85] } 20... Rxa8 { [%eval -4.89] } 21. Bxb6 { [%eval -4.85] } 21... Ra1+ { [%eval -5.04] } 22. Kd2 { [%eval -5.02] } 22... Kd7 { [%eval -4.92] } 23. Kc2 { [%eval -5.21] } 23... h5 { [%eval -4.86] } 24. Bd4 { [%eval -5.23] } 24... Bf5+ { [%eval -5.38] } 25. Kc3 { [%eval -5.35] } 25... Nf4 { [%eval -5.24] } 26. b4 { [%eval -6.17] } 26... Rd1 { [%eval -6.08] } 27. Be3 { [%eval -6.76] } 27... Nd3 { [%eval -6.04] } 28. b5 { [%eval -6.86] } 28... Ng4 { [%eval -6.07] } 29. Kc2 { [%eval -8.27] } 29... Ndxf2+ { [%eval -8.38] } 30. Kb3 { [%eval -8.31] } 30... Bd3 { [%eval -6.97] } 31. Bxf2 { [%eval -7.19] } 31... Nxf2 { [%eval -7.13] } 32. Nf3 { [%eval -7.38] } 32... Rxh1 { [%eval -7.46] } 33. Ne5+ { [%eval -7.4] } 33... Ke7 { [%eval -7.41] } 34. Nxd3 { [%eval -7.69] } 34... Rd1 { [%eval -3.68] } 35. Nxf2 { [%eval -3.93] } 35... Rb1+ { [%eval -3.9] } 36. Ka4 { [%eval -4.05] } 36... b6 { [%eval -4.44] } 37. Nd3 { [%eval -4.58] } 37... Kd6 { [%eval -4.69] } 38. c5+ { [%eval -5.57] } 38... Kd5 { [%eval -3.69] } 39. cxb6 { [%eval -7.25] } 39... Kc4 { [%eval -7.67] } 40. Ne5+ { [%eval -999.88] } 40... Kc3 { [%eval -999.89] forced_mate } 41. b7 { [%eval -999.99] } 41... Ra1# { [%eval -99.0] forced_mate } 0-1
+
+[Event "CogniMax SCES Experiment"]
+[Site "Google Colab"]
+[Date "2026.06.11"]
+[Round "002"]
+[White "CogniMax-SCES"]
+[Black "maia3-800"]
+[Result "1-0"]
+[GameId "cm_PROB_THRESHOLD_0.01_e800_g002"]
+[OpponentElo "800"]
+[Phase "cm_PROB_THRESHOLD_0.01"]
+[Termination "checkmate"]
+[ConfigHash "9db725277e"]
+
+1. e4 { [%eval 0.35] trap_rejected(Nc3) ev_trap=0.532 ev_safe=0.576 } 1... e5 { [%eval 0.43] } 2. Nf3 { [%eval 0.27] trap_rejected(Ne2) ev_trap=0.5303 ev_safe=0.6817 } 2... Bd6 { [%eval 0.92] } 3. d4 { [%eval 0.98] trap_rejected(Be2) ev_trap=0.7679 ev_safe=0.7736 } 3... b6 { [%eval 2.87] } 4. Bc4 { [%eval 1.72] } 4... Ba6 { [%eval 2.71] } 5. Nxe5 { [%eval 1.89] } 5... Bxc4 { [%eval 2.71] } 6. Nxc4 { [%eval 2.97] } 6... Nc6 { [%eval 3.28] } 7. a3 { [%eval 2.89] } 7... Nf6 { [%eval 4.86] } 8. e5 { [%eval 4.71] } 8... Nd5 { [%eval 4.6] } 9. exd6 { [%eval 4.96] } 9... Qh4 { [%eval 4.79] } 10. dxc7 { [%eval 4.68] } 10... Nxc7 { [%eval 5.31] } 11. Qd3 { [%eval 4.14] } 11... Nxd4 { [%eval 5.58] } 12. Nd6+ { [%eval 5.66] } 12... Ke7 { [%eval 6.28] } 13. Nc3 { [%eval 4.91] } 13... Kxd6 { [%eval 4.8] } 14. g3 { [%eval 5.03] } 14... Qg4 { [%eval 6.12] } 15. Ne4+ { [%eval 4.54] } 15... Kd5 { [%eval 4.55] } 16. c4+ { [%eval 4.78] } 16... Ke5 { [%eval 7.18] } 17. Bf4+ { [%eval 7.25] } 17... Kf5 { [%eval 7.27] } 18. Nc3+ { [%eval 7.17] } 18... Kf6 { [%eval 7.21] } 19. Qxd4+ { [%eval 7.27] } 19... Kg6 { [%eval 7.29] } 20. O-O { [%eval 5.43] } 20... Ne6 { [%eval 5.42] } 21. Qe3 { [%eval 4.94] } 21... Nxf4 { [%eval 5.02] } 22. Rad1 { [%eval 3.5] } 22... Ne2+ { [%eval 6.34] } 23. Qxe2 { [%eval 5.46] } 23... Qh3 { [%eval 7.15] } 24. Nd5 { [%eval 7.11] } 24... Rac8 { [%eval 9.58] } 25. Nf4+ { [%eval 9.73] } 25... Kf5 { [%eval 999.98] } 26. Rd5+ { [%eval 999.99] forced_mate } 26... Kf6 { [%eval 999.99] } 27. Qe5# { [%eval 99.0] forced_mate } 1-0
+
+[Event "CogniMax SCES Experiment"]
+[Site "Google Colab"]
+[Date "2026.06.11"]
+[Round "003"]
+[White "maia3-800"]
+[Black "CogniMax-SCES"]
+[Result "0-1"]
+[GameId "cm_PROB_THRESHOLD_0.01_e800_g003"]
+[OpponentElo "800"]
+[Phase "cm_PROB_THRESHOLD_0.01"]
+[Termination "checkmate"]
+[ConfigHash "9db725277e"]
+
+1. e3 { [%eval 0.32] } 1... d5 { [%eval 0.23] } 2. c3 { [%eval -0.39] } 2... e5 { [%eval -0.28] } 3. g3 { [%eval -1.1] } 3... Nc6 { [%eval -1.06] trap_played ev=0.8899 blunder_p=0.8683 plan: if Bg2? (p=22%) then 4...h5 5. h4 Nf6 6. d3 } 4. Bg2 { [%eval -1.2] } 4... Nf6 { [%eval -1.01] trap_played ev=0.9072 blunder_p=0.9679 plan: if d4? (p=32%) then 5...h5 6. h4 Bd6 7. Ne2 } 5. Nf3 { [%eval -2.51] } 5... e4 { [%eval -2.39] } 6. Ne5 { [%eval -5.54] } 6... Nxe5 { [%eval -5.62] } 7. O-O { [%eval -5.49] } 7... c6 { [%eval -5.04] } 8. d4 { [%eval -5.08] } 8... Bg4 { [%eval -4.92] } 9. Qa4 { [%eval -6.07] } 9... Nd3 { [%eval -4.64] } 10. Bd2 { [%eval -5.34] } 10... Be7 { [%eval -4.89] } 11. f4 { [%eval -5.72] } 11... Qd7 { [%eval -5.89] } 12. Na3 { [%eval -6.43] } 12... h5 { [%eval -5.89] } 13. h3 { [%eval -6.9] } 13... Bf5 { [%eval -6.36] } 14. c4 { [%eval -6.15] } 14... Rh6 { [%eval -5.7] } 15. g4 { [%eval -6.55] } 15... Nxg4 { [%eval -4.8] } 16. hxg4 { [%eval -4.75] } 16... hxg4 { [%eval -4.5] } 17. Rac1 { [%eval -4.61] } 17... Nxc1 { [%eval -4.74] } 18. Bxc1 { [%eval -5.24] } 18... Rc8 { [%eval -5.44] } 19. cxd5 { [%eval -5.49] } 19... g3 { [%eval -5.18] } 20. Qxa7 { [%eval -6.21] } 20... cxd5 { [%eval -6.91] } 21. Nc2 { [%eval -7.94] } 21... Bh3 { [%eval -7.44] } 22. f5 { [%eval -7.95] } 22... Kf8 { [%eval -6.3] } 23. f6 { [%eval -7.62] } 23... Bb4 { [%eval -7.36] } 24. Nxb4 { [%eval -999.95] } 24... Bxg2 { [%eval -999.96] forced_mate } 25. Kxg2 { [%eval -999.98] } 25... Qh3+ { [%eval -999.99] forced_mate } 26. Kg1 { [%eval -999.99] } 26... Qh2# { [%eval -99.0] forced_mate } 0-1
+
+[Event "CogniMax SCES Experiment"]
+[Site "Google Colab"]
+[Date "2026.06.11"]
+[Round "004"]
+[White "CogniMax-SCES"]
+[Black "maia3-800"]
+[Result "1-0"]
+[GameId "cm_PROB_THRESHOLD_0.01_e800_g004"]
+[OpponentElo "800"]
+[Phase "cm_PROB_THRESHOLD_0.01"]
+[Termination "checkmate"]
+[ConfigHash "9db725277e"]
+
+1. e4 { [%eval 0.14] trap_rejected(a4) ev_trap=0.4588 ev_safe=0.5625 } 1... e6 { [%eval 0.21] } 2. d4 { [%eval 0.28] trap_rejected(a3) ev_trap=0.6061 ev_safe=0.6738 } 2... b6 { [%eval 0.71] } 3. Nc3 { [%eval 0.76] trap_rejected(Bf4) ev_trap=0.6411 ev_safe=0.7021 } 3... Bd6 { [%eval 1.44] } 4. Qg4 { [%eval 1.49] trap_rejected(h4) ev_trap=0.9324 ev_safe=0.9812 } 4... c5 { [%eval 3.07] } 5. e5 { [%eval 1.95] } 5... Bc7 { [%eval 5.99] } 6. Nf3 { [%eval 2.3] } 6... Nc6 { [%eval 5.43] } 7. Qxg7 { [%eval 5.81] } 7... d6 { [%eval 6.29] } 8. Bd2 { [%eval 5.73] } 8... Nf6 { [%eval 7.34] } 9. dxc5 { [%eval 4.86] } 9... Rf8 { [%eval 6.78] } 10. Qxf6 { [%eval 5.26] } 10... Qxf6 { [%eval 5.15] } 11. exf6 { [%eval 5.12] } 11... bxc5 { [%eval 5.18] } 12. a3 { [%eval 4.89] } 12... e5 { [%eval 5.1] } 13. Nd5 { [%eval 4.91] } 13... Be6 { [%eval 7.13] } 14. Nxc7+ { [%eval 7.21] } 14... Kd7 { [%eval 6.99] } 15. Nxa8 { [%eval 7.28] } 15... Rxa8 { [%eval 6.96] } 16. Rg1 { [%eval 7.06] } 16... Re8 { [%eval 7.29] } 17. Rc1 { [%eval 7.01] } 17... e4 { [%eval 7.25] } 18. h3 { [%eval 5.42] } 18... exf3 { [%eval 5.26] } 19. g4 { [%eval 5.04] } 19... Bc4+ { [%eval 5.47] } 20. Be3 { [%eval 5.75] } 20... Bxf1 { [%eval 5.71] } 21. Kxf1 { [%eval 5.97] } 21... Re6 { [%eval 5.87] } 22. Rg3 { [%eval 6.1] } 22... Ne5 { [%eval 5.93] } 23. g5 { [%eval 5.99] } 23... Ng6 { [%eval 6.36] } 24. c3 { [%eval 5.9] } 24... Nh4 { [%eval 5.83] } 25. b4 { [%eval 6.01] } 25... Re5 { [%eval 5.96] } 26. Ra1 { [%eval 5.73] } 26... Rxg5 { [%eval 8.31] } 27. Bxg5 { [%eval 8.28] } 27... cxb4 { [%eval 8.45] } 28. axb4 { [%eval 8.44] } 28... h6 { [%eval 9.31] } 29. Bxh6 { [%eval 8.12] } 29... Nf5 { [%eval 8.04] } 30. Bg7 { [%eval 7.7] } 30... Ke6 { [%eval 8.7] } 31. Bf8 { [%eval 7.56] } 31... Kxf6 { [%eval 7.95] } 32. Rxf3 { [%eval 8.25] } 32... d5 { [%eval 8.18] } 33. Ke2 { [%eval 8.37] } 33... d4 { [%eval 9.0] } 34. cxd4 { [%eval 9.65] } 34... Kg6 { [%eval 9.65] } 35. Rg1+ { [%eval 14.84] } 35... Kf6 { [%eval 11.38] } 36. Kd1 { [%eval 999.87] } 36... a5 { [%eval 999.91] } 37. bxa5 { [%eval 999.92] forced_mate } 37... Ke6 { [%eval 999.92] } 38. Re1+ { [%eval 999.93] forced_mate } 38... Kf6 { [%eval 999.95] } 39. Re5 { [%eval 999.96] forced_mate } 39... Kg5 { [%eval 999.96] } 40. Rexf5+ { [%eval 999.97] forced_mate } 40... Kg6 { [%eval 999.97] } 41. Rxf7 { [%eval 999.98] forced_mate } 41... Kg5 { [%eval 999.98] } 42. Rg3+ { [%eval 999.99] forced_mate } 42... Kh4 { [%eval 999.99] } 43. Rh7# { [%eval 99.0] forced_mate } 1-0
+
+[Event "CogniMax SCES Experiment"]
+[Site "Google Colab"]
+[Date "2026.06.11"]
+[Round "005"]
+[White "maia3-800"]
+[Black "CogniMax-SCES"]
+[Result "0-1"]
+[GameId "cm_PROB_THRESHOLD_0.01_e800_g005"]
+[OpponentElo "800"]
+[Phase "cm_PROB_THRESHOLD_0.01"]
+[Termination "checkmate"]
+[ConfigHash "9db725277e"]
+
+1. e4 { [%eval 0.54] } 1... Nf6 { [%eval 0.68] trap_played ev=0.5199 blunder_p=0.7692 plan: if Nc3? (p=28%) then 2...e5 3. Nf3 Bb4 4. Nxe5 } 2. f3 { [%eval -0.77] } 2... e5 { [%eval -0.67] trap_rejected(c5) ev_trap=0.6228 ev_safe=0.8141 } 3. Bb5 { [%eval -1.3] } 3... c6 { [%eval -1.42] } 4. Bc4 { [%eval -1.7] } 4... d5 { [%eval -1.68] trap_rejected(a5) ev_trap=0.9561 ev_safe=0.9772 } 5. exd5 { [%eval -1.73] } 5... cxd5 { [%eval -1.84] } 6. Bb5+ { [%eval -1.69] } 6... Nc6 { [%eval -1.93] } 7. Qe2 { [%eval -2.54] } 7... Bd6 { [%eval -2.36] } 8. Bxc6+ { [%eval -2.35] } 8... bxc6 { [%eval -2.73] } 9. d4 { [%eval -4.21] } 9... O-O { [%eval -4.36] } 10. dxe5 { [%eval -4.19] } 10... Bxe5 { [%eval -4.8] } 11. Qxe5 { [%eval -4.81] } 11... Re8 { [%eval -4.47] } 12. Qxe8+ { [%eval -4.7] } 12... Qxe8+ { [%eval -4.85] } 13. Ne2 { [%eval -4.72] } 13... h6 { [%eval -4.29] } 14. Nc3 { [%eval -4.8] } 14... d4 { [%eval -4.86] } 15. Ne4 { [%eval -5.01] } 15... Ba6 { [%eval -4.62] } 16. Nxf6+ { [%eval -4.84] } 16... gxf6 { [%eval -4.9] } 17. Bd2 { [%eval -999.99] } 17... Qxe2# { [%eval -99.0] forced_mate } 0-1
+
+[Event "CogniMax SCES Experiment"]
+[Site "Google Colab"]
+[Date "2026.06.11"]
+[Round "006"]
+[White "CogniMax-SCES"]
+[Black "maia3-800"]
+[Result "1-0"]
+[GameId "cm_PROB_THRESHOLD_0.01_e800_g006"]
+[OpponentElo "800"]
+[Phase "cm_PROB_THRESHOLD_0.01"]
+[Termination "checkmate"]
+[ConfigHash "9db725277e"]
+
+1. Nf3 { [%eval 0.25] trap_rejected(a3) ev_trap=0.5001 ev_safe=0.5594 } 1... Nc6 { [%eval 0.54] } 2. d4 { [%eval 0.58] trap_rejected(c4) ev_trap=0.6139 ev_safe=0.691 } 2... e5 { [%eval 1.07] } 3. d5 { [%eval 1.43] trap_rejected(Nxe5) ev_trap=0.8667 ev_safe=0.9274 } 3... Nb4 { [%eval 1.85] } 4. Nxe5 { [%eval 1.47] } 4... Bc5 { [%eval 2.16] } 5. a3 { [%eval 2.07] } 5... Nxd5 { [%eval 4.65] } 6. Qxd5 { [%eval 4.48] } 6... Nh6 { [%eval 5.67] } 7. e3 { [%eval 4.32] } 7... c6 { [%eval 5.51] } 8. Qd2 { [%eval 3.39] } 8... Bd6 { [%eval 6.01] } 9. Nc4 { [%eval 4.96] } 9... O-O { [%eval 6.58] } 10. Qxd6 { [%eval 4.86] } 10... b5 { [%eval 5.6] } 11. Ncd2 { [%eval 5.55] } 11... Nf5 { [%eval 5.55] } 12. Qf4 { [%eval 5.53] } 12... Qf6 { [%eval 6.39] } 13. Be2 { [%eval 5.57] } 13... g5 { [%eval 6.94] } 14. Qe4 { [%eval 5.24] } 14... Re8 { [%eval 8.69] } 15. Qxe8+ { [%eval 8.48] } 15... Kg7 { [%eval 8.6] } 16. a4 { [%eval 7.5] } 16... Ne7 { [%eval 8.52] } 17. h4 { [%eval 8.01] } 17... Bb7 { [%eval 9.1] } 18. Qxd7 { [%eval 8.79] } 18... Bc8 { [%eval 9.14] } 19. hxg5 { [%eval 8.95] } 19... Qxg5 { [%eval 8.97] } 20. Qd3 { [%eval 8.95] } 20... Qxg2 { [%eval 9.26] } 21. Qxh7+ { [%eval 9.28] } 21... Kf6 { [%eval 9.89] } 22. Bf3 { [%eval 9.98] } 22... Qxh1+ { [%eval 9.93] } 23. Qxh1 { [%eval 10.08] } 23... bxa4 { [%eval 10.45] } 24. Qh8+ { [%eval 10.68] } 24... Ke6 { [%eval 10.76] } 25. Qh2 { [%eval 10.4] } 25... a6 { [%eval 10.77] } 26. Rxa4 { [%eval 11.41] } 26... a5 { [%eval 999.93] } 27. Re4+ { [%eval 999.94] forced_mate } 27... Kd7 { [%eval 999.94] } 28. Qe5 { [%eval 999.95] forced_mate } 28... Ba6 { [%eval 999.95] } 29. Qxe7+ { [%eval 999.96] forced_mate } 29... Kc8 { [%eval 999.96] } 30. Qe8+ { [%eval 999.97] forced_mate } 30... Kc7 { [%eval 999.97] } 31. Re7+ { [%eval 999.98] forced_mate } 31... Kb6 { [%eval 999.99] } 32. Qxc6# { [%eval 99.0] forced_mate } 1-0
+
+[Event "CogniMax SCES Experiment"]
+[Site "Google Colab"]
+[Date "2026.06.11"]
+[Round "007"]
+[White "maia3-800"]
+[Black "CogniMax-SCES"]
+[Result "0-1"]
+[GameId "cm_PROB_THRESHOLD_0.01_e800_g007"]
+[OpponentElo "800"]
+[Phase "cm_PROB_THRESHOLD_0.01"]
+[Termination "checkmate"]
+[ConfigHash "9db725277e"]
+
+1. e4 { [%eval 0.51] } 1... c5 { [%eval 0.48] trap_rejected(Nc6) ev_trap=0.4691 ev_safe=0.4696 } 2. Bc4 { [%eval 0.13] } 2... Nc6 { [%eval 0.25] trap_rejected(h5) ev_trap=0.4951 ev_safe=0.5379 } 3. Nf3 { [%eval 0.22] } 3... Nf6 { [%eval 0.29] trap_rejected(e5) ev_trap=0.5344 ev_safe=0.5514 } 4. Ng5 { [%eval -1.15] } 4... e6 { [%eval -0.99] } 5. Nxf7 { [%eval -3.37] } 5... Kxf7 { [%eval -3.4] } 6. Qe2 { [%eval -4.77] } 6... b5 { [%eval -4.02] } 7. Bxb5 { [%eval -4.19] } 7... Nd4 { [%eval -4.19] } 8. Qh5+ { [%eval -7.64] } 8... g6 { [%eval -4.23] } 9. Qh3 { [%eval -4.66] } 9... Nxe4 { [%eval -4.28] } 10. O-O { [%eval -4.46] } 10... Be7 { [%eval -4.11] } 11. Bc4 { [%eval -4.53] } 11... Kg7 { [%eval -4.03] } 12. d3 { [%eval -4.47] } 12... Ng5 { [%eval -4.6] } 13. Qg3 { [%eval -5.88] } 13... Ne2+ { [%eval -5.83] } 14. Kh1 { [%eval -5.83] } 14... Kg8 { [%eval -3.54] } 15. b4 { [%eval -5.21] } 15... Bb7 { [%eval -3.32] } 16. Qh4 { [%eval -4.5] } 16... Nf7 { [%eval -4.38] } 17. Qg4 { [%eval -4.58] } 17... Nd4 { [%eval -3.03] } 18. bxc5 { [%eval -3.14] } 18... Nf5 { [%eval -3.06] } 19. Nc3 { [%eval -3.29] } 19... Bxc5 { [%eval -3.2] } 20. Bf4 { [%eval -3.88] } 20... d5 { [%eval -3.69] } 21. Bb3 { [%eval -3.65] } 21... Rc8 { [%eval -3.52] } 22. Nb5 { [%eval -3.97] } 22... Qf6 { [%eval -3.76] } 23. Nxa7 { [%eval -4.89] } 23... Bxa7 { [%eval -5.02] } 24. Qg5 { [%eval -7.59] } 24... Qg7 { [%eval -5.15] } 25. Qh4 { [%eval -7.47] } 25... Qxa1 { [%eval -6.9] } 26. g3 { [%eval -999.99] } 26... Qxf1# { [%eval -99.0] forced_mate } 0-1
+
+[Event "CogniMax SCES Experiment"]
+[Site "Google Colab"]
+[Date "2026.06.11"]
+[Round "008"]
+[White "CogniMax-SCES"]
+[Black "maia3-800"]
+[Result "1-0"]
+[GameId "cm_PROB_THRESHOLD_0.01_e800_g008"]
+[OpponentElo "800"]
+[Phase "cm_PROB_THRESHOLD_0.01"]
+[Termination "checkmate"]
+[ConfigHash "9db725277e"]
+
+1. Nf3 { [%eval 0.37] trap_rejected(a3) ev_trap=0.5144 ev_safe=0.6217 } 1... e5 { [%eval 1.39] } 2. Nxe5 { [%eval 1.42] } 2... Qh4 { [%eval 2.25] } 3. Nc3 { [%eval 2.26] } 3... Nc6 { [%eval 2.5] } 4. Nf3 { [%eval 2.3] } 4... Qg4 { [%eval 2.51] } 5. Nd5 { [%eval 2.15] } 5... Nd4 { [%eval 4.66] } 6. h3 { [%eval 4.03] } 6... Qe6 { [%eval 6.88] } 7. Nxc7+ { [%eval 6.98] } 7... Ke7 { [%eval 7.04] } 8. b3 { [%eval 4.21] } 8... Qf6 { [%eval 6.32] } 9. Nd5+ { [%eval 6.33] } 9... Ke6 { [%eval 7.27] } 10. Nc3 { [%eval 3.98] } 10... g5 { [%eval 5.76] } 11. Bb2 { [%eval 5.26] } 11... h5 { [%eval 6.31] } 12. Na4 { [%eval 6.34] } 12... g4 { [%eval 7.15] } 13. Bxd4 { [%eval 6.99] } 13... Qe7 { [%eval 7.97] } 14. hxg4 { [%eval 7.55] } 14... hxg4 { [%eval 8.01] } 15. Rxh8 { [%eval 8.32] } 15... gxf3 { [%eval 8.29] } 16. Rxg8 { [%eval 8.47] } 16... Bh6 { [%eval 9.8] } 17. Nc3 { [%eval 8.91] } 17... Bxd2+ { [%eval 10.67] } 18. Qxd2 { [%eval 11.19] } 18... Qh4 { [%eval 999.97] } 19. Qe3+ { [%eval 999.98] forced_mate } 19... Kf5 { [%eval 999.99] } 20. Qe5# { [%eval 99.0] forced_mate } 1-0
+
+[Event "CogniMax SCES Experiment"]
+[Site "Google Colab"]
+[Date "2026.06.11"]
+[Round "009"]
+[White "maia3-800"]
+[Black "CogniMax-SCES"]
+[Result "0-1"]
+[GameId "cm_PROB_THRESHOLD_0.01_e800_g009"]
+[OpponentElo "800"]
+[Phase "cm_PROB_THRESHOLD_0.01"]
+[Termination "checkmate"]
+[ConfigHash "9db725277e"]
+
+1. e4 { [%eval 0.47] } 1... c5 { [%eval 0.55] trap_rejected(d5) ev_trap=0.4771 ev_safe=0.4792 } 2. Nf3 { [%eval 0.5] } 2... d6 { [%eval 0.49] trap_rejected(Qc7) ev_trap=0.3818 ev_safe=0.4614 } 3. Be2 { [%eval 0.08] } 3... Nf6 { [%eval 0.3] trap_rejected(g6) ev_trap=0.4724 ev_safe=0.5272 } 4. Nc3 { [%eval 0.26] } 4... e5 { [%eval 0.28] trap_rejected(e6) ev_trap=0.4737 ev_safe=0.5007 } 5. O-O { [%eval 0.27] } 5... Nc6 { [%eval 0.25] trap_rejected(Bg4) ev_trap=0.4717 ev_safe=0.5179 } 6. d3 { [%eval 0.03] } 6... Be7 { [%eval 0.05] trap_rejected(Rb8) ev_trap=0.4975 ev_safe=0.5383 } 7. a3 { [%eval -0.06] } 7... Be6 { [%eval 0.1] trap_rejected(Qb6) ev_trap=0.5203 ev_safe=0.5827 } 8. b4 { [%eval -0.35] } 8... a6 { [%eval -0.33] trap_rejected(Nd7) ev_trap=0.543 ev_safe=0.5978 } 9. Qd2 { [%eval -0.59] } 9... O-O { [%eval -0.73] trap_rejected(Qd7) ev_trap=0.6182 ev_safe=0.6863 } 10. Bb2 { [%eval -0.87] } 10... Qc7 { [%eval -0.72] trap_played ev=0.7366 blunder_p=0.467 plan: if Ng5? (p=12%) then 11...cxb4 12. Nxe6 fxe6 13. axb4 } 11. Nh4 { [%eval -1.49] } 11... b5 { [%eval -1.15] trap_played ev=0.9308 blunder_p=0.6815 plan: if bxc5? (p=32%) then 12...dxc5 13. Nd5 Nxd5 14. exd5 } 12. Qg5 { [%eval -3.95] } 12... cxb4 { [%eval -3.98] } 13. axb4 { [%eval -4.02] } 13... Nxe4 { [%eval -3.89] } 14. dxe4 { [%eval -5.09] } 14... Bxg5 { [%eval -5.4] } 15. Nf3 { [%eval -5.86] } 15... Bh6 { [%eval -5.69] } 16. Nd5 { [%eval -6.14] } 16... Qb8 { [%eval -5.43] } 17. c4 { [%eval -5.38] } 17... Kh8 { [%eval -4.61] } 18. Bc3 { [%eval -5.56] } 18... bxc4 { [%eval -5.53] } 19. Rfd1 { [%eval -6.1] } 19... Bc8 { [%eval -4.9] } 20. b5 { [%eval -5.86] } 20... axb5 { [%eval -6.07] } 21. h4 { [%eval -6.13] } 21... Bg4 { [%eval -6.36] } 22. Bb2 { [%eval -6.59] } 22... Bxf3 { [%eval -6.52] } 23. Bxf3 { [%eval -6.77] } 23... Ra7 { [%eval -6.12] } 24. g4 { [%eval -6.08] } 24... b4 { [%eval -5.67] } 25. g5 { [%eval -6.04] } 25... Rxa1 { [%eval -6.25] } 26. Rxa1 { [%eval -6.41] } 26... c3 { [%eval -6.34] } 27. Bc1 { [%eval -6.27] } 27... Bxg5 { [%eval -6.47] } 28. Bxg5 { [%eval -6.57] } 28... c2 { [%eval -6.53] } 29. Bd2 { [%eval -7.26] } 29... b3 { [%eval -7.5] } 30. Bc1 { [%eval -8.12] } 30... f5 { [%eval -6.63] } 31. Bg5 { [%eval -7.58] } 31... b2 { [%eval -8.05] } 32. Re1 { [%eval -8.14] } 32... Qc8 { [%eval -7.68] } 33. Nb6 { [%eval -8.27] } 33... b1=Q { [%eval -8.51] } 34. Nxc8 { [%eval -9.91] } 34... Nd4 { [%eval -8.14] } 35. Bh1 { [%eval -10.4] } 35... Rxc8 { [%eval -8.48] } 36. Bf3 { [%eval -999.93] } 36... Qxe1+ { [%eval -999.94] forced_mate } 37. Kg2 { [%eval -999.94] } 37... Nxf3 { [%eval -999.95] forced_mate } 38. Kxf3 { [%eval -999.95] } 38... Qh1+ { [%eval -999.96] forced_mate } 39. Kg3 { [%eval -999.96] } 39... Rc3+ { [%eval -999.97] forced_mate } 40. f3 { [%eval -999.99] } 40... Rxf3# { [%eval -99.0] forced_mate } 0-1
+

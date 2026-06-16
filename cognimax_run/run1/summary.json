@@ -1,0 +1,161 @@
+{
+  "run_id": "run1",
+  "config_hash": "1b22083e0e",
+  "conditions": [
+    {
+      "opponent_elo": 600,
+      "baseline": {
+        "opponent_elo": 600.0,
+        "games": 10.0,
+        "wins": 4.0,
+        "draws": 3.0,
+        "losses": 3.0,
+        "win_rate": 0.4,
+        "win_lo95": 0.1682,
+        "win_hi95": 0.6873,
+        "score": 0.55,
+        "avg_moves_to_win": 45.5,
+        "traps_played": 0.0,
+        "traps_rejected": 0.0
+      },
+      "cognimax": {
+        "opponent_elo": 600.0,
+        "games": 10.0,
+        "wins": 10.0,
+        "draws": 0.0,
+        "losses": 0.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "score": 1.0,
+        "avg_moves_to_win": 19.4,
+        "traps_played": 3.0,
+        "traps_rejected": 20.0
+      }
+    },
+    {
+      "opponent_elo": 1300,
+      "baseline": {
+        "opponent_elo": 1300.0,
+        "games": 10.0,
+        "wins": 4.0,
+        "draws": 3.0,
+        "losses": 3.0,
+        "win_rate": 0.4,
+        "win_lo95": 0.1682,
+        "win_hi95": 0.6873,
+        "score": 0.55,
+        "avg_moves_to_win": 50.5,
+        "traps_played": 0.0,
+        "traps_rejected": 0.0
+      },
+      "cognimax": {
+        "opponent_elo": 1300.0,
+        "games": 10.0,
+        "wins": 10.0,
+        "draws": 0.0,
+        "losses": 0.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "score": 1.0,
+        "avg_moves_to_win": 26.9,
+        "traps_played": 7.0,
+        "traps_rejected": 25.0
+      }
+    },
+    {
+      "opponent_elo": 1500,
+      "baseline": {
+        "opponent_elo": 1500.0,
+        "games": 10.0,
+        "wins": 7.0,
+        "draws": 1.0,
+        "losses": 2.0,
+        "win_rate": 0.7,
+        "win_lo95": 0.3968,
+        "win_hi95": 0.8922,
+        "score": 0.75,
+        "avg_moves_to_win": 35.4286,
+        "traps_played": 0.0,
+        "traps_rejected": 0.0
+      },
+      "cognimax": {
+        "opponent_elo": 1500.0,
+        "games": 10.0,
+        "wins": 10.0,
+        "draws": 0.0,
+        "losses": 0.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "score": 1.0,
+        "avg_moves_to_win": 29.7,
+        "traps_played": 2.0,
+        "traps_rejected": 24.0
+      }
+    },
+    {
+      "opponent_elo": 1700,
+      "baseline": {
+        "opponent_elo": 1700.0,
+        "games": 10.0,
+        "wins": 7.0,
+        "draws": 1.0,
+        "losses": 2.0,
+        "win_rate": 0.7,
+        "win_lo95": 0.3968,
+        "win_hi95": 0.8922,
+        "score": 0.75,
+        "avg_moves_to_win": 46.0,
+        "traps_played": 0.0,
+        "traps_rejected": 0.0
+      },
+      "cognimax": {
+        "opponent_elo": 1700.0,
+        "games": 10.0,
+        "wins": 10.0,
+        "draws": 0.0,
+        "losses": 0.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "score": 1.0,
+        "avg_moves_to_win": 33.6,
+        "traps_played": 4.0,
+        "traps_rejected": 17.0
+      }
+    },
+    {
+      "opponent_elo": 1900,
+      "baseline": {
+        "opponent_elo": 1900.0,
+        "games": 10.0,
+        "wins": 8.0,
+        "draws": 1.0,
+        "losses": 1.0,
+        "win_rate": 0.8,
+        "win_lo95": 0.4902,
+        "win_hi95": 0.9433,
+        "score": 0.85,
+        "avg_moves_to_win": 36.75,
+        "traps_played": 0.0,
+        "traps_rejected": 0.0
+      },
+      "cognimax": {
+        "opponent_elo": 1900.0,
+        "games": 10.0,
+        "wins": 10.0,
+        "draws": 0.0,
+        "losses": 0.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "score": 1.0,
+        "avg_moves_to_win": 29.9,
+        "traps_played": 4.0,
+        "traps_rejected": 35.0
+      }
+    }
+  ]
+}

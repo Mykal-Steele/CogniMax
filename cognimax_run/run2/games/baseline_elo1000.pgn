@@ -1,0 +1,150 @@
+[Event "CogniMax SCES Experiment"]
+[Site "Google Colab"]
+[Date "2026.06.10"]
+[Round "000"]
+[White "Stockfish-d8"]
+[Black "maia3-1000"]
+[Result "1-0"]
+[GameId "baseline_e1000_g000"]
+[OpponentElo "1000"]
+[Phase "baseline"]
+[Termination "checkmate"]
+[ConfigHash "0d987c2615"]
+
+1. e4 { [%eval 0.31] } 1... g5 { [%eval 1.62] } 2. d4 { [%eval 1.77] } 2... h6 { [%eval 1.64] } 3. h4 { [%eval 1.66] } 3... Bg7 { [%eval 1.89] } 4. hxg5 { [%eval 1.93] } 4... h5 { [%eval 3.39] } 5. Bc4 { [%eval 2.9] } 5... Nc6 { [%eval 3.12] } 6. Nf3 { [%eval 3.03] } 6... d6 { [%eval 2.69] } 7. Be3 { [%eval 2.59] } 7... Bg4 { [%eval 2.5] } 8. Nc3 { [%eval 2.62] } 8... e5 { [%eval 2.57] } 9. dxe5 { [%eval 2.36] } 9... Bxe5 { [%eval 2.91] } 10. Qd2 { [%eval 2.92] } 10... f6 { [%eval 3.61] } 11. Nxe5 { [%eval 3.64] } 11... Nxe5 { [%eval 3.39] } 12. Bb3 { [%eval 3.06] } 12... Qe7 { [%eval 3.96] } 13. f4 { [%eval 4.43] } 13... Nc6 { [%eval 3.54] } 14. f5 { [%eval 3.43] } 14... Kd8 { [%eval 4.55] } 15. Be6 { [%eval 4.74] } 15... fxg5 { [%eval 6.04] } 16. Bxg5 { [%eval 6.12] } 16... Nf6 { [%eval 6.33] } 17. a4 { [%eval 4.77] } 17... Ne5 { [%eval 5.86] } 18. Nd5 { [%eval 6.37] } 18... Nf3+ { [%eval 8.55] } 19. gxf3 { [%eval 8.62] } 19... Bxf3 { [%eval 10.04] } 20. Bxf6 { [%eval 9.76] } 20... Bxh1 { [%eval 999.97] } 21. Bxe7+ { [%eval 999.98] } 21... Ke8 { [%eval 999.98] } 22. Nxc7+ { [%eval 999.98] } 22... Kxe7 { [%eval 999.98] } 23. Qg5+ { [%eval 999.99] } 23... Kf8 { [%eval 999.99] } 24. Qf6# { [%eval 99.0] } 1-0
+
+[Event "CogniMax SCES Experiment"]
+[Site "Google Colab"]
+[Date "2026.06.10"]
+[Round "001"]
+[White "maia3-1000"]
+[Black "Stockfish-d8"]
+[Result "0-1"]
+[GameId "baseline_e1000_g001"]
+[OpponentElo "1000"]
+[Phase "baseline"]
+[Termination "checkmate"]
+[ConfigHash "0d987c2615"]
+
+1. c4 { [%eval -0.1] } 1... e5 { [%eval -0.1] } 2. Nc3 { [%eval -0.14] } 2... Nc6 { [%eval 0.14] } 3. Nf3 { [%eval -0.13] } 3... Nf6 { [%eval -0.08] } 4. d3 { [%eval -0.18] } 4... d5 { [%eval -0.02] } 5. e3 { [%eval -1.12] } 5... dxc4 { [%eval -0.87] } 6. dxc4 { [%eval -1.0] } 6... Qxd1+ { [%eval -0.9] } 7. Nxd1 { [%eval -1.87] } 7... Nb4 { [%eval -1.9] } 8. Bd3 { [%eval -6.01] } 8... Nxd3+ { [%eval -5.76] } 9. Kd2 { [%eval -5.89] } 9... e4 { [%eval -5.92] } 10. Ng5 { [%eval -6.26] } 10... Ne5 { [%eval -5.94] } 11. Nc3 { [%eval -6.13] } 11... Bf5 { [%eval -6.19] } 12. Nb5 { [%eval -6.04] } 12... O-O-O+ { [%eval -6.23] } 13. Nd4 { [%eval -6.35] } 13... Bg6 { [%eval -6.09] } 14. Nh3 { [%eval -6.37] } 14... Bc5 { [%eval -6.19] } 15. Kc3 { [%eval -6.11] } 15... a5 { [%eval -6.02] } 16. Bd2 { [%eval -6.05] } 16... Bb4+ { [%eval -5.68] } 17. Kc2 { [%eval -6.36] } 17... Bxd2 { [%eval -6.73] } 18. Kxd2 { [%eval -6.72] } 18... c5 { [%eval -6.51] } 19. b3 { [%eval -7.41] } 19... cxd4 { [%eval -7.43] } 20. Ng5 { [%eval -7.91] } 20... Nc6 { [%eval -7.68] } 21. exd4 { [%eval -8.12] } 21... Rxd4+ { [%eval -8.25] } 22. Ke3 { [%eval -8.49] } 22... Rdd8 { [%eval -7.75] } 23. f3 { [%eval -8.28] } 23... Rhe8 { [%eval -7.84] } 24. Kf4 { [%eval -8.8] } 24... Nh5+ { [%eval -8.56] } 25. Ke3 { [%eval -9.22] } 25... exf3+ { [%eval -9.83] } 26. Kxf3 { [%eval -9.95] } 26... Rd4 { [%eval -9.35] } 27. Rae1 { [%eval -999.99] } 27... Rf4# { [%eval -99.0] } 0-1
+
+[Event "CogniMax SCES Experiment"]
+[Site "Google Colab"]
+[Date "2026.06.10"]
+[Round "002"]
+[White "Stockfish-d8"]
+[Black "maia3-1000"]
+[Result "1-0"]
+[GameId "baseline_e1000_g002"]
+[OpponentElo "1000"]
+[Phase "baseline"]
+[Termination "checkmate"]
+[ConfigHash "0d987c2615"]
+
+1. e4 { [%eval 0.34] } 1... d5 { [%eval 0.71] } 2. exd5 { [%eval 0.7] } 2... Qxd5 { [%eval 0.71] } 3. Nc3 { [%eval 0.77] } 3... Qe6+ { [%eval 1.07] } 4. Be2 { [%eval 0.92] } 4... Qc6 { [%eval 5.01] } 5. Bb5 { [%eval 5.06] } 5... Qxb5 { [%eval 6.08] } 6. Nxb5 { [%eval 5.63] } 6... Na6 { [%eval 5.41] } 7. Rb1 { [%eval 5.27] } 7... c6 { [%eval 5.47] } 8. Na3 { [%eval 5.14] } 8... Nf6 { [%eval 5.38] } 9. d3 { [%eval 5.08] } 9... Bg4 { [%eval 5.34] } 10. f3 { [%eval 5.27] } 10... Be6 { [%eval 5.01] } 11. Nh3 { [%eval 4.92] } 11... O-O-O { [%eval 4.95] } 12. c3 { [%eval 4.55] } 12... Bf5 { [%eval 4.18] } 13. Nf2 { [%eval 3.73] } 13... e6 { [%eval 4.98] } 14. b4 { [%eval 5.07] } 14... Nc7 { [%eval 5.09] } 15. c4 { [%eval 5.25] } 15... Bxb4+ { [%eval 5.74] } 16. Rxb4 { [%eval 6.21] } 16... h5 { [%eval 6.02] } 17. Nc2 { [%eval 6.22] } 17... a5 { [%eval 6.56] } 18. Rb3 { [%eval 6.45] } 18... Bxd3 { [%eval 6.52] } 19. Rxd3 { [%eval 6.53] } 19... Rxd3 { [%eval 6.99] } 20. Qxd3 { [%eval 6.78] } 20... Rd8 { [%eval 7.14] } 21. Qe2 { [%eval 6.98] } 21... Ng8 { [%eval 7.28] } 22. Ne3 { [%eval 6.93] } 22... Nf6 { [%eval 7.09] } 23. a3 { [%eval 6.73] } 23... g6 { [%eval 7.15] } 24. Rg1 { [%eval 7.11] } 24... a4 { [%eval 7.33] } 25. g3 { [%eval 6.52] } 25... b5 { [%eval 7.23] } 26. cxb5 { [%eval 7.34] } 26... cxb5 { [%eval 7.47] } 27. Nd3 { [%eval 7.5] } 27... Ng4 { [%eval 8.17] } 28. fxg4 { [%eval 8.39] } 28... f5 { [%eval 8.79] } 29. Nb4 { [%eval 8.73] } 29... hxg4 { [%eval 8.88] } 30. Nc6 { [%eval 8.72] } 30... Kb7 { [%eval 9.75] } 31. Nxd8+ { [%eval 9.92] } 31... Kc8 { [%eval 10.02] } 32. Nc6 { [%eval 10.19] } 32... Kb7 { [%eval 10.29] } 33. Na5+ { [%eval 10.15] } 33... Kb6 { [%eval 999.95] } 34. Nxf5 { [%eval 9.45] } 34... gxf5 { [%eval 9.52] } 35. Qe3+ { [%eval 9.9] } 35... Kxa5 { [%eval 999.97] } 36. Qa7+ { [%eval 999.98] } 36... Na6 { [%eval 999.98] } 37. Bd2+ { [%eval 999.97] } 37... b4 { [%eval 999.97] } 38. Bxb4+ { [%eval 71.18] } 38... Kb5 { [%eval 999.94] } 39. Qb7+ { [%eval 999.95] } 39... Kc4 { [%eval 999.95] } 40. Qxa6+ { [%eval 999.96] } 40... Kb3 { [%eval 999.98] } 41. Qd3+ { [%eval 999.98] } 41... Kb2 { [%eval 999.98] } 42. Rg2+ { [%eval 999.99] } 42... Ka1 { [%eval 999.99] } 43. Qd1# { [%eval 99.0] } 1-0
+
+[Event "CogniMax SCES Experiment"]
+[Site "Google Colab"]
+[Date "2026.06.10"]
+[Round "003"]
+[White "maia3-1000"]
+[Black "Stockfish-d8"]
+[Result "0-1"]
+[GameId "baseline_e1000_g003"]
+[OpponentElo "1000"]
+[Phase "baseline"]
+[Termination "checkmate"]
+[ConfigHash "0d987c2615"]
+
+1. e4 { [%eval 0.29] } 1... c5 { [%eval 0.49] } 2. Bc4 { [%eval -0.15] } 2... Nc6 { [%eval 0.12] } 3. Nf3 { [%eval 0.1] } 3... Nf6 { [%eval 0.22] } 4. Nc3 { [%eval -0.03] } 4... e6 { [%eval 0.04] } 5. Ng5 { [%eval -1.42] } 5... h6 { [%eval -1.2] } 6. e5 { [%eval -4.71] } 6... Nxe5 { [%eval -4.78] } 7. Nxf7 { [%eval -4.91] } 7... Nxf7 { [%eval -5.09] } 8. O-O { [%eval -5.45] } 8... Be7 { [%eval -5.36] } 9. Re1 { [%eval -5.57] } 9... O-O { [%eval -5.52] } 10. b3 { [%eval -5.26] } 10... d5 { [%eval -5.05] } 11. Bb5 { [%eval -5.57] } 11... Nd6 { [%eval -5.21] } 12. Ba3 { [%eval -5.72] } 12... Nxb5 { [%eval -5.93] } 13. Nxb5 { [%eval -5.94] } 13... a6 { [%eval -5.28] } 14. Nc3 { [%eval -5.63] } 14... Ne8 { [%eval -4.48] } 15. Ne2 { [%eval -5.06] } 15... e5 { [%eval -4.96] } 16. Nc3 { [%eval -4.91] } 16... Rf5 { [%eval -5.08] } 17. b4 { [%eval -5.98] } 17... Nf6 { [%eval -4.55] } 18. bxc5 { [%eval -4.47] } 18... Qd7 { [%eval -4.09] } 19. c6 { [%eval -4.6] } 19... bxc6 { [%eval -4.61] } 20. h3 { [%eval -6.32] } 20... Bxa3 { [%eval -6.19] } 21. Na4 { [%eval -6.28] } 21... Qf7 { [%eval -6.32] } 22. Nb6 { [%eval -6.48] } 22... Rb8 { [%eval -6.28] } 23. Na4 { [%eval -6.85] } 23... d4 { [%eval -6.0] } 24. f3 { [%eval -6.47] } 24... Bd6 { [%eval -6.44] } 25. g4 { [%eval -7.09] } 25... Rf4 { [%eval -7.07] } 26. c3 { [%eval -7.16] } 26... Qf8 { [%eval -6.81] } 27. cxd4 { [%eval -7.31] } 27... Rxd4 { [%eval -7.01] } 28. Rf1 { [%eval -7.26] } 28... Kh8 { [%eval -7.49] } 29. Nc3 { [%eval -7.49] } 29... a5 { [%eval -7.24] } 30. Ne2 { [%eval -7.3] } 30... Rdb4 { [%eval -7.09] } 31. a3 { [%eval -7.18] } 31... Rb3 { [%eval -6.99] } 32. Nc3 { [%eval -7.32] } 32... Bd7 { [%eval -6.95] } 33. Ne4 { [%eval -6.97] } 33... Bc5+ { [%eval -6.87] } 34. Kg2 { [%eval -7.08] } 34... Nxe4 { [%eval -7.03] } 35. fxe4 { [%eval -7.07] } 35... Qg8 { [%eval -6.41] } 36. Qc2 { [%eval -7.12] } 36... Bxa3 { [%eval -6.14] } 37. Rab1 { [%eval -6.91] } 37... Rxb1 { [%eval -6.76] } 38. Rxb1 { [%eval -7.28] } 38... Bb4 { [%eval -6.41] } 39. d4 { [%eval -6.6] } 39... c5 { [%eval -6.37] } 40. dxc5 { [%eval -6.29] } 40... Bc6 { [%eval -6.02] } 41. Kg3 { [%eval -7.17] } 41... Rd8 { [%eval -7.04] } 42. h4 { [%eval -6.84] } 42... Qe8 { [%eval -6.62] } 43. g5 { [%eval -7.01] } 43... Ba4 { [%eval -6.32] } 44. Qf2 { [%eval -6.04] } 44... h5 { [%eval -5.88] } 45. Ra1 { [%eval -6.47] } 45... Bb5 { [%eval -6.45] } 46. c6 { [%eval -6.38] } 46... Bxc6 { [%eval -6.72] } 47. Re1 { [%eval -7.86] } 47... Bd2 { [%eval -6.96] } 48. Kf3 { [%eval -8.21] } 48... Bxe1 { [%eval -8.47] } 49. Qxe1 { [%eval -8.73] } 49... Qg6 { [%eval -8.41] } 50. Kg3 { [%eval -8.84] } 50... Qxe4 { [%eval -9.08] } 51. Qf2 { [%eval -999.97] } 51... Rd3+ { [%eval -999.98] } 52. Kh2 { [%eval -999.99] } 52... Qh1# { [%eval -99.0] } 0-1
+
+[Event "CogniMax SCES Experiment"]
+[Site "Google Colab"]
+[Date "2026.06.10"]
+[Round "004"]
+[White "Stockfish-d8"]
+[Black "maia3-1000"]
+[Result "1-0"]
+[GameId "baseline_e1000_g004"]
+[OpponentElo "1000"]
+[Phase "baseline"]
+[Termination "checkmate"]
+[ConfigHash "0d987c2615"]
+
+1. e4 { [%eval 0.33] } 1... e5 { [%eval 0.33] } 2. Nf3 { [%eval 0.42] } 2... Nc6 { [%eval 0.42] } 3. Bc4 { [%eval 0.16] } 3... b5 { [%eval 1.94] } 4. Bxb5 { [%eval 1.67] } 4... Nf6 { [%eval 1.87] } 5. O-O { [%eval 2.02] } 5... Bc5 { [%eval 2.04] } 6. Bxc6 { [%eval 1.92] } 6... dxc6 { [%eval 1.82] } 7. d3 { [%eval 1.89] } 7... Ng4 { [%eval 2.35] } 8. Nc3 { [%eval 2.2] } 8... Qf6 { [%eval 2.45] } 9. h3 { [%eval 2.49] } 9... Nh6 { [%eval 2.46] } 10. Re1 { [%eval 2.41] } 10... Qg6 { [%eval 4.13] } 11. Nxe5 { [%eval 4.03] } 11... Qf6 { [%eval 4.29] } 12. d4 { [%eval 4.38] } 12... Qxe5 { [%eval 7.0] } 13. dxe5 { [%eval 6.97] } 13... O-O { [%eval 7.07] } 14. Bxh6 { [%eval 7.15] } 14... Be6 { [%eval 7.36] } 15. Bg5 { [%eval 7.29] } 15... Rae8 { [%eval 7.34] } 16. Kh1 { [%eval 6.88] } 16... Bxf2 { [%eval 6.79] } 17. Rf1 { [%eval 7.1] } 17... Bg3 { [%eval 7.09] } 18. Rf3 { [%eval 6.76] } 18... f6 { [%eval 7.14] } 19. Rxg3 { [%eval 6.41] } 19... fxg5 { [%eval 6.36] } 20. Qg1 { [%eval 6.23] } 20... c5 { [%eval 6.39] } 21. Rxg5 { [%eval 6.73] } 21... Bc4 { [%eval 7.29] } 22. e6 { [%eval 6.9] } 22... Rxe6 { [%eval 7.25] } 23. a3 { [%eval 6.34] } 23... h6 { [%eval 7.14] } 24. Rxc5 { [%eval 6.79] } 24... Rxe4 { [%eval 7.68] } 25. Nxe4 { [%eval 8.35] } 25... Be6 { [%eval 8.1] } 26. Re1 { [%eval 7.91] } 26... Rf1 { [%eval 9.56] } 27. Qxf1 { [%eval 9.99] } 27... Bxh3 { [%eval 999.94] } 28. Nf6+ { [%eval 999.94] } 28... gxf6 { [%eval 999.96] } 29. Qc4+ { [%eval 999.97] } 29... Kg7 { [%eval 999.97] } 30. Rxc7+ { [%eval 999.95] } 30... Kg6 { [%eval 999.96] } 31. Qd3+ { [%eval 999.96] } 31... f5 { [%eval 999.96] } 32. Re6+ { [%eval 999.97] } 32... Kg5 { [%eval 999.98] } 33. Rg7+ { [%eval 999.99] } 33... Kh4 { [%eval 999.99] } 34. Qxh3# { [%eval 99.0] } 1-0
+
+[Event "CogniMax SCES Experiment"]
+[Site "Google Colab"]
+[Date "2026.06.10"]
+[Round "005"]
+[White "maia3-1000"]
+[Black "Stockfish-d8"]
+[Result "0-1"]
+[GameId "baseline_e1000_g005"]
+[OpponentElo "1000"]
+[Phase "baseline"]
+[Termination "checkmate"]
+[ConfigHash "0d987c2615"]
+
+1. e4 { [%eval 0.34] } 1... c5 { [%eval 0.46] } 2. Nf3 { [%eval 0.41] } 2... Nc6 { [%eval 0.5] } 3. Nc3 { [%eval 0.26] } 3... Nf6 { [%eval 0.46] } 4. d4 { [%eval 0.37] } 4... cxd4 { [%eval 0.38] } 5. Nxd4 { [%eval 0.39] } 5... g6 { [%eval 0.5] } 6. Bf4 { [%eval 0.05] } 6... Bg7 { [%eval 0.12] } 7. Nxc6 { [%eval -0.29] } 7... bxc6 { [%eval -0.27] } 8. Qd2 { [%eval -0.48] } 8... Qb6 { [%eval -0.09] } 9. Bh6 { [%eval -4.14] } 9... Bxh6 { [%eval -4.31] } 10. Qxh6 { [%eval -4.36] } 10... Qxb2 { [%eval -4.67] } 11. Qg7 { [%eval -9.3] } 11... Qxa1+ { [%eval -6.16] } 12. Nd1 { [%eval -5.81] } 12... Rg8 { [%eval -5.98] } 13. Qxg8+ { [%eval -7.21] } 13... Nxg8 { [%eval -7.68] } 14. Be2 { [%eval -7.68] } 14... c5 { [%eval -6.45] } 15. O-O { [%eval -6.65] } 15... e6 { [%eval -6.2] } 16. Bc4 { [%eval -6.56] } 16... Qg7 { [%eval -6.42] } 17. Bb3 { [%eval -6.97] } 17... a5 { [%eval -6.44] } 18. Bxe6 { [%eval -7.51] } 18... fxe6 { [%eval -7.79] } 19. Ne3 { [%eval -7.53] } 19... d5 { [%eval -7.02] } 20. Rb1 { [%eval -7.59] } 20... Qa7 { [%eval -7.07] } 21. exd5 { [%eval -7.17] } 21... Qc7 { [%eval -6.58] } 22. dxe6 { [%eval -6.72] } 22... Bxe6 { [%eval -6.84] } 23. Nd5 { [%eval -8.18] } 23... Bxd5 { [%eval -8.2] } 24. Re1+ { [%eval -8.75] } 24... Ne7 { [%eval -8.42] } 25. Rxe7+ { [%eval -999.96] } 25... Qxe7 { [%eval -999.97] } 26. h4 { [%eval -999.97] } 26... Qe1+ { [%eval -999.98] } 27. Kh2 { [%eval -999.98] } 27... Qe5+ { [%eval -10.11] } 28. f4 { [%eval -999.98] } 28... Qxf4+ { [%eval -999.97] } 29. g3 { [%eval -999.98] } 29... Qf2+ { [%eval -999.98] } 30. Kh3 { [%eval -999.98] } 30... Qf1+ { [%eval -999.99] } 31. Kh2 { [%eval -999.99] } 31... Qh1# { [%eval -99.0] } 0-1
+
+[Event "CogniMax SCES Experiment"]
+[Site "Google Colab"]
+[Date "2026.06.10"]
+[Round "006"]
+[White "Stockfish-d8"]
+[Black "maia3-1000"]
+[Result "1-0"]
+[GameId "baseline_e1000_g006"]
+[OpponentElo "1000"]
+[Phase "baseline"]
+[Termination "checkmate"]
+[ConfigHash "0d987c2615"]
+
+1. e4 { [%eval 0.32] } 1... e5 { [%eval 0.36] } 2. Nf3 { [%eval 0.43] } 2... Nf6 { [%eval 0.45] } 3. Nxe5 { [%eval 0.37] } 3... c6 { [%eval 1.23] } 4. Bc4 { [%eval 1.25] } 4... Nxe4 { [%eval 2.64] } 5. Bxf7+ { [%eval 2.69] } 5... Ke7 { [%eval 2.79] } 6. Bb3 { [%eval 3.51] } 6... Ke8 { [%eval 4.63] } 7. Qh5+ { [%eval 5.23] } 7... g6 { [%eval 5.33] } 8. Nxg6 { [%eval 5.13] } 8... Nf6 { [%eval 5.18] } 9. Qe5+ { [%eval 5.14] } 9... Be7 { [%eval 5.2] } 10. Nxh8 { [%eval 5.06] } 10... d6 { [%eval 5.22] } 11. Qf4 { [%eval 5.43] } 11... Be6 { [%eval 6.91] } 12. Bxe6 { [%eval 7.59] } 12... Nh5 { [%eval 999.99] } 13. Qf7# { [%eval 99.0] } 1-0
+
+[Event "CogniMax SCES Experiment"]
+[Site "Google Colab"]
+[Date "2026.06.10"]
+[Round "007"]
+[White "maia3-1000"]
+[Black "Stockfish-d8"]
+[Result "0-1"]
+[GameId "baseline_e1000_g007"]
+[OpponentElo "1000"]
+[Phase "baseline"]
+[Termination "checkmate"]
+[ConfigHash "0d987c2615"]
+
+1. e4 { [%eval 0.36] } 1... c5 { [%eval 0.36] } 2. Bc4 { [%eval 0.04] } 2... Nc6 { [%eval 0.07] } 3. Nf3 { [%eval 0.08] } 3... Nf6 { [%eval 0.2] } 4. e5 { [%eval 0.06] } 4... Ng4 { [%eval 0.42] } 5. Ng5 { [%eval -2.52] } 5... Ngxe5 { [%eval -2.62] } 6. d3 { [%eval -3.08] } 6... d5 { [%eval -2.93] } 7. Bxd5 { [%eval -4.63] } 7... Qxd5 { [%eval -4.5] } 8. c4 { [%eval -6.81] } 8... Qd7 { [%eval -4.9] } 9. O-O { [%eval -4.69] } 9... b6 { [%eval -4.27] } 10. a3 { [%eval -5.36] } 10... f6 { [%eval -4.89] } 11. Nf3 { [%eval -5.88] } 11... Nxf3+ { [%eval -5.66] } 12. Qxf3 { [%eval -5.41] } 12... g6 { [%eval -4.83] } 13. Nc3 { [%eval -4.77] } 13... Rb8 { [%eval -4.44] } 14. Bf4 { [%eval -4.84] } 14... Rb7 { [%eval -4.83] } 15. Rae1 { [%eval -5.13] } 15... Nd4 { [%eval -5.07] } 16. Qh3 { [%eval -6.58] } 16... Qxh3 { [%eval -6.55] } 17. gxh3 { [%eval -6.67] } 17... Rd7 { [%eval -6.57] } 18. Be3 { [%eval -6.37] } 18... Nf5 { [%eval -5.65] } 19. Ne4 { [%eval -5.84] } 19... h5 { [%eval -5.38] } 20. Bf4 { [%eval -6.21] } 20... Rd8 { [%eval -5.03] } 21. b4 { [%eval -5.56] } 21... Kf7 { [%eval -5.44] } 22. bxc5 { [%eval -5.15] } 22... bxc5 { [%eval -5.32] } 23. Nxc5 { [%eval -6.29] } 23... e6 { [%eval -5.27] } 24. Nxe6 { [%eval -5.76] } 24... Bxe6 { [%eval -6.37] } 25. Bc7 { [%eval -6.33] } 25... Rc8 { [%eval -6.25] } 26. Ba5 { [%eval -6.23] } 26... Re8 { [%eval -6.21] } 27. Bb4 { [%eval -6.21] } 27... Rd8 { [%eval -6.21] } 28. Ba5 { [%eval -6.54] } 28... Re8 { [%eval -6.17] } 29. d4 { [%eval -6.35] } 29... Nxd4 { [%eval -6.55] } 30. Bb4 { [%eval -7.32] } 30... Nf3+ { [%eval -7.37] } 31. Kg2 { [%eval -7.31] } 31... Nxe1+ { [%eval -7.51] } 32. Rxe1 { [%eval -7.67] } 32... Bc8 { [%eval -7.16] } 33. Rxe8 { [%eval -7.19] } 33... Kxe8 { [%eval -7.41] } 34. Bxf8 { [%eval -7.68] } 34... Rxf8 { [%eval -7.88] } 35. c5 { [%eval -8.03] } 35... h4 { [%eval -8.08] } 36. f4 { [%eval -7.96] } 36... Bf5 { [%eval -7.85] } 37. Kf3 { [%eval -7.78] } 37... Bxh3 { [%eval -7.87] } 38. a4 { [%eval -7.85] } 38... Bc8 { [%eval -7.81] } 39. Ke4 { [%eval -7.94] } 39... Be6 { [%eval -7.45] } 40. f5 { [%eval -7.87] } 40... Bxf5+ { [%eval -7.83] } 41. Kf4 { [%eval -8.17] } 41... Bc8 { [%eval -8.25] } 42. c6 { [%eval -8.23] } 42... Rf7 { [%eval -8.12] } 43. a5 { [%eval -8.62] } 43... Re7 { [%eval -8.47] } 44. Kf3 { [%eval -8.73] } 44... g5 { [%eval -8.84] } 45. Kf2 { [%eval -8.82] } 45... Kf8 { [%eval -8.82] } 46. Kg2 { [%eval -8.75] } 46... Kf7 { [%eval -8.8] } 47. Kf3 { [%eval -8.8] } 47... a6 { [%eval -8.42] } 48. h3 { [%eval -8.83] } 48... Kg6 { [%eval -9.01] } 49. Kg2 { [%eval -8.82] } 49... Kg7 { [%eval -8.76] } 50. c7 { [%eval -8.96] } 50... Kf7 { [%eval -8.59] } 51. Kf3 { [%eval -8.36] } 51... Kg7 { [%eval -8.56] } 52. Kg2 { [%eval -8.67] } 52... Rxc7 { [%eval -8.5] } 53. Kf3 { [%eval -8.55] } 53... Re7 { [%eval -8.44] } 54. Kg2 { [%eval -9.12] } 54... Bf5 { [%eval -13.53] } 55. Kf3 { [%eval -999.93] } 55... Bxh3 { [%eval -999.94] } 56. Kf2 { [%eval -999.97] } 56... Be6 { [%eval -8.73] } 57. Kg2 { [%eval -999.9] } 57... Bg4 { [%eval -999.95] } 58. Kh2 { [%eval -999.95] } 58... Kh6 { [%eval -999.95] } 59. Kg2 { [%eval -999.95] } 59... Be2 { [%eval -999.94] } 60. Kh3 { [%eval -999.94] } 60... Bc4 { [%eval -999.95] } 61. Kh2 { [%eval -999.95] } 61... g4 { [%eval -999.96] } 62. Kg2 { [%eval -999.96] } 62... Ba2 { [%eval -999.95] } 63. Kh2 { [%eval -999.96] } 63... Be6 { [%eval -999.95] } 64. Kg2 { [%eval -999.95] } 64... Bf5 { [%eval -999.95] } 65. Kh2 { [%eval -999.96] } 65... Bh7 { [%eval -999.95] } 66. Kg2 { [%eval -999.95] } 66... Bg6 { [%eval -999.95] } 67. Kh2 { [%eval -999.96] } 67... Be8 { [%eval -999.95] } 68. Kg2 { [%eval -999.95] } 68... Bh5 { [%eval -999.94] } 69. Kh2 { [%eval -999.95] } 69... Bf7 { [%eval -999.95] } 70. Kg2 { [%eval -999.95] } 70... Rc7 { [%eval -999.94] } 71. Kf2 { [%eval -999.94] } 71... f5 { [%eval -10.03] } 72. Ke2 { [%eval -9.85] } 72... Rb7 { [%eval -9.73] } 73. Kf2 { [%eval -999.94] } 73... Rb3 { [%eval -21.18] } 74. Ke2 { [%eval -11.96] } 74... Kg5 { [%eval -12.83] } 75. Kd2 { [%eval -999.93] } 75... Rh3 { [%eval -19.89] } 76. Ke2 { [%eval -999.92] } 76... Kf4 { [%eval -999.93] } 77. Kf2 { [%eval -999.94] } 77... Bd5 { [%eval -999.93] } 78. Ke2 { [%eval -999.93] } 78... Ke5 { [%eval -999.94] } 79. Kf2 { [%eval -999.94] } 79... g3+ { [%eval -999.95] } 80. Kg1 { [%eval -999.99] } 80... Rh1# { [%eval -99.0] } 0-1
+
+[Event "CogniMax SCES Experiment"]
+[Site "Google Colab"]
+[Date "2026.06.10"]
+[Round "008"]
+[White "Stockfish-d8"]
+[Black "maia3-1000"]
+[Result "1-0"]
+[GameId "baseline_e1000_g008"]
+[OpponentElo "1000"]
+[Phase "baseline"]
+[Termination "checkmate"]
+[ConfigHash "0d987c2615"]
+
+1. e4 { [%eval 0.31] } 1... e5 { [%eval 0.38] } 2. Nf3 { [%eval 0.38] } 2... Qe7 { [%eval 0.88] } 3. Nc3 { [%eval 0.88] } 3... g6 { [%eval 2.29] } 4. d4 { [%eval 2.18] } 4... exd4 { [%eval 2.53] } 5. Qxd4 { [%eval 2.96] } 5... f6 { [%eval 2.67] } 6. Nd5 { [%eval 2.91] } 6... Qd6 { [%eval 5.09] } 7. Bf4 { [%eval 5.14] } 7... Qb6 { [%eval 6.45] } 8. Nxc7+ { [%eval 6.42] } 8... Qxc7 { [%eval 6.63] } 9. Bxc7 { [%eval 6.51] } 9... Nc6 { [%eval 6.82] } 10. Qc4 { [%eval 6.6] } 10... Nb4 { [%eval 6.82] } 11. Nd4 { [%eval 6.66] } 11... Nxc2+ { [%eval 7.38] } 12. Nxc2 { [%eval 8.13] } 12... Ne7 { [%eval 7.78] } 13. Rc1 { [%eval 7.13] } 13... Nc6 { [%eval 7.32] } 14. a3 { [%eval 7.64] } 14... f5 { [%eval 7.92] } 15. Qc3 { [%eval 7.75] } 15... Rg8 { [%eval 7.72] } 16. f3 { [%eval 7.4] } 16... fxe4 { [%eval 7.41] } 17. Kd1 { [%eval 7.75] } 17... exf3 { [%eval 7.32] } 18. gxf3 { [%eval 7.12] } 18... g5 { [%eval 7.7] } 19. Bh3 { [%eval 7.01] } 19... Kf7 { [%eval 7.6] } 20. Qb3+ { [%eval 7.27] } 20... Kf6 { [%eval 8.8] } 21. Qxg8 { [%eval 10.04] } 21... Bg7 { [%eval 10.7] } 22. Qxh7 { [%eval 9.25] } 22... Ne5 { [%eval 999.95] } 23. Bxe5+ { [%eval 999.97] } 23... Kxe5 { [%eval 999.97] } 24. Re1+ { [%eval 999.95] } 24... Kf6 { [%eval 999.99] } 25. Qf5# { [%eval 99.0] } 1-0
+
+[Event "CogniMax SCES Experiment"]
+[Site "Google Colab"]
+[Date "2026.06.10"]
+[Round "009"]
+[White "maia3-1000"]
+[Black "Stockfish-d8"]
+[Result "0-1"]
+[GameId "baseline_e1000_g009"]
+[OpponentElo "1000"]
+[Phase "baseline"]
+[Termination "checkmate"]
+[ConfigHash "0d987c2615"]
+
+1. d4 { [%eval 0.25] } 1... d5 { [%eval 0.27] } 2. Nf3 { [%eval 0.31] } 2... Nf6 { [%eval 0.28] } 3. g3 { [%eval 0.3] } 3... Bf5 { [%eval 0.21] } 4. Bg2 { [%eval 0.19] } 4... c6 { [%eval 0.28] } 5. O-O { [%eval 0.03] } 5... h6 { [%eval -0.03] } 6. c3 { [%eval -0.4] } 6... Nbd7 { [%eval -0.29] } 7. Ne5 { [%eval -0.48] } 7... Nxe5 { [%eval -0.49] } 8. dxe5 { [%eval -0.56] } 8... Nd7 { [%eval -0.63] } 9. e3 { [%eval -1.71] } 9... Nxe5 { [%eval -1.53] } 10. Nd2 { [%eval -1.26] } 10... Qd7 { [%eval -1.01] } 11. Nf3 { [%eval -1.82] } 11... Nxf3+ { [%eval -2.01] } 12. Bxf3 { [%eval -2.16] } 12... e5 { [%eval -2.22] } 13. b4 { [%eval -2.67] } 13... e4 { [%eval -2.56] } 14. Be2 { [%eval -2.49] } 14... Bh3 { [%eval -2.32] } 15. Re1 { [%eval -2.38] } 15... h5 { [%eval -1.95] } 16. Bb2 { [%eval -1.92] } 16... h4 { [%eval -2.19] } 17. Bf1 { [%eval -2.73] } 17... Bg4 { [%eval -2.32] } 18. Qd4 { [%eval -2.56] } 18... Bf3 { [%eval -2.95] } 19. Rad1 { [%eval -3.18] } 19... f6 { [%eval -3.68] } 20. Rd2 { [%eval -4.51] } 20... Kf7 { [%eval -3.6] } 21. c4 { [%eval -4.24] } 21... Bxb4 { [%eval -4.44] } 22. Rde2 { [%eval -4.47] } 22... Bxe1 { [%eval -4.68] } 23. Rc2 { [%eval -6.85] } 23... Bxf2+ { [%eval -6.04] } 24. Kxf2 { [%eval -7.11] } 24... hxg3+ { [%eval -7.32] } 25. Kxg3 { [%eval -999.96] } 25... Qg4+ { [%eval -999.97] } 26. Kf2 { [%eval -999.97] } 26... Rxh2+ { [%eval -999.98] } 27. Bg2 { [%eval -999.98] } 27... Qxg2+ { [%eval -999.99] } 28. Ke1 { [%eval -999.99] } 28... Qg1# { [%eval -99.0] } 0-1
+

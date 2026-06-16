@@ -20,7 +20,7 @@ exec("import os, sys; sys.path.insert(0, '.')", ns)
 ns["display"] = lambda *args, **kwargs: [print(a) for a in args]
 
 # Pre-set STOCKFISH_PATH so c_output can log it without needing c_stockfish.
-_sf_path = os.path.abspath("stockfish/stockfish-ubuntu-x86-64-avx2")
+_sf_path = os.path.abspath("local_analysis/stockfish/stockfish-ubuntu-x86-64-avx2")
 assert os.path.exists(_sf_path), f"Stockfish not found: {_sf_path}"
 ns["STOCKFISH_PATH"] = _sf_path
 

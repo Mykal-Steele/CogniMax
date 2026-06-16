@@ -1,0 +1,27 @@
+{
+  "quick_mode": true,
+  "games_per_condition": 10,
+  "elo_bands": [
+    600,
+    1300,
+    1500,
+    1700,
+    1900
+  ],
+  "prob_threshold": 0.02,
+  "depth_limit": 3,
+  "trap_margin": 0.05,
+  "k_root": 4,
+  "k_inner": 2,
+  "maia_multipv": 20,
+  "leaf_nodes": 20000,
+  "candidate_depth": 8,
+  "quick_eval_nodes": 10000,
+  "max_plies": 300,
+  "maia_model": "maia3-5m",
+  "temperature": 1.0,
+  "seed": 42,
+  "baseline_sub1300_mode": "maia",
+  "blend_random_prob": 0.35,
+  "config_hash": "1b22083e0e"
+}
