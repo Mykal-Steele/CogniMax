@@ -1,0 +1,182 @@
+[
+ {
+  "line": [
+   "e2e4",
+   "d7d5",
+   "e4e5",
+   "e7e6",
+   "d2d4",
+   "f7f6"
+  ],
+  "eval_cp": 115,
+  "rejected": false
+ },
+ {
+  "line": [
+   "e2e4",
+   "e7e5",
+   "g1f3",
+   "b8c6",
+   "b1c3",
+   "f8b4"
+  ],
+  "eval_cp": 58,
+  "rejected": false
+ },
+ {
+  "line": [
+   "d2d4",
+   "c7c5",
+   "e2e4",
+   "c5d4",
+   "d1d4",
+   "b8c6"
+  ],
+  "eval_cp": 1,
+  "rejected": false
+ },
+ {
+  "line": [
+   "d2d4",
+   "d7d5",
+   "c2c4",
+   "e7e6",
+   "b1c3",
+   "c7c5"
+  ],
+  "eval_cp": 44,
+  "rejected": false
+ },
+ {
+  "line": [
+   "e2e4",
+   "c7c5",
+   "f1c4",
+   "e7e6",
+   "d2d4",
+   "d7d5"
+  ],
+  "eval_cp": 8,
+  "rejected": false
+ },
+ {
+  "line": [
+   "e2e4",
+   "d7d5",
+   "e4d5",
+   "g8f6",
+   "b1c3",
+   "f6d5"
+  ],
+  "eval_cp": 21,
+  "rejected": false
+ },
+ {
+  "line": [
+   "e2e4",
+   "d7d6",
+   "f2f4",
+   "b8c6",
+   "d2d4",
+   "e7e6"
+  ],
+  "eval_cp": 89,
+  "rejected": false
+ },
+ {
+  "line": [
+   "e2e4",
+   "d7d6",
+   "f1c4",
+   "e7e6",
+   "g1f3",
+   "b8d7"
+  ],
+  "eval_cp": 66,
+  "rejected": false
+ },
+ {
+  "line": [
+   "e2e4",
+   "b8c6",
+   "f1c4",
+   "d7d6",
+   "d2d3",
+   "c8e6"
+  ],
+  "eval_cp": 95,
+  "rejected": false
+ },
+ {
+  "line": [
+   "c2c4",
+   "d7d5",
+   "e2e3",
+   "e7e5",
+   "b1c3",
+   "d5d4"
+  ],
+  "eval_cp": -112,
+  "rejected": false
+ },
+ {
+  "line": [
+   "d2d4",
+   "e7e6",
+   "g1f3",
+   "f7f5",
+   "c1f4",
+   "g8f6"
+  ],
+  "eval_cp": 58,
+  "rejected": false
+ },
+ {
+  "line": [
+   "e2e4",
+   "e7e5",
+   "g1f3",
+   "d7d6",
+   "d2d4",
+   "b8c6"
+  ],
+  "eval_cp": 80,
+  "rejected": false
+ },
+ {
+  "line": [
+   "e2e4",
+   "b8c6",
+   "b1c3",
+   "g7g6",
+   "f1b5",
+   "f8g7"
+  ],
+  "eval_cp": 13,
+  "rejected": false
+ },
+ {
+  "line": [
+   "d2d4",
+   "d7d5",
+   "h2h3",
+   "g7g6",
+   "g1f3",
+   "f8g7"
+  ],
+  "eval_cp": 26,
+  "rejected": false
+ },
+ {
+  "line": [
+   "d2d4",
+   "d7d5",
+   "c1f4",
+   "e7e6",
+   "g1f3",
+   "c7c5"
+  ],
+  "eval_cp": 22,
+  "rejected": false
+ }
+]

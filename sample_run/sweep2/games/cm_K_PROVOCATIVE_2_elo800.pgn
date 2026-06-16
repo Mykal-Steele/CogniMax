@@ -1,0 +1,15 @@
+[Event "CogniMax SCES Experiment"]
+[Site "Google Colab"]
+[Date "2026.06.15"]
+[Round "000"]
+[White "CogniMax-SCES"]
+[Black "maia3-800"]
+[Result "1/2-1/2"]
+[GameId "cm_K_PROVOCATIVE_2_e800_g000"]
+[OpponentElo "800"]
+[Phase "cm_K_PROVOCATIVE_2"]
+[Termination "threefold_repetition"]
+[ConfigHash "0e57f174f4"]
+
+1. a4 { [%eval 0.42] trap_rejected(a3) ev_trap=0.7347 ev_safe=0.8072 } 1... a5 { [%eval 1.52] } 2. Ra2 { [%eval -0.9] } 2... Ra6 { [%eval -0.2] } 3. Ra1 { [%eval -0.81] trap_played ev=0.8514 blunder_p=0.9647 plan: if Ra7? (p=64%) then 4. Ra2 } 3... Ra7 { [%eval 1.31] } 4. Ra2 { [%eval -0.9] } 4... Ra6 { [%eval -0.2] } 5. Ra1 { [%eval -0.81] trap_played ev=0.8514 blunder_p=0.9647 plan: if Ra7? (p=64%) then 6. Ra2 } 5... Ra7 { [%eval 1.31] } 6. Ra2 { [%eval 0.0] } 1/2-1/2
+

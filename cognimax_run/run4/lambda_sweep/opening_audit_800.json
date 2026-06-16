@@ -1,0 +1,206 @@
+[
+ {
+  "line": [
+   "e2e4",
+   "e7e5",
+   "g1f3",
+   "d8e7",
+   "d2d4",
+   "b8c6"
+  ],
+  "eval_cp": 129,
+  "rejected": false
+ },
+ {
+  "line": [
+   "e2e4",
+   "e7e5",
+   "b1c3",
+   "b8c6",
+   "f1b5",
+   "g8f6"
+  ],
+  "eval_cp": 2,
+  "rejected": false
+ },
+ {
+  "line": [
+   "d2d3",
+   "d7d5",
+   "e2e4",
+   "e7e5",
+   "g1f3",
+   "g8f6"
+  ],
+  "eval_cp": 21,
+  "rejected": false
+ },
+ {
+  "line": [
+   "e2e4",
+   "e7e5",
+   "g1f3",
+   "d7d6",
+   "b1c3",
+   "g8f6"
+  ],
+  "eval_cp": 54,
+  "rejected": false
+ },
+ {
+  "line": [
+   "e2e4",
+   "e7e5",
+   "b1c3",
+   "f7f5",
+   "g1f3",
+   "d7d6"
+  ],
+  "eval_cp": 144,
+  "rejected": false
+ },
+ {
+  "line": [
+   "d2d4",
+   "d7d5",
+   "e2e4",
+   "g8f6",
+   "e4d5",
+   "f6d5"
+  ],
+  "eval_cp": 74,
+  "rejected": false
+ },
+ {
+  "line": [
+   "e2e4",
+   "e7e5",
+   "g1f3",
+   "g8f6",
+   "f1c4",
+   "d7d6"
+  ],
+  "eval_cp": 42,
+  "rejected": false
+ },
+ {
+  "line": [
+   "e2e4",
+   "e7e5",
+   "g1f3",
+   "g8f6",
+   "b1c3",
+   "b8c6"
+  ],
+  "eval_cp": 11,
+  "rejected": false
+ },
+ {
+  "line": [
+   "d2d4",
+   "d7d5",
+   "b1c3",
+   "g8f6",
+   "f2f3",
+   "g7g6"
+  ],
+  "eval_cp": 35,
+  "rejected": false
+ },
+ {
+  "line": [
+   "d2d4",
+   "d7d5",
+   "e2e4",
+   "g8f6",
+   "e4e5",
+   "f6e4"
+  ],
+  "eval_cp": 284,
+  "rejected": true
+ },
+ {
+  "line": [
+   "d2d4",
+   "d7d5",
+   "c2c3",
+   "b8c6",
+   "c1f4",
+   "g8f6"
+  ],
+  "eval_cp": 29,
+  "rejected": false
+ },
+ {
+  "line": [
+   "e2e4",
+   "g7g6",
+   "g1f3",
+   "f8g7",
+   "d2d4",
+   "h7h6"
+  ],
+  "eval_cp": 107,
+  "rejected": false
+ },
+ {
+  "line": [
+   "e2e4",
+   "g8f6",
+   "e4e5",
+   "f6d5",
+   "f1c4",
+   "b8c6"
+  ],
+  "eval_cp": 384,
+  "rejected": true
+ },
+ {
+  "line": [
+   "d2d4",
+   "b8c6",
+   "e2e3",
+   "e7e5",
+   "d4d5",
+   "c6e7"
+  ],
+  "eval_cp": 56,
+  "rejected": false
+ },
+ {
+  "line": [
+   "d2d4",
+   "d7d5",
+   "c1f4",
+   "b8c6",
+   "g1f3",
+   "c8g4"
+  ],
+  "eval_cp": 45,
+  "rejected": false
+ },
+ {
+  "line": [
+   "d2d4",
+   "d7d5",
+   "b1c3",
+   "g8f6",
+   "f2f4",
+   "b8c6"
+  ],
+  "eval_cp": -34,
+  "rejected": false
+ },
+ {
+  "line": [
+   "e2e4",
+   "e7e5",
+   "g1f3",
+   "d7d6",
+   "b1c3",
+   "f8e7"
+  ],
+  "eval_cp": 69,
+  "rejected": false
+ }
+]

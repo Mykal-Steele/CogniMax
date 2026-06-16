@@ -1,0 +1,190 @@
+{
+  "anchor_elo": 800,
+  "shape_elos": [
+    600,
+    1800
+  ],
+  "candidate_config": {
+    "PROB_THRESHOLD": 0.05,
+    "LEAF_NODES": 10000,
+    "EV_TIEBREAK_MAX": 0.06
+  },
+  "arms": [
+    {
+      "arm": "baseline",
+      "overrides": "control",
+      "elo": 800,
+      "games": 20
+    },
+    {
+      "arm": "cognimax",
+      "overrides": {},
+      "elo": 800,
+      "games": 20
+    },
+    {
+      "arm": "candidate",
+      "overrides": {
+        "PROB_THRESHOLD": 0.05,
+        "LEAF_NODES": 10000,
+        "EV_TIEBREAK_MAX": 0.06
+      },
+      "elo": 800,
+      "games": 20
+    },
+    {
+      "arm": "cm_PROB_THRESHOLD_0.05",
+      "overrides": {
+        "PROB_THRESHOLD": 0.05
+      },
+      "elo": 800,
+      "games": 15
+    },
+    {
+      "arm": "cm_PROB_THRESHOLD_0.08",
+      "overrides": {
+        "PROB_THRESHOLD": 0.08
+      },
+      "elo": 800,
+      "games": 15
+    },
+    {
+      "arm": "cm_LEAF_NODES_10000",
+      "overrides": {
+        "LEAF_NODES": 10000
+      },
+      "elo": 800,
+      "games": 15
+    },
+    {
+      "arm": "cm_LEAF_NODES_6000",
+      "overrides": {
+        "LEAF_NODES": 6000
+      },
+      "elo": 800,
+      "games": 15
+    },
+    {
+      "arm": "cm_EV_TIEBREAK_MAX_0.06",
+      "overrides": {
+        "EV_TIEBREAK_MAX": 0.06
+      },
+      "elo": 800,
+      "games": 15
+    },
+    {
+      "arm": "cm_EV_TIEBREAK_MAX_0.08",
+      "overrides": {
+        "EV_TIEBREAK_MAX": 0.08
+      },
+      "elo": 800,
+      "games": 15
+    },
+    {
+      "arm": "cm_K_TOP_3",
+      "overrides": {
+        "K_TOP": 3
+      },
+      "elo": 800,
+      "games": 10
+    },
+    {
+      "arm": "cm_K_TOP_6",
+      "overrides": {
+        "K_TOP": 6
+      },
+      "elo": 800,
+      "games": 10
+    },
+    {
+      "arm": "cm_K_PROVOCATIVE_0",
+      "overrides": {
+        "K_PROVOCATIVE": 0
+      },
+      "elo": 800,
+      "games": 10
+    },
+    {
+      "arm": "cm_K_PROVOCATIVE_2",
+      "overrides": {
+        "K_PROVOCATIVE": 2
+      },
+      "elo": 800,
+      "games": 10
+    },
+    {
+      "arm": "cm_K_PROVOCATIVE_6",
+      "overrides": {
+        "K_PROVOCATIVE": 6
+      },
+      "elo": 800,
+      "games": 10
+    },
+    {
+      "arm": "cm_DEPTH_LIMIT_4",
+      "overrides": {
+        "DEPTH_LIMIT": 4
+      },
+      "elo": 800,
+      "games": 10
+    },
+    {
+      "arm": "cm_DEPTH_LIMIT_5",
+      "overrides": {
+        "DEPTH_LIMIT": 5
+      },
+      "elo": 800,
+      "games": 5
+    },
+    {
+      "arm": "baseline",
+      "overrides": "control",
+      "elo": 600,
+      "games": 10
+    },
+    {
+      "arm": "candidate",
+      "overrides": {
+        "PROB_THRESHOLD": 0.05,
+        "LEAF_NODES": 10000,
+        "EV_TIEBREAK_MAX": 0.06
+      },
+      "elo": 600,
+      "games": 10
+    },
+    {
+      "arm": "baseline",
+      "overrides": "control",
+      "elo": 1800,
+      "games": 10
+    },
+    {
+      "arm": "candidate",
+      "overrides": {
+        "PROB_THRESHOLD": 0.05,
+        "LEAF_NODES": 10000,
+        "EV_TIEBREAK_MAX": 0.06
+      },
+      "elo": 1800,
+      "games": 10
+    }
+  ],
+  "defaults": {
+    "PROB_THRESHOLD": 0.02,
+    "LEAF_NODES": 20000.0,
+    "EV_TIEBREAK_MAX": 0.04,
+    "K_TOP": 4.0,
+    "K_PROVOCATIVE": 4.0,
+    "DEPTH_LIMIT": 3.0
+  },
+  "trap_margin": 0.05,
+  "max_sacrifice": 0.15,
+  "ev_tiebreak_min": 0.01,
+  "k_inner": 2,
+  "root_multipv": 12,
+  "candidate_depth": 8,
+  "maia_model": "maia3-5m",
+  "temperature": 1.0,
+  "seed": 42,
+  "config_hash": "0e57f174f4"
+}

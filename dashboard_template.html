@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CogniMax Dashboard — __RUN_ID__</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js"></script>
+<style>
+  :root {
+    --bg: #faf6ef; --panel: #ffffff; --ink: #2b2722; --accent: #b6442c;
+    --light-sq: #f0d9b5; --dark-sq: #b58863; --hl: rgba(255, 220, 70, .65);
+    --safe: #4a7c59; --trap: #b6442c; --rej: #8a6d9e; --mate: #1f5673;
+    --ctl: #8a7d66;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 Georgia, 'Times New Roman', serif; background: var(--bg); color: var(--ink); }
+  header { padding: 18px 28px 10px; border-bottom: 2px solid #e4dccb; }
+  header h1 { margin: 0; font-size: 26px; } header h1 em { color: var(--accent); font-style: italic; }
+  header .sub { color: #7a7264; font-size: 13px; }
+  nav { display: flex; gap: 6px; padding: 10px 28px 0; flex-wrap: wrap; }
+  nav button { font: inherit; padding: 8px 18px; border: 1px solid #d8cfba; border-bottom: none;
+    background: #efe8d8; cursor: pointer; border-radius: 8px 8px 0 0; }
+  nav button.active { background: var(--panel); font-weight: bold; color: var(--accent); }
+  main { padding: 20px 28px; }
+  .tab { display: none; } .tab.active { display: block; }
+  .card { background: var(--panel); border: 1px solid #e4dccb; border-radius: 10px; padding: 16px 18px; margin-bottom: 18px; }
+  .card h2 { margin: 0 0 4px; font-size: 18px; color: var(--accent); }
+  .card .sub2 { font-size: 12.5px; color: #7a7264; margin-bottom: 8px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 1100px) { .grid2 { grid-template-columns: 1fr; } }
+  table.data { border-collapse: collapse; width: 100%; font-size: 14px; }
+  table.data th, table.data td { border: 1px solid #e4dccb; padding: 5px 9px; text-align: center; }
+  table.data th { background: #f3ecdd; }
+  table.data tr:hover td { background: #fbf4e4; }
+  .viewer { background: var(--panel); border: 1px solid #e4dccb; border-radius: 10px; padding: 14px; }
+  .viewer .controls { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; align-items: center; }
+  .viewer select, .viewer button, #syncBox { font: inherit; font-size: 13px; padding: 4px 8px; }
+  .gamebanner { display: flex; align-items: center; gap: 8px; font-size: 13.5px; margin: 4px 0 8px;
+    background: #f3ecdd; border: 1px solid #e4dccb; border-radius: 6px; padding: 5px 10px; flex-wrap: wrap; }
+  .chip { width: 14px; height: 14px; border-radius: 3px; border: 1px solid #6b5640; display: inline-block; }
+  .chip.white { background: #fff; } .chip.black { background: #2b2722; }
+  .boardwrap { display: flex; gap: 8px; align-items: stretch; width: max-content; }
+  .evalbar { width: 32px; border: 2px solid #6b5640; border-radius: 3px; position: relative;
+    background: #3a3a3a; overflow: hidden; }
+  .evalbar .white-fill { position: absolute; left: 0; right: 0; background: #f5f1e8;
+    transition: height .15s ease; }
+  .evalbar .num { position: absolute; left: 0; right: 0; text-align: center; font-size: 10px;
+    font-weight: bold; font-family: ui-monospace, monospace; z-index: 2; letter-spacing: -0.5px; }
+  .evalbar .num.top { top: 3px; color: #f5f1e8; } .evalbar .num.bottom { bottom: 3px; color: #2b2722; }
+  .board { display: grid; grid-template-columns: repeat(8, 46px); grid-template-rows: repeat(8, 46px);
+    border: 3px solid #6b5640; user-select: none; }
+  .sq { width: 46px; height: 46px; display: flex; align-items: center; justify-content: center;
+    font-size: 30px; line-height: 1; position: relative;
+    font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', sans-serif; }
+  .sq.light { background: var(--light-sq); } .sq.dark { background: var(--dark-sq); }
+  .sq.hl { box-shadow: inset 0 0 0 46px var(--hl); }
+  .sq img.pc { width: 42px; height: 42px; position: relative; z-index: 1; }
+  .coord { position: absolute; font-size: 10px; font-weight: bold; z-index: 0;
+    font-family: Arial, sans-serif; pointer-events: none; }
+  .coord.file { right: 3px; bottom: 1px; } .coord.rank { left: 3px; top: 1px; }
+  .sq.light .coord { color: var(--dark-sq); } .sq.dark .coord { color: var(--light-sq); }
+  .nav { display: flex; gap: 4px; margin: 8px 0; }
+  .nav button { width: 44px; }
+  .movelist { max-height: 170px; overflow-y: auto; font-size: 13.5px; border: 1px solid #eee4cf;
+    padding: 6px 8px; border-radius: 6px; background: #fdfaf3; font-family: ui-monospace, monospace; }
+  .mv { cursor: pointer; padding: 1px 4px; border-radius: 4px; display: inline-block; }
+  .mv:hover { background: #f0e6cf; } .mv.cur { background: var(--hl); font-weight: bold; }
+  .badge { display: inline-block; font-size: 10px; padding: 0 5px; border-radius: 8px; color: #fff; vertical-align: 1px; }
+  .badge.trap_played { background: var(--trap); } .badge.trap_rejected { background: var(--rej); }
+  .badge.forced_mate { background: var(--mate); }
+  .info { font-size: 13.5px; min-height: 84px; background: #fdfaf3; border: 1px solid #eee4cf;
+    border-radius: 6px; padding: 8px 10px; margin-top: 8px; }
+  .info b.trap { color: var(--trap); } .info b.rej { color: var(--rej); }
+  .info .plan { display: block; margin-top: 4px; padding: 4px 8px; background: #f6eed9;
+    border-left: 3px solid var(--trap); border-radius: 3px; font-family: ui-monospace, monospace; font-size: 12.5px; }
+  .info .react { display: block; margin-top: 4px; font-weight: bold; }
+  .info .react.fell { color: var(--trap); } .info .react.refuted { color: var(--safe); }
+  .evalchart { height: 190px; }
+  .replaybar { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
+  .legend { font-size: 13px; color: #7a7264; }
+  #trapTable td.clickable { cursor: pointer; color: var(--accent); text-decoration: underline; }
+  #trapTable td.plan-cell { text-align: left; font-family: ui-monospace, monospace; font-size: 12px; max-width: 340px; }
+  .small { font-size: 12.5px; color: #7a7264; }
+  .ok { color: var(--trap); font-weight: bold; } .no { color: var(--safe); font-weight: bold; }
+  /* game explorer */
+  .ge-filters { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+  .ge-filters label { font-size: 13px; }
+  .ge-filters select, .ge-filters input { font: inherit; font-size: 13px; padding: 3px 6px; }
+  .ge-filters input { width: 120px; }
+  #geTable { table-layout: auto; }
+  #geTable td.clickable { cursor: pointer; color: var(--accent); text-decoration: underline; font-weight: bold; }
+  .acc-chip { display: inline-block; padding: 1px 6px; border-radius: 8px; font-size: 11px; font-weight: bold; color: #fff; }
+  .acc-hi { background: #4a7c59; } .acc-md { background: #b6902c; } .acc-lo { background: #b6442c; }
+</style>
+</head>
+<body>
+<header>
+  <h1><em>Cogni</em>Max Dashboard</h1>
+  <div class="sub">Run <b>__RUN_ID__</b> · Skill-Conditioned Exploitative Search vs matched-depth Stockfish — results explorer</div>
+</header>
+<nav>
+  <button id="navOverview" class="active" onclick="showTab('overview')">Overview</button>
+  <button id="navExplorer" onclick="showTab('explorer')">Game Explorer</button>
+  <button id="navReplay" onclick="showTab('replay')">Game Replay (side by side)</button>
+  <button id="navTraps" onclick="showTab('traps')">Trap Explorer</button>
+  <button id="navLambda" onclick="showTab('lambda')">RISK_FACTOR Sweep</button>
+</nav>
+<main>
+  <!-- ======================= OVERVIEW ======================= -->
+  <div id="tab-overview" class="tab active">
+    <div class="card">
+      <h2>Results by opponent Elo</h2>
+      <div class="sub2">Each row = 1 condition. Both engines search to the same depth; only the move-selection policy differs. "Score" counts a draw as half a win. "Avg moves to win" uses won games only — the proposal's primary speed metric. Accuracy (0–100) uses the chess.com formula: <i>accuracy = 103.17 × e<sup>−0.04354 × ACPL</sup> − 3.17</i>.</div>
+      <table class="data" id="resultsTable"></table>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>Win rate (Wilson 95% CI)</h2>
+        <div class="sub2">Expected to saturate near 100% for both — speed (right) is the discriminating metric.</div>
+        <div id="advChart" style="height:330px"></div></div>
+      <div class="card"><h2>H1 — Moves to win, every game shown</h2>
+        <div class="sub2">One dot per won game (jittered); lines = per-band means. Lower = faster.</div>
+        <div id="movesChart" style="height:330px"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>Engine accuracy by Elo band</h2>
+        <div class="sub2">Average chess.com-style accuracy (ACPL-based) per band. CogniMax may show lower accuracy than the control because it deliberately sacrifices objectivity to set traps — that is the intended behaviour.</div>
+        <div id="accuracyChart" style="height:330px"></div></div>
+      <div class="card"><h2>H2 — Trap usage rate (CogniMax)</h2>
+        <div class="sub2">Per 100 decision points, not raw counts — game lengths differ across bands, so denominators matter.</div>
+        <div id="trapChart" style="height:330px"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>H3 — Trap effectiveness by rating</h2>
+        <div class="sub2">Strict success = the opponent played the specific error the trap anticipated. "Any losing reply" includes unforced errors. Both should decline with rating; the gap is the opponent's general fallibility.</div>
+        <div id="trapSuccessChart" style="height:330px"></div></div>
+      <div class="card"><h2>How games ended</h2><div id="termChart" style="height:330px"></div></div>
+    </div>
+  </div>
+
+  <!-- ======================= GAME EXPLORER ======================= -->
+  <div id="tab-explorer" class="tab">
+    <div class="card">
+      <h2>All games</h2>
+      <div class="sub2">Click a Game ID to open that game in the Replay tab. Use the filters to narrow down. Accuracy (0–100) is chess.com-style based on average centipawn loss.</div>
+      <div class="ge-filters">
+        <label>Phase: <select id="gePhase"><option value="">All</option><option value="cognimax">CogniMax</option><option value="baseline">Stockfish (control)</option></select></label>
+        <label>Elo: <select id="geElo"><option value="">All</option></select></label>
+        <label>Result: <select id="geResult"><option value="">All</option><option value="engine">Engine won</option><option value="draw">Draw</option><option value="opponent">Opponent won</option></select></label>
+        <label>Min engine acc: <input type="number" id="geMinAcc" min="0" max="100" step="1" placeholder="0"></label>
+        <button onclick="buildExplorer()">Filter</button>
+        <span id="geCount" class="small"></span>
+      </div>
+      <table class="data" id="geTable"></table>
+    </div>
+  </div>
+
+  <!-- ======================= REPLAY ======================= -->
+  <div id="tab-replay" class="tab">
+    <div class="replaybar card">
+      <label><input type="checkbox" id="syncBox"> Step both boards together</label>
+      <span class="legend">Badges: <span class="badge trap_played">TRAP</span> trap played ·
+        <span class="badge trap_rejected">REJ</span> trap considered, rejected ·
+        <span class="badge forced_mate">MATE</span> forced mate. Click a move to jump; arrow keys step the left board.</span>
+    </div>
+    <div class="grid2">
+      <div class="viewer" id="viewerA"></div>
+      <div class="viewer" id="viewerB"></div>
+    </div>
+  </div>
+
+  <!-- ======================= TRAPS ======================= -->
+  <div id="tab-traps" class="tab">
+    <div class="card">
+      <h2>Every trap decision in the run</h2>
+      <div class="sub2">"Predicted error prob" = maia3's probability that an opponent at this rating plays a losing reply. "Intended continuation" = the punishing line if the predicted error occurs. "Opponent response" = the reply actually played. Click a game id to open that position in the replay tab.</div>
+      <table class="data" id="trapTable"></table>
+    </div>
+  </div>
+
+  <!-- ======================= LAMBDA SWEEP ======================= -->
+  <div id="tab-lambda" class="tab">
+    <div class="card">
+      <h2>RISK_FACTOR sweep — win rate / score by band &times; arm</h2>
+      <div class="sub2">Paired-opening suite vs matched-depth Stockfish control. lambda&lt;0 = cautious (avoids own blunders), lambda=0 = plain expectation (default), lambda&gt;0 = aggressive (exploits opponent blunders).</div>
+      <table class="data" id="lambdaWinTable"></table>
+    </div>
+    <div class="card">
+      <h2>Eval-slope30 by band &times; arm</h2>
+      <div class="sub2">Win-expectation gained per ply over the first 30 plies — the floor-effect-free primary endpoint.</div>
+      <table class="data" id="lambdaSlopeTable"></table>
+    </div>
+    <div class="card">
+      <h2>Paired delta vs control (eval-slope30; Wilcoxon signed-rank, Holm-corrected)</h2>
+      <div class="sub2">Effect size = mean paired delta in units of its own SD (matched-pairs Cohen's d). p_holm = Holm-Bonferroni-adjusted p-value across all band &times; arm tests.</div>
+      <table class="data" id="lambdaPairedTable"></table>
+    </div>
+    <div class="card">
+      <h2>Exploitative Advantage Curve trend (Kendall tau of paired delta-slope vs Elo band)</h2>
+      <table class="data" id="lambdaTrendTable"></table>
+    </div>
+    <div class="card">
+      <h2>Shape figure</h2>
+      <img id="lambdaShapeImg" style="max-width:100%">
+    </div>
+  </div>
+</main>
+
+<script>
+/* ---------- data loading (injected by the notebook) ---------- */
+const DATA_JSON = /*__DATA_JSON__*/ null;
+const DATA_B64  = /*__DATA_B64__*/ "";
+let DATA;
+if (DATA_JSON) { DATA = DATA_JSON; }
+else {
+  const bin = atob(DATA_B64), u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  DATA = JSON.parse(pako.inflate(u8, { to: "string" }));
+}
+const RESULTS = DATA.results, MOVES = DATA.moves, FENS = DATA.fens;
+const BANDS = [...new Set(RESULTS.map(r => r.opponent_elo))].sort((a, b) => a - b);
+const PHASES = ["baseline", "cognimax"];
+const PHASE_LABEL = { baseline: "Stockfish (matched)", cognimax: "CogniMax" };
+const PHASE_COLOR = { baseline: "#8a7d66", cognimax: "#b6442c" };
+const CHART_LAYOUT = {
+  margin: { t: 16, b: 56, l: 56, r: 16 },
+  legend: { orientation: "h", y: 1.14, x: 0 },
+  font: { family: "Georgia, serif", size: 13 },
+  paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+};
+const NOBAR = { displayModeBar: false, responsive: true };
+
+/* ---------- tabs ---------- */
+function showTab(name) {
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + name).classList.add("active");
+  const btnId = "nav" + name[0].toUpperCase() + name.slice(1);
+  const btn = document.getElementById(btnId);
+  if (btn) btn.classList.add("active");
+  window.dispatchEvent(new Event("resize"));
+}
+
+/* ---------- stats helpers ---------- */
+function wilson95(k, n) {
+  if (!n) return [0, 0];
+  const z = 1.959964, p = k / n, d = 1 + z * z / n;
+  const c = (p + z * z / (2 * n)) / d;
+  const h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d;
+  return [Math.max(0, Math.min(c - h, p)), Math.min(1, Math.max(c + h, p))];
+}
+function agg(phase, band) {
+  const g = RESULTS.filter(r => r.phase === phase && r.opponent_elo === band);
+  const n = g.length;
+  const w = g.filter(r => r.winner === "engine").length;
+  const d = g.filter(r => r.winner === "draw").length;
+  const wonMoves = g.filter(r => r.winner === "engine").map(r => r.num_moves);
+  const avgWin = wonMoves.length ? wonMoves.reduce((a, b) => a + b, 0) / wonMoves.length : null;
+  const tp = g.reduce((a, r) => a + (r.traps_played || 0), 0);
+  const tr = g.reduce((a, r) => a + (r.traps_rejected || 0), 0);
+  const [lo, hi] = wilson95(w, n);
+  const accs = g.map(r => r.engine_accuracy).filter(x => x != null);
+  const avgAcc = accs.length ? accs.reduce((a, b) => a + b, 0) / accs.length : null;
+  const oppAccs = g.map(r => r.opponent_accuracy).filter(x => x != null);
+  const avgOppAcc = oppAccs.length ? oppAccs.reduce((a, b) => a + b, 0) / oppAccs.length : null;
+  return { n, w, d, l: n - w - d, winRate: n ? w / n : 0, lo, hi,
+           score: n ? (w + 0.5 * d) / n : 0, avgWin, wonMoves, tp, tr,
+           avgAcc, avgOppAcc };
+}
+function trapAgg(band) {
+  let decisions = 0, played = 0, rejected = 0, fell = 0, hit = 0, reacted = 0;
+  let predSum = 0, predN = 0, cbSum = 0, cbN = 0;
+  for (const gid in MOVES) {
+    const g = RESULTS.find(r => r.game_id === gid);
+    if (!g || g.opponent_elo !== band || g.phase !== "cognimax") continue;
+    for (const m of MOVES[gid]) {
+      if (m.player !== "cognimax") continue;
+      decisions++;
+      if (m.cb != null) { cbSum += m.cb; cbN++; }
+      if (m.dec === "trap_played") {
+        played++;
+        if (m.bp != null) { predSum += m.bp; predN++; }
+        if (m.react) { reacted++; if (m.react.fell) fell++; if (m.react.hit) hit++; }
+      } else if (m.dec === "trap_rejected") rejected++;
+    }
+  }
+  return { decisions, played, rejected,
+           playedPer100: decisions ? 100 * played / decisions : 0,
+           consideredPer100: decisions ? 100 * (played + rejected) / decisions : 0,
+           strictRate: reacted ? hit / reacted : null,
+           anyRate: reacted ? fell / reacted : null,
+           predBlunder: predN ? predSum / predN : null,
+           chosenBlunder: cbN ? cbSum / cbN : null };
+}
+function pct(x) { return (100 * x).toFixed(0) + "%"; }
+function fmt1(x) { return x == null ? "—" : x.toFixed(1); }
+function accChip(v) {
+  if (v == null) return "—";
+  const cls = v >= 85 ? "acc-hi" : v >= 65 ? "acc-md" : "acc-lo";
+  return `<span class="acc-chip ${cls}">${v.toFixed(1)}</span>`;
+}
+
+/* ---------- overview ---------- */
+function buildOverview() {
+  let html = `<tr><th>Opponent Elo</th><th>Engine</th><th>Games</th><th>W / D / L</th>
+    <th>Win rate</th><th>Score</th><th>Avg moves to win</th>
+    <th>Engine accuracy</th><th>Opp. accuracy</th>
+    <th>Traps played</th><th>Traps rejected</th></tr>`;
+  for (const band of BANDS) for (const phase of PHASES) {
+    const a = agg(phase, band);
+    if (!a.n) continue;
+    html += `<tr><td>${band}</td><td>${phase === "cognimax" ? "<b>CogniMax</b>" : PHASE_LABEL.baseline}</td>
+      <td>${a.n}</td><td>${a.w} / ${a.d} / ${a.l}</td>
+      <td>${pct(a.winRate)}</td><td>${pct(a.score)}</td>
+      <td>${a.avgWin ? a.avgWin.toFixed(1) : "—"}</td>
+      <td>${accChip(a.avgAcc)}</td><td>${accChip(a.avgOppAcc)}</td>
+      <td>${phase === "cognimax" ? a.tp : "—"}</td><td>${phase === "cognimax" ? a.tr : "—"}</td></tr>`;
+  }
+  document.getElementById("resultsTable").innerHTML = html;
+
+  /* win rate + Wilson CI */
+  const winTraces = PHASES.map(p => {
+    const as = BANDS.map(b => agg(p, b));
+    return { x: BANDS, y: as.map(a => 100 * a.winRate), name: PHASE_LABEL[p],
+      mode: "lines+markers", line: { color: PHASE_COLOR[p], width: 2.5 }, marker: { size: 8 },
+      error_y: { type: "data", symmetric: false,
+        array: as.map(a => 100 * Math.max(0, a.hi - a.winRate)),
+        arrayminus: as.map(a => 100 * Math.max(0, a.winRate - a.lo)) } };
+  });
+  Plotly.newPlot("advChart", winTraces, { ...CHART_LAYOUT,
+    yaxis: { title: { text: "Win rate (%)" }, range: [-4, 109], automargin: true },
+    xaxis: { title: { text: "Opponent Elo (maia3)" }, automargin: true } }, NOBAR);
+
+  /* moves-to-win: per-game dots + mean lines */
+  const dotTraces = [], meanTraces = [];
+  for (const p of PHASES) {
+    const xs = [], ys = [];
+    BANDS.forEach(b => {
+      const a = agg(p, b);
+      a.wonMoves.forEach((mv, i) => {
+        xs.push(b + ((i * 37) % 57) - 28 + (p === "cognimax" ? 8 : -8));
+        ys.push(mv);
+      });
+    });
+    dotTraces.push({ x: xs, y: ys, mode: "markers", name: PHASE_LABEL[p] + " (per game)",
+      marker: { color: PHASE_COLOR[p], size: 6, opacity: 0.5 } });
+    meanTraces.push({ x: BANDS, y: BANDS.map(b => agg(p, b).avgWin),
+      mode: "lines+markers", name: PHASE_LABEL[p] + " (mean)",
+      line: { color: PHASE_COLOR[p], width: 3 }, marker: { symbol: "square", size: 9 } });
+  }
+  Plotly.newPlot("movesChart", [...dotTraces, ...meanTraces], { ...CHART_LAYOUT,
+    yaxis: { title: { text: "Moves to win" }, automargin: true },
+    xaxis: { title: { text: "Opponent Elo (maia3)" }, automargin: true } }, NOBAR);
+
+  /* engine accuracy by band */
+  const accTraces = PHASES.map(p => {
+    const as = BANDS.map(b => agg(p, b));
+    return { x: BANDS, y: as.map(a => a.avgAcc), name: PHASE_LABEL[p] + " accuracy",
+      mode: "lines+markers", line: { color: PHASE_COLOR[p], width: 2.5, dash: p === "baseline" ? "dot" : "solid" },
+      marker: { size: 8 } };
+  });
+  Plotly.newPlot("accuracyChart", accTraces, { ...CHART_LAYOUT,
+    yaxis: { title: { text: "Avg engine accuracy (0–100)" }, range: [0, 105], automargin: true },
+    xaxis: { title: { text: "Opponent Elo (maia3)" }, automargin: true } }, NOBAR);
+
+  /* trap usage rate per 100 decisions */
+  const ta = BANDS.map(b => trapAgg(b));
+  const trapMax = Math.max(1, ...ta.map(t => t.consideredPer100));
+  Plotly.newPlot("trapChart", [
+    { x: BANDS.map(String), y: ta.map(t => t.playedPer100), name: "Played per 100 decisions",
+      type: "bar", marker: { color: "#b6442c" },
+      text: ta.map(t => t.playedPer100.toFixed(1)), textposition: "outside" },
+    { x: BANDS.map(String), y: ta.map(t => t.consideredPer100), name: "Considered per 100 decisions",
+      type: "bar", marker: { color: "#8a6d9e" },
+      text: ta.map(t => t.consideredPer100.toFixed(1)), textposition: "outside" },
+  ], { ...CHART_LAYOUT, barmode: "group", bargap: 0.45, bargroupgap: 0.12,
+    xaxis: { title: { text: "Opponent Elo (maia3)" }, type: "category", automargin: true },
+    yaxis: { title: { text: "Rate per 100 decisions" }, automargin: true,
+             range: [0, trapMax * 1.18] } }, NOBAR);
+
+  /* trap effectiveness */
+  Plotly.newPlot("trapSuccessChart", [
+    { x: BANDS, y: ta.map(t => t.strictRate == null ? null : 100 * t.strictRate),
+      name: "Anticipated error played (strict)", mode: "lines+markers",
+      line: { color: "#b6442c", width: 3 }, marker: { size: 9 }, connectgaps: true },
+    { x: BANDS, y: ta.map(t => t.anyRate == null ? null : 100 * t.anyRate),
+      name: "Any losing reply", mode: "lines+markers",
+      line: { color: "#8a6d9e", dash: "dashdot" }, connectgaps: true },
+    { x: BANDS, y: ta.map(t => t.predBlunder == null ? null : 100 * t.predBlunder),
+      name: "Predicted error probability (played traps)", mode: "lines+markers",
+      line: { color: "#1f5673", dash: "dash" }, connectgaps: true },
+    { x: BANDS, y: ta.map(t => t.chosenBlunder == null ? null : 100 * t.chosenBlunder),
+      name: "Mean error probability (all chosen moves)", mode: "lines+markers",
+      line: { color: "#4a7c59", dash: "dot" }, connectgaps: true },
+  ], { ...CHART_LAYOUT,
+    yaxis: { title: { text: "%" }, range: [-4, 109], automargin: true },
+    xaxis: { title: { text: "Opponent Elo (maia3)" }, automargin: true } }, NOBAR);
+
+  /* terminations */
+  const terms = [...new Set(RESULTS.map(r => r.termination))];
+  const termMax = Math.max(1, ...PHASES.flatMap(p => terms.map(t =>
+    RESULTS.filter(r => r.phase === p && r.termination === t).length)));
+  Plotly.newPlot("termChart", PHASES.map((p, pi) => ({
+    x: terms.map(t => t.replaceAll("_", " ")), y: terms.map(t => RESULTS.filter(r => r.phase === p && r.termination === t).length),
+    name: PHASE_LABEL[p], type: "bar", marker: { color: PHASE_COLOR[p] },
+    text: terms.map(t => RESULTS.filter(r => r.phase === p && r.termination === t).length || ""),
+    textposition: "outside",
+  })), { ...CHART_LAYOUT, barmode: "group", bargap: 0.45, bargroupgap: 0.12,
+    xaxis: { type: "category", automargin: true },
+    yaxis: { title: { text: "Games" }, automargin: true, range: [0, termMax * 1.18] } }, NOBAR);
+}
+
+/* ---------- game explorer ---------- */
+function buildExplorer() {
+  const phaseF = document.getElementById("gePhase").value;
+  const eloF = +document.getElementById("geElo").value || 0;
+  const resultF = document.getElementById("geResult").value;
+  const minAccF = parseFloat(document.getElementById("geMinAcc").value) || 0;
+
+  let rows = RESULTS.slice();
+  if (phaseF) rows = rows.filter(r => r.phase === phaseF);
+  if (eloF) rows = rows.filter(r => r.opponent_elo === eloF);
+  if (resultF) rows = rows.filter(r => r.winner === resultF);
+  if (minAccF > 0) rows = rows.filter(r => r.engine_accuracy != null && r.engine_accuracy >= minAccF);
+  rows.sort((a, b) => a.opponent_elo - b.opponent_elo || a.phase.localeCompare(b.phase));
+
+  document.getElementById("geCount").textContent = `${rows.length} game${rows.length !== 1 ? "s" : ""}`;
+
+  let html = `<tr><th>Game ID</th><th>Phase</th><th>Elo</th><th>Engine color</th><th>Result</th>
+    <th>Winner</th><th>Moves</th><th>Engine acc.</th><th>Opp. acc.</th>
+    <th>Engine ACPL</th><th>Traps</th><th>Termination</th></tr>`;
+  for (const r of rows) {
+    html += `<tr>
+      <td class="clickable" onclick="openInReplay('${r.game_id}',0)">${r.game_id}</td>
+      <td>${r.phase === "cognimax" ? "<b>CogniMax</b>" : "Stockfish"}</td>
+      <td>${r.opponent_elo}</td><td>${r.engine_color}</td>
+      <td>${r.result}</td><td>${r.winner}</td><td>${r.num_moves}</td>
+      <td>${accChip(r.engine_accuracy)}</td><td>${accChip(r.opponent_accuracy)}</td>
+      <td>${r.engine_acpl != null ? r.engine_acpl.toFixed(1) : "—"}</td>
+      <td>${r.traps_played || 0}</td>
+      <td>${(r.termination || "").replaceAll("_", " ")}</td></tr>`;
+  }
+  document.getElementById("geTable").innerHTML = rows.length ? html
+    : "<tr><td colspan='12' style='padding:18px;font-style:italic'>No games match the filters.</td></tr>";
+}
+
+/* ---------- board rendering ---------- */
+const WIKI = "https://upload.wikimedia.org/wikipedia/commons/";
+const PIECE_IMG = {
+  K: WIKI + "4/42/Chess_klt45.svg", Q: WIKI + "1/15/Chess_qlt45.svg",
+  R: WIKI + "7/72/Chess_rlt45.svg", B: WIKI + "b/b1/Chess_blt45.svg",
+  N: WIKI + "7/70/Chess_nlt45.svg", P: WIKI + "4/45/Chess_plt45.svg",
+  k: WIKI + "f/f0/Chess_kdt45.svg", q: WIKI + "4/47/Chess_qdt45.svg",
+  r: WIKI + "f/ff/Chess_rdt45.svg", b: WIKI + "9/98/Chess_bdt45.svg",
+  n: WIKI + "e/ef/Chess_ndt45.svg", p: WIKI + "c/c7/Chess_pdt45.svg",
+};
+function renderBoard(el, fen, lastUci, flipped) {
+  const rows = fen.split(" ")[0].split("/");
+  const grid = [];
+  for (let r = 0; r < 8; r++) {
+    const cells = [];
+    for (const ch of rows[r]) {
+      if (/\d/.test(ch)) for (let i = 0; i < +ch; i++) cells.push("");
+      else cells.push(ch);
+    }
+    grid.push(cells);
+  }
+  const hl = new Set();
+  if (lastUci && lastUci.length >= 4) [lastUci.slice(0, 2), lastUci.slice(2, 4)].forEach(sq => hl.add(sq));
+  let html = "";
+  for (let vr = 0; vr < 8; vr++) for (let vf = 0; vf < 8; vf++) {
+    const r = flipped ? 7 - vr : vr, f = flipped ? 7 - vf : vf;
+    const file = "abcdefgh"[f], rank = 8 - r, sqName = file + rank;
+    const piece = grid[r][f];
+    const cls = ((r + f) % 2 ? "dark" : "light") + (hl.has(sqName) ? " hl" : "");
+    let coords = "";
+    if (vr === 7) coords += `<span class="coord file">${file}</span>`;
+    if (vf === 0) coords += `<span class="coord rank">${rank}</span>`;
+    const img = piece ? `<img class="pc" src="${PIECE_IMG[piece]}" alt="${piece}" draggable="false">` : "";
+    html += `<div class="sq ${cls}">${coords}${img}</div>`;
+  }
+  el.innerHTML = html;
+}
+
+/* eval → % of bar that is white (white's advantage proportion) */
+function evalToWhitePct(ev) {
+  const e = Math.max(-10, Math.min(10, ev));
+  return 100 / (1 + Math.pow(10, -e / 4));
+}
+
+/* display text — "M3" for forced mate, normal eval otherwise */
+function evalText(eval_p, mate_in) {
+  if (mate_in != null && mate_in !== 0) return `M${Math.abs(mate_in)}`;
+  const v = Math.max(-99, Math.min(99, eval_p));
+  return (v > 0 ? "+" : "") + v.toFixed(1);
+}
+
+/* update the eval bar fill and text labels correctly for either board orientation */
+function updateEvalBar(root, eval_p, mate_in, flipped) {
+  const wpct = evalToWhitePct(eval_p);
+  const fill = root.querySelector(".evalbar .white-fill");
+  // wpct = how much of the bar belongs to white.
+  // Standard (white at bottom): fill grows from bottom → height=wpct%, bottom=0.
+  // Flipped (black at bottom, white at top): fill grows from top → height=wpct%, top=0.
+  fill.style.height = wpct + "%";
+  if (flipped) {
+    fill.style.top = "0"; fill.style.bottom = "";
+  } else {
+    fill.style.bottom = "0"; fill.style.top = "";
+  }
+  const txt = evalText(eval_p, mate_in);
+  // Show the text on whichever side is ahead — above black text in black's portion, below in white's.
+  const whiteAhead = mate_in != null ? mate_in > 0 : eval_p > 0;
+  root.querySelector(".evalbar .num.top").textContent = whiteAhead ? "" : txt;
+  root.querySelector(".evalbar .num.bottom").textContent = whiteAhead ? txt : "";
+}
+
+/* ---------- move info ---------- */
+function describe(mv, prev) {
+  if (!mv) return "Initial position. Use the arrow buttons or click a move in the list.";
+  const side = mv.player === "maia" ? "maia3 (opponent)" : (mv.player === "cognimax" ? "CogniMax" : "Stockfish (control)");
+  const evDisp = evalText(mv.eval_p, mv.mate_in);
+  let s = `<b>${mv.san}</b> · ${side} · evaluation after: <b>${evDisp}</b> (White's perspective)`;
+  if (mv.dec === "trap_played") {
+    s += `<br><b class="trap">Trap played</b> — expected score ${mv.ev.toFixed(2)} vs ${(mv.evs ?? 0).toFixed(2)} for the safest alternative. Predicted probability of an inaccurate reply: <b>${Math.round(100 * (mv.bp ?? 0))}%</b>.`;
+    if (mv.plan) s += `<span class="plan">Intended continuation: ${mv.plan}</span>`;
+    s += `<br><span class="small">Step forward one move to see the opponent's response.</span>`;
+  } else if (mv.dec === "trap_rejected") {
+    s += `<br><b class="rej">Trap rejected</b> — considered <b>${mv.trap_san || mv.trap || "?"}</b> (expected score ${(mv.evt ?? 0).toFixed(2)} vs ${(mv.evs ?? 0).toFixed(2)} safe). At this rating the predicted refutation rate is too high.`;
+    if (mv.plan) s += `<span class="plan">Considered continuation: ${mv.plan}</span>`;
+  } else if (mv.dec === "forced_mate") {
+    s += `<br><b>Forced mate</b> — following the mating line.`;
+  } else if (mv.dec === "only_move") {
+    s += `<br>Only legal move.`;
+  } else if (mv.dec === "safe") {
+    s += `<br>Standard move.`;
+    if (mv.cb != null && mv.cb >= 0.15)
+      s += ` maia3 estimates <b>${Math.round(100 * mv.cb)}%</b> chance the reply loses ground.`;
+  }
+  if (mv.player === "maia" && prev && prev.dec === "trap_played" && prev.react) {
+    const r = prev.react, pTxt = r.p != null ? ` (maia3 gave this reply ${Math.round(100 * r.p)}%)` : "";
+    if (r.hit)
+      s += `<br><span class="react fell">This reply is the anticipated error${pTxt} — trap succeeded.</span>`;
+    else if (r.fell)
+      s += `<br><span class="react fell">This reply loses ground${pTxt}, though not the anticipated error — unforced error.</span>`;
+    else
+      s += `<br><span class="react refuted">This reply avoids the trap${pTxt} — trap failed.</span>`;
+  }
+  return s;
+}
+
+/* ---------- game viewer ---------- */
+class Viewer {
+  constructor(rootId, label) {
+    this.root = document.getElementById(rootId);
+    this.label = label; this.flipped = false; this.ply = 0; this.gameId = null;
+    this.chartReady = false; this.other = null;
+    this.root.innerHTML = `
+      <div class="controls">
+        <b>${label}</b>
+        <select class="selPhase"><option value="cognimax">CogniMax</option><option value="baseline">Stockfish (control)</option></select>
+        <select class="selBand"></select>
+        <select class="selGame" style="max-width:230px"></select>
+        <button class="btnFlip" title="Flip board">⇅</button>
+      </div>
+      <div class="gamebanner"></div>
+      <div class="boardwrap">
+        <div class="evalbar"><div class="white-fill"></div><span class="num top"></span><span class="num bottom"></span></div>
+        <div class="board"></div>
+      </div>
+      <div class="nav">
+        <button class="b0">|&lt;</button><button class="b1">&lt;</button>
+        <button class="b2">&gt;</button><button class="b3">&gt;|</button>
+        <span class="plyLabel small" style="align-self:center;margin-left:8px"></span>
+      </div>
+      <div class="info"></div>
+      <div class="movelist"></div>
+      <div class="evalchart"></div>`;
+    this.$ = sel => this.root.querySelector(sel);
+    this.$(".selBand").innerHTML = BANDS.map(b => `<option>${b}</option>`).join("");
+    this.$(".selPhase").onchange = () => this.refreshGames();
+    this.$(".selBand").onchange = () => this.refreshGames();
+    this.$(".selGame").onchange = () => this.load(this.$(".selGame").value, 0);
+    this.$(".btnFlip").onclick = () => { this.flipped = !this.flipped; this.draw(); };
+    this.$(".b0").onclick = () => this.nav(-1e9);
+    this.$(".b1").onclick = () => this.nav(-1);
+    this.$(".b2").onclick = () => this.nav(1);
+    this.$(".b3").onclick = () => this.nav(1e9);
+    this.refreshGames();
+  }
+  refreshGames() {
+    const phase = this.$(".selPhase").value, band = +this.$(".selBand").value;
+    const games = RESULTS.filter(r => r.phase === phase && r.opponent_elo === band);
+    this.$(".selGame").innerHTML = games.map(g =>
+      `<option value="${g.game_id}">${g.game_id} · ${g.result} (${g.winner}) · ${g.num_moves}mv</option>`).join("");
+    if (games.length) this.load(games[0].game_id, 0);
+    else { this.$(".board").innerHTML = ""; this.$(".movelist").innerHTML = "<i>no games</i>"; this.$(".gamebanner").innerHTML = ""; }
+  }
+  load(gameId, ply) {
+    this.gameId = gameId; this.ply = ply ?? 0;
+    const g = RESULTS.find(r => r.game_id === gameId);
+    this.flipped = g && g.engine_color === "black";
+    const sel = this.$(".selGame");
+    if (sel.value !== gameId) {
+      this.$(".selPhase").value = g.phase;
+      this.$(".selBand").value = g.opponent_elo;
+      const games = RESULTS.filter(r => r.phase === g.phase && r.opponent_elo === g.opponent_elo);
+      sel.innerHTML = games.map(x =>
+        `<option value="${x.game_id}">${x.game_id} · ${x.result} (${x.winner}) · ${x.num_moves}mv</option>`).join("");
+      sel.value = gameId;
+    }
+    if (g) {
+      const eng = g.phase === "cognimax" ? "CogniMax" : "Stockfish (control)";
+      const res = g.winner === "engine" ? `${eng} won` : g.winner === "draw" ? "draw" : "maia3 won";
+      const accTxt = g.engine_accuracy != null
+        ? ` · Engine acc: ${accChip(g.engine_accuracy)} · Opp acc: ${accChip(g.opponent_accuracy)}`
+        : "";
+      this.$(".gamebanner").innerHTML =
+        `<span class="chip ${g.engine_color}"></span> <b>${eng}</b> as ${g.engine_color}
+         · vs maia3-${g.opponent_elo} · ${g.result} (${res}, ${(g.termination || "").replaceAll("_", " ")})${accTxt}`;
+    }
+    this.drawMoveList(); this.drawChart(); this.draw();
+  }
+  nav(d) {
+    const n = (FENS[this.gameId] || [""]).length - 1;
+    this.ply = Math.max(0, Math.min(n, this.ply + d));
+    this.draw();
+    if (document.getElementById("syncBox").checked && this.other && Math.abs(d) <= 1) {
+      const on = (FENS[this.other.gameId] || [""]).length - 1;
+      this.other.ply = Math.max(0, Math.min(on, this.other.ply + d));
+      this.other.draw();
+    }
+  }
+  draw() {
+    const fens = FENS[this.gameId] || ["8/8/8/8/8/8/8/8 w - - 0 1"];
+    const mvs = MOVES[this.gameId] || [];
+    const mv = this.ply > 0 ? mvs[this.ply - 1] : null;
+    const prev = this.ply > 1 ? mvs[this.ply - 2] : null;
+    renderBoard(this.$(".board"), fens[this.ply], mv ? mv.uci : null, this.flipped);
+    const ev = mv ? mv.eval_p : 0, mate_in = mv ? mv.mate_in : null;
+    updateEvalBar(this.root, ev, mate_in, this.flipped);
+    this.$(".plyLabel").textContent = `ply ${this.ply}/${fens.length - 1}`;
+    this.$(".info").innerHTML = describe(mv, prev);
+    this.root.querySelectorAll(".mv").forEach((el, i) => el.classList.toggle("cur", i === this.ply - 1));
+    const cur = this.root.querySelector(".mv.cur");
+    if (cur) cur.scrollIntoView({ block: "nearest" });
+    if (this.chartReady) {
+      Plotly.relayout(this.$(".evalchart"),
+        { shapes: [{ type: "line", x0: this.ply, x1: this.ply, y0: -8, y1: 8,
+                     line: { color: "#b6442c", width: 1, dash: "dot" } }] });
+    }
+  }
+  drawMoveList() {
+    const mvs = MOVES[this.gameId] || [];
+    let html = "";
+    mvs.forEach((m, i) => {
+      if (i % 2 === 0) html += `<span class="small">${1 + Math.floor(i / 2)}.</span> `;
+      const badge = m.dec === "trap_played" ? `<span class="badge trap_played">TRAP</span>`
+                  : m.dec === "trap_rejected" ? `<span class="badge trap_rejected">REJ</span>`
+                  : m.dec === "forced_mate" ? `<span class="badge forced_mate">MATE</span>` : "";
+      html += `<span class="mv" onclick="V['${this.label}'].seek(${i + 1})">${m.san}${badge}</span> `;
+    });
+    this.$(".movelist").innerHTML = html || "<i>empty game</i>";
+  }
+  seek(ply) { this.ply = ply; this.draw(); }
+  drawChart() {
+    const mvs = MOVES[this.gameId] || [];
+    const clip = v => Math.max(-8, Math.min(8, v));
+    const trapPts = mvs.map((m, i) => ({ m, i })).filter(o =>
+      o.m.dec === "trap_played" || o.m.dec === "trap_rejected");
+    Plotly.newPlot(this.$(".evalchart"), [
+      { x: mvs.map((m, i) => i + 1), y: mvs.map(m => clip(m.eval_p)), mode: "lines", name: "eval",
+        line: { color: "#6b5640" }, fill: "tozeroy", fillcolor: "rgba(107,86,64,.12)" },
+      { x: trapPts.map(o => o.i + 1), y: trapPts.map(o => clip(o.m.eval_p)), mode: "markers",
+        name: "trap decisions",
+        marker: { size: 9, color: trapPts.map(o => o.m.dec === "trap_played" ? "#b6442c" : "#8a6d9e") } },
+    ], { margin: { t: 6, b: 30, l: 40, r: 8 }, height: 185, showlegend: false,
+         xaxis: { title: { text: "ply" } },
+         yaxis: { title: { text: "eval (White)" }, range: [-8.5, 8.5] },
+         paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)" }, NOBAR);
+    this.chartReady = true;
+  }
+}
+
+/* ---------- trap explorer ---------- */
+function buildTraps() {
+  const rows = [];
+  for (const gid in MOVES) for (const m of MOVES[gid]) {
+    if (m.dec === "trap_played" || m.dec === "trap_rejected") {
+      const g = RESULTS.find(r => r.game_id === gid);
+      rows.push({ gid, band: g ? g.opponent_elo : "?", m });
+    }
+  }
+  rows.sort((a, b) => a.band - b.band || a.gid.localeCompare(b.gid) || (a.m.ply - b.m.ply));
+  let html = `<tr><th>Game</th><th>Elo</th><th>Move #</th><th>Decision</th><th>Move</th>
+    <th>Expected score</th><th>Safe expected score</th><th>Predicted error prob</th>
+    <th>Intended continuation</th><th>Opponent response</th><th>Game result</th></tr>`;
+  for (const r of rows) {
+    const g = RESULTS.find(x => x.game_id === r.gid);
+    const moveSan = r.m.dec === "trap_played" ? r.m.san : (r.m.trap_san || r.m.trap || "?");
+    const react = r.m.dec !== "trap_played" ? "—"
+      : !r.m.react ? "(game ended)"
+      : r.m.react.hit ? `<span class="ok">anticipated error</span> (${r.m.react.san})`
+      : r.m.react.fell ? `<span class="ok">other losing reply</span> (${r.m.react.san})`
+      : `<span class="no">trap avoided</span> (${r.m.react.san})`;
+    html += `<tr>
+      <td class="clickable" onclick="openInReplay('${r.gid}',${r.m.ply})">${r.gid}</td>
+      <td>${r.band}</td><td>${Math.ceil(r.m.ply / 2)}</td>
+      <td><span class="badge ${r.m.dec}" style="display:inline-block">${r.m.dec === "trap_played" ? "TRAP" : "REJ"}</span></td>
+      <td>${moveSan}</td>
+      <td>${(r.m.dec === "trap_played" ? r.m.ev : r.m.evt ?? 0).toFixed(2)}</td>
+      <td>${(r.m.evs ?? 0).toFixed(2)}</td>
+      <td>${Math.round(100 * (r.m.bp ?? 0))}%</td>
+      <td class="plan-cell">${r.m.plan || "—"}</td>
+      <td>${react}</td>
+      <td>${g ? g.result + " (" + g.winner + ")" : ""}</td></tr>`;
+  }
+  document.getElementById("trapTable").innerHTML = rows.length ? html
+    : "<tr><td colspan='11' style='padding:18px;font-style:italic'>No trap decisions recorded (yet).</td></tr>";
+}
+
+function openInReplay(gid, ply) {
+  showTab("replay");
+  V.A.load(gid, ply);
+}
+
+/* ---------- lambda sweep ---------- */
+function fmt(x, d) { return x == null ? "—" : Number(x).toFixed(d); }
+function buildLambda() {
+  const L = DATA.lambda_sweep;
+  if (!L) { document.getElementById("navLambda").style.display = "none"; return; }
+  const arms = L.arms;
+
+  let h1 = "<tr><th>Band</th>" + arms.map(a => `<th>${a}</th>`).join("") + "</tr>";
+  const wr = {}; (L.win_rate || []).forEach(r => { wr[r.band + "|" + r.arm] = r.engine_score; });
+  for (const b of L.bands)
+    h1 += "<tr><td>" + b + "</td>" + arms.map(a => `<td>${wr[b+"|"+a] != null ? pct(wr[b+"|"+a]) : "—"}</td>`).join("") + "</tr>";
+  document.getElementById("lambdaWinTable").innerHTML = h1;
+
+  const slope = {}; (L.eval_slope30 || []).forEach(r => { slope[r.band + "|" + r.arm] = r.eval_slope30; });
+  let h2 = "<tr><th>Band</th>" + arms.map(a => `<th>${a}</th>`).join("") + "</tr>";
+  for (const b of L.bands)
+    h2 += "<tr><td>" + b + "</td>" + arms.map(a => `<td>${fmt(slope[b+"|"+a], 4)}</td>`).join("") + "</tr>";
+  document.getElementById("lambdaSlopeTable").innerHTML = h2;
+
+  let h3 = `<tr><th>Band</th><th>Arm</th><th>n pairs</th><th>Mean delta slope</th>
+    <th>Effect size (d)</th><th>Wilcoxon p</th><th>p (Holm)</th></tr>`;
+  for (const r of (L.paired_vs_control || []))
+    h3 += `<tr><td>${r.band}</td><td>${r.arm}</td><td>${r.n_pairs}</td>
+      <td>${fmt(r.mean_delta_slope, 4)}</td><td>${fmt(r.effect_size, 2)}</td>
+      <td>${fmt(r.wilcoxon_p, 4)}</td><td>${fmt(r.p_holm, 4)}</td></tr>`;
+  document.getElementById("lambdaPairedTable").innerHTML = h3;
+
+  let h4 = "<tr><th>Arm</th><th>Kendall tau</th><th>p value</th></tr>";
+  for (const r of (L.advantage_curve_trend || []))
+    h4 += `<tr><td>${r.arm}</td><td>${fmt(r.kendall_tau, 3)}</td><td>${fmt(r.p_value, 4)}</td></tr>`;
+  document.getElementById("lambdaTrendTable").innerHTML = h4;
+
+  if (L.shape_png_b64)
+    document.getElementById("lambdaShapeImg").src = "data:image/png;base64," + L.shape_png_b64;
+  else
+    document.getElementById("lambdaShapeImg").style.display = "none";
+}
+
+/* ---------- boot ---------- */
+document.getElementById("geElo").innerHTML =
+  '<option value="">All</option>' + BANDS.map(b => `<option value="${b}">${b}</option>`).join("");
+
+buildOverview();
+buildExplorer();
+const V = {};
+V.A = new Viewer("viewerA", "A");
+V.B = new Viewer("viewerB", "B");
+V.A.other = V.B; V.B.other = V.A;
+buildTraps();
+buildLambda();
+
+document.addEventListener("keydown", e => {
+  if (!document.getElementById("tab-replay").classList.contains("active")) return;
+  if (e.key === "ArrowLeft") V.A.nav(-1);
+  if (e.key === "ArrowRight") V.A.nav(1);
+});
+</script>
+</body>
+</html>

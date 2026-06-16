@@ -1,0 +1,38 @@
+[
+ {
+  "line": [
+   "e2e4",
+   "d7d6",
+   "d2d4",
+   "g8f6",
+   "b1c3",
+   "g7g6"
+  ],
+  "eval_cp": 69,
+  "rejected": false
+ },
+ {
+  "line": [
+   "d2d4",
+   "e7e6",
+   "c2c4",
+   "g8f6",
+   "g1f3",
+   "d7d5"
+  ],
+  "eval_cp": 42,
+  "rejected": false
+ },
+ {
+  "line": [
+   "d2d4",
+   "b8c6",
+   "c2c4",
+   "d7d5",
+   "c4d5",
+   "d8d5"
+  ],
+  "eval_cp": 54,
+  "rejected": false
+ }
+]
