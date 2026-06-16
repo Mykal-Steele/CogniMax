@@ -39,8 +39,8 @@ import pandas as pd
 from scipy.special import logsumexp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "out")
-SF = os.path.join(HERE, "stockfish", "stockfish-ubuntu-x86-64-avx2")
+OUT = os.path.join(HERE, "..", "out")
+SF = os.path.join(HERE, "..", "stockfish", "stockfish-ubuntu-x86-64-avx2")
 RUN = "/home/oakar/Projects/CogniMax/cognimax_run/run2"
 LAMBDAS = [-16, -8, -4, 0, 4, 8, 16]
 ELOS = [600, 1000, 1400, 1800]

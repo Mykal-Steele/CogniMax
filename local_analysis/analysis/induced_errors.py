@@ -12,7 +12,7 @@ import pandas as pd
 from scipy import stats
 
 RUN = "/home/oakar/Projects/CogniMax/cognimax_run/run2"
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out")
 THRESH = 0.10
 
 mv = pd.read_csv(os.path.join(RUN, "moves.csv"))

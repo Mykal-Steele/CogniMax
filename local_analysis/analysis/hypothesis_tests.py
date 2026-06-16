@@ -39,8 +39,8 @@ from scipy import stats
 
 RUN = "/home/oakar/Projects/CogniMax/cognimax_run/run2"
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "out")
-SF = os.path.join(HERE, "stockfish", "stockfish-ubuntu-x86-64-avx2")
+OUT = os.path.join(HERE, "..", "out")
+SF = os.path.join(HERE, "..", "stockfish", "stockfish-ubuntu-x86-64-avx2")
 rng = np.random.default_rng(17)
 
 res = pd.read_csv(os.path.join(RUN, "results.csv"))

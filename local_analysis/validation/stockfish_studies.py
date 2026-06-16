@@ -37,7 +37,7 @@ from scipy import stats
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RUN = "/home/oakar/Projects/CogniMax/cognimax_run/run2"
-OUT = os.path.join(HERE, "out")
+OUT = os.path.join(HERE, "..", "out")
 
 # engine constants mirrored from build_notebook.py (run3 design)
 ROOT_MULTIPV = 12
@@ -47,7 +47,7 @@ BUDGETS = [2_000, 6_000, 10_000, 20_000]
 REF_NODES = 200_000
 DEEP_DEPTH = 18
 
-SF_DEFAULT = os.path.join(HERE, "stockfish", "stockfish-ubuntu-x86-64-avx2")
+SF_DEFAULT = os.path.join(HERE, "..", "stockfish", "stockfish-ubuntu-x86-64-avx2")
 
 
 def exp_of(info, pov, board):

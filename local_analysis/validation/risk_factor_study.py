@@ -34,7 +34,7 @@ import pandas as pd
 from scipy.special import logsumexp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "out")
+OUT = os.path.join(HERE, "..", "out")
 TRAP_MARGIN = 0.05
 LAMBDA_MAX = 4.0
 RHOS = [0.0, 0.25, 0.5, 0.75, 1.0]

@@ -31,8 +31,8 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RUN = "/home/oakar/Projects/CogniMax/cognimax_run/run2"
-OUT = os.path.join(HERE, "out")
-SF = os.path.join(HERE, "stockfish", "stockfish-ubuntu-x86-64-avx2")
+OUT = os.path.join(HERE, "..", "out")
+SF = os.path.join(HERE, "..", "stockfish", "stockfish-ubuntu-x86-64-avx2")
 
 CANDIDATE_DEPTH = 8
 DEEP_DEPTH = 18

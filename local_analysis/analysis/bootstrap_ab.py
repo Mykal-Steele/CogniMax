@@ -10,7 +10,7 @@ import pandas as pd
 
 RUN = "/home/oakar/Projects/CogniMax/cognimax_run/run2"
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "out")
+OUT = os.path.join(HERE, "..", "out")
 B = 5000
 rng = np.random.default_rng(7)
 

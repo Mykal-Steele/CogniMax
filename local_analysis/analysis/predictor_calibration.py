@@ -23,7 +23,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 RUN = "/home/oakar/Projects/CogniMax/cognimax_run/run2"
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out")
 os.makedirs(OUT, exist_ok=True)
 
 mv = pd.read_csv(os.path.join(RUN, "moves.csv"))
