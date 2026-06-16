@@ -7,9 +7,8 @@ __pycache__/
 .venv/
 local_analysis/.venv-maia/
 
-# Stockfish binary (large)
-local_analysis/stockfish/stockfish-ubuntu-x86-64-avx2
-local_analysis/stockfish/src/
+# Stockfish — third-party engine, only the folder itself tracked for path reference
+local_analysis/stockfish/
 
 # Log files
 *.log

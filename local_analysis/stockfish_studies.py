@@ -36,7 +36,7 @@ import pandas as pd
 from scipy import stats
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RUN = "/home/oakar/Downloads/cognimax_results_run2"
+RUN = "/home/oakar/Projects/CogniMax/cognimax_run/run2"
 OUT = os.path.join(HERE, "out")
 
 # engine constants mirrored from build_notebook.py (run3 design)

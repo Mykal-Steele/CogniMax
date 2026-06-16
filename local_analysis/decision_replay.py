@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 
 # ---------------------------------------------------------------- constants
-MOVES_CSV = "/home/oakar/Downloads/cognimax_results_run2/moves.csv"
+MOVES_CSV = "/home/oakar/Projects/CogniMax/cognimax_run/run2/moves.csv"
 OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 OUT_CSV = os.path.join(OUT_DIR, "decision_replay.csv")
 OUT_MD = os.path.join(OUT_DIR, "decision_replay.md")

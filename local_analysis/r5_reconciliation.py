@@ -11,7 +11,7 @@ import os
 import numpy as np
 import pandas as pd
 
-RUN = "/home/oakar/Downloads/cognimax_results_run2"
+RUN = "/home/oakar/Projects/CogniMax/cognimax_run/run2"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 rng = np.random.default_rng(11)
 

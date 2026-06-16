@@ -21,7 +21,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-RUN = "/home/oakar/Downloads/cognimax_results_run2"
+RUN = "/home/oakar/Projects/CogniMax/cognimax_run/run2"
 mv = pd.read_csv(f"{RUN}/moves.csv")
 res = pd.read_csv(f"{RUN}/results.csv")
 

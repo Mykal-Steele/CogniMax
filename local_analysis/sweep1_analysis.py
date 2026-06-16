@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import mannwhitneyu
 
-DATA = "/home/oakar/Downloads/cognimax_results_sweep1"
+DATA = "/home/oakar/Projects/CogniMax/cognimax_run/sweep1"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 os.makedirs(OUT, exist_ok=True)
 

@@ -8,7 +8,7 @@ import os
 import numpy as np
 import pandas as pd
 
-RUN = "/home/oakar/Downloads/cognimax_results_run2"
+RUN = "/home/oakar/Projects/CogniMax/cognimax_run/run2"
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 B = 5000

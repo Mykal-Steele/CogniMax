@@ -30,7 +30,7 @@ import numpy as np
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RUN = "/home/oakar/Downloads/cognimax_results_run2"
+RUN = "/home/oakar/Projects/CogniMax/cognimax_run/run2"
 OUT = os.path.join(HERE, "out")
 SF = os.path.join(HERE, "stockfish", "stockfish-ubuntu-x86-64-avx2")
 

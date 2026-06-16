@@ -39,8 +39,8 @@ TRAP_MARGIN = 0.05
 LAMBDA_MAX = 4.0
 RHOS = [0.0, 0.25, 0.5, 0.75, 1.0]
 
-SWEEP2 = "/home/oakar/Downloads/cognimax_results_sweep2/moves.csv"
-RUN2 = "/home/oakar/Downloads/cognimax_results_run2/moves.csv"
+SWEEP2 = "/home/oakar/Projects/CogniMax/cognimax_run/sweep2/moves.csv"
+RUN2 = "/home/oakar/Projects/CogniMax/cognimax_run/run2/moves.csv"
 EVMAX = {"cm_EV_TIEBREAK_MAX_0.06": 0.06, "cm_EV_TIEBREAK_MAX_0.08": 0.08,
          "candidate": 0.06}
 
