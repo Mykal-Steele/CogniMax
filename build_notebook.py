@@ -305,11 +305,17 @@ import chess
 import chess.engine
 
 # ---- experiment size -------------------------------------------------------
-QUICK_MODE = False           # True: 10 games/condition (~1-1.5 h) to validate
-                             # False: the proposal's full 100 games (~9-12 h,
-                             # resumable across sessions - just rerun the loop)
-GAMES_PER_CONDITION = 10 if QUICK_MODE else 100
-ELO_BANDS = [600, 800, 1000, 1200, 1400, 1600, 1800, 2000]  # evenly spaced
+QUICK_MODE = False           # True: quick validation pass (~1 h)
+                             # False: full production run (resumable)
+# ---- adaptive lambda design (Run 6) ----------------------------------------
+# 50 openings × 2 sides = 100 games/band across all 8 bands (800 total).
+# Primary question: does an Elo-scheduled lambda flatten the advantage curve?
+# Paired protocol retained so per-opening variance is eliminated (same benefit
+# as Run 5 but now across all 8 bands, giving n=100 paired at each).
+PAIRED = True                # True: play same openings for both arms
+PAIRED_N_OPENINGS = 5 if QUICK_MODE else 50
+GAMES_PER_CONDITION = PAIRED_N_OPENINGS * 2   # 10 quick / 100 full
+ELO_BANDS = [600, 800, 1000, 1200, 1400, 1600, 1800, 2000]   # all 8 bands
 PHASES = ["baseline", "cognimax"]           # phase 1 control, phase 2 SCES
 
 # ---- SCES constants (names/values from the proposal) ------------------------
@@ -351,6 +357,20 @@ EV_TIEBREAK_MIN = 0.01   # band vs a 2000-rated opponent
 RISK_FACTOR = 0.5
 LAMBDA_MAX = 16.0
 LAMBDA = LAMBDA_MAX * (2 * RISK_FACTOR - 1)   # = 0.0 at the default
+LAMBDA_SCHEDULE = {    # per-band Elo-scheduled lambda (Run 6 primary hypothesis)
+    600: -16, 800: -4, 1000: 0, 1200: 4, 1400: 8, 1600: 10, 1800: 12, 2000: 12,
+}   # λ<0 = risk-averse (cautious against freely-blundering opponents at low Elo)
+    # λ>0 = risk-seeking (exploit patterned mistakes at high Elo)
+    # Evidence: Run 4 lambda_sweep showed λ=−16 most significant at 600; all arms beat ctrl
+
+# ---- X0: Stockfish Skill Level opponent (Elo 1400–2000 only; SL doesn't reach <1000 Elo) --
+SKILL_LEVEL_MAP = {1400: 5, 1600: 10, 1800: 15, 2000: 18}
+
+# ---- X6: Lc0 opponent at calibrated node count per Elo band ----------------------------
+# Defaults — update LCO_NODES_MAP after running calibration (50 games per node count).
+# Target: Stockfish depth=8 win rate 65–80% vs Lc0 at each node count.
+LCO_BINARY = "lc0"          # on PATH via AUR; default network at /usr/share/lc0/ auto-loaded
+LCO_NODES_MAP = {600: 50, 1000: 100, 1600: 200, 2000: 500}
 
 
 def ev_tiebreak(elo):
@@ -370,14 +390,17 @@ MAX_PLIES = 300           # hard cap; longer games are adjudicated as draws
 
 # ---- models / reproducibility ----------------------------------------------
 MAIA_MODEL = "maia3-5m"   # 21 MB; "maia3-23m"/"maia3-79m" = stronger prediction, slower
+OPPONENT_MODEL = MAIA_MODEL  # "maia3-5m" normally; set "maia3-23m" for X2 cross-model test
 TEMPERATURE = 1.0          # opponent sampling temperature (1.0 = human-like variety)
 SEED = 42
-RUN_ID = "run4"            # new RUN_ID = fresh dataset folder
+RUN_ID = "run6"            # new RUN_ID = fresh dataset folder
                            # run1 = pilot, strength-limited baseline protocol
                            # run2 = pilot, matched control but top-4-only
                            #        candidates (insufficient trap coverage)
                            # run3 = QUICK_MODE validation pass
-                           # run4 = full production run (100 games/condition)
+                           # run4 = full 100 games/condition, 8 bands, LAMBDA=0
+                           # run5 = paired top-up at Elo 600 and 1000, LAMBDA=0
+                           # run6 = adaptive lambda schedule, all 8 bands, 100 paired/band
 
 # ---- the control player ------------------------------------------------------
 # The control is FULL-STRENGTH Stockfish searching to the same depth CogniMax
@@ -393,6 +416,7 @@ CONTROL_DEPTH = CANDIDATE_DEPTH   # matched search budget, by construction
 CONFIG = {
     "control": f"stockfish-full-depth{CONTROL_DEPTH}",
     "quick_mode": QUICK_MODE, "games_per_condition": GAMES_PER_CONDITION,
+    "paired": PAIRED, "paired_n_openings": PAIRED_N_OPENINGS,
     "elo_bands": ELO_BANDS, "prob_threshold": PROB_THRESHOLD,
     "depth_limit": DEPTH_LIMIT, "trap_margin": TRAP_MARGIN,
     "k_top": K_TOP, "k_provocative": K_PROVOCATIVE, "root_multipv": ROOT_MULTIPV,
@@ -400,6 +424,7 @@ CONFIG = {
     "ev_tiebreak_max": EV_TIEBREAK_MAX, "ev_tiebreak_min": EV_TIEBREAK_MIN,
     "k_inner": K_INNER, "maia_multipv": MAIA_MULTIPV,
     "risk_factor": RISK_FACTOR, "lambda_max": LAMBDA_MAX, "lambda": LAMBDA,
+    "lambda_schedule": {str(k): v for k, v in LAMBDA_SCHEDULE.items()},
     "leaf_nodes": LEAF_NODES, "candidate_depth": CANDIDATE_DEPTH,
     "quick_eval_nodes": QUICK_EVAL_NODES, "max_plies": MAX_PLIES,
     "maia_model": MAIA_MODEL, "temperature": TEMPERATURE, "seed": SEED,
@@ -677,9 +702,84 @@ def maia_policy(board, elo):
     return maia_query(board, elo)[1]
 
 
+_MAIA_OPPONENT = None
+_MAIA_OPPONENT_LOCK = threading.Lock()
+
+
+def get_opponent_maia():
+    \"\"\"Returns the maia instance used for opponent move sampling.
+    Same as predictor by default; X2 cross-model sets OPPONENT_MODEL != MAIA_MODEL.\"\"\"
+    global _MAIA_OPPONENT
+    if _MAIA_OPPONENT is not None:
+        return _MAIA_OPPONENT
+    with _MAIA_OPPONENT_LOCK:
+        if _MAIA_OPPONENT is None:
+            if OPPONENT_MODEL == MAIA_MODEL:
+                _MAIA_OPPONENT = maia
+            else:
+                import maia3 as _maia3_mod
+                _MAIA_OPPONENT = _maia3_mod.Maia(model=OPPONENT_MODEL)
+    return _MAIA_OPPONENT
+
+
 def maia_sample(board, elo):
     \"\"\"One human-like move - this is how the simulated opponent plays.\"\"\"
-    return maia_query(board, elo)[0]
+    opp = get_opponent_maia()
+    if opp is maia:
+        return maia_query(board, elo)[0]  # existing fast path
+    # X2 cross-model path: sample from OPPONENT_MODEL (e.g. maia3-23m)
+    with _MAIA_LOCK:
+        opp.self_elo = elo
+        opp.oppo_elo = elo
+        opp.multipv = MAIA_MULTIPV
+        opp.board = board.copy()
+        opp._reset_history()
+        sampled, top = opp.score_moves()
+    dist = [(item["move"], float(item["policy"])) for item in top]
+    legal = [(m, p) for m, p in dist if board.is_legal(m)]
+    if not legal:
+        legal_moves = list(board.legal_moves)
+        return legal_moves[0] if legal_moves else None
+    if not board.is_legal(sampled):
+        sampled = max(legal, key=lambda t: t[1])[0]
+    return sampled
+
+
+_SL_ENGINES = {}
+_SL_ENGINE_LOCK = threading.Lock()
+
+
+def sl_opponent_move(board, band):
+    \"\"\"Stockfish Skill Level opponent — X0 experiment (bands 1400–2000 only).
+    One engine instance per Skill Level; reused across games via lock.\"\"\"
+    sl = SKILL_LEVEL_MAP.get(band, 10)
+    with _SL_ENGINE_LOCK:
+        if sl not in _SL_ENGINES:
+            eng = chess.engine.SimpleEngine.popen_uci(STOCKFISH_PATH, timeout=60)
+            eng.configure({"Skill Level": sl, "Threads": 1, "Hash": 64})
+            _SL_ENGINES[sl] = eng
+        engine = _SL_ENGINES[sl]
+        result = engine.play(board, chess.engine.Limit(depth=CONTROL_DEPTH))
+    return result.move
+
+
+_tls_lc0_engine = threading.local()
+
+
+def _get_lc0_engine():
+    \"\"\"Thread-local lc0 engine — each parallel game gets its own lc0 process.\"\"\"
+    if not hasattr(_tls_lc0_engine, "engine"):
+        _tls_lc0_engine.engine = chess.engine.SimpleEngine.popen_uci(
+            LCO_BINARY, timeout=60)
+    return _tls_lc0_engine.engine
+
+
+def lc0_opponent_move(board, band):
+    \"\"\"Lc0 opponent at calibrated node count for this Elo band — X6 experiment.\"\"\"
+    nodes = LCO_NODES_MAP.get(band, 200)
+    engine = _get_lc0_engine()
+    result = engine.play(board, chess.engine.Limit(nodes=nodes))
+    return result.move
 
 
 _try_half_precision()
@@ -818,6 +918,31 @@ def sf_eval_white(board, limit=QUICK_LIMIT):
     return s.score(mate_score=MATE_SCORE) / 100, s.wdl(model="sf", ply=board.ply()).expectation(), mate
 
 
+def sf_wdl_policy(board, k=12):
+    \"\"\"Stockfish top-k moves normalized by WDL expectation — X1 predictor.
+
+    Returns a probability distribution over the opponent's k best moves,
+    weighted by how likely each move is to win for the side to move.
+    Models strong-play tendency, not human behavior (unlike maia3).\"\"\"
+    analysis = scorer.analyse(
+        board, chess.engine.Limit(nodes=QUICK_EVAL_NODES), multipv=k)
+    if not isinstance(analysis, list):
+        analysis = [analysis]
+    result = []
+    for info in analysis:
+        if "pv" not in info or not info["pv"]:
+            continue
+        move = info["pv"][0]
+        s = info["score"].pov(board.turn)
+        exp = s.wdl(model="sf", ply=board.ply()).expectation()
+        result.append((move, max(exp, 0.001)))  # floor avoids zeros
+    if not result:
+        legal = list(board.legal_moves)
+        return [(m, 1.0 / len(legal)) for m in legal]
+    total = sum(p for _, p in result)
+    return [(m, p / total) for m, p in result]
+
+
 def sf_candidates(board, k, limit=CAND_LIMIT):
     \"\"\"Top-k Stockfish moves: [(move, PovScore), ...] - our candidate moves.\"\"\"
     infos = scorer.analyse(board, limit, multipv=k)
@@ -876,7 +1001,7 @@ class SCESEngine:
 
     def __init__(self, opponent_elo, depth_limit=None, k_top=None,
                  k_provocative=None, k_inner=None, prob_threshold=None,
-                 trap_margin=None, lam=None):
+                 trap_margin=None, lam=None, predictor="maia", tiebreak=True):
         self.elo = opponent_elo
         self.depth_limit = DEPTH_LIMIT if depth_limit is None else depth_limit
         self.k_top = K_TOP if k_top is None else k_top
@@ -884,7 +1009,12 @@ class SCESEngine:
         self.k_inner = K_INNER if k_inner is None else k_inner
         self.prob_threshold = PROB_THRESHOLD if prob_threshold is None else prob_threshold
         self.trap_margin = TRAP_MARGIN if trap_margin is None else trap_margin
-        self.lam = LAMBDA if lam is None else lam
+        band_lam = LAMBDA_SCHEDULE.get(opponent_elo, LAMBDA)
+        self.lam = band_lam if lam is None else lam
+        self.predictor = predictor   # "maia" | "uniform" | "stockfish_wdl"
+        self.tiebreak = tiebreak     # False = pure argmax (no EV_TIEBREAK band rule)
+        if predictor == "uniform":
+            self.prob_threshold = 0.0  # never prune a uniform distribution
         self.tt = TranspositionTable()
         self.pov = None
 
@@ -892,17 +1022,27 @@ class SCESEngine:
         self.tt.clear()
 
     # ---- opponent model --------------------------------------------------
-    def opponent_dist(self, board):
-        \"\"\"Pruned + renormalized human reply distribution.\"\"\"
+    def opponent_dist(self, board, return_mass=False):
+        \"\"\"Pruned + renormalized reply distribution for the opponent predictor.
+        Predictor is set by self.predictor: 'maia' (default), 'uniform', or
+        'stockfish_wdl'. Uniform predictor disables pruning (prob_threshold=0).\"\"\"
         legal = list(board.legal_moves)
         if len(legal) == 1:               # forced reply: no model call needed
-            return [(legal[0], 1.0)]
-        dist = maia_policy(board, self.elo)
+            return ([(legal[0], 1.0)], 1.0) if return_mass else [(legal[0], 1.0)]
+        if self.predictor == "maia":
+            dist = maia_policy(board, self.elo)
+        elif self.predictor == "uniform":
+            dist = [(m, 1.0 / len(legal)) for m in legal]
+        elif self.predictor == "stockfish_wdl":
+            dist = sf_wdl_policy(board)
+        else:
+            raise ValueError(f"Unknown predictor: {self.predictor!r}")
         kept = [(m, p) for m, p in dist if p >= self.prob_threshold]
         if not kept:                      # ultra-flat distribution: keep the top move
             kept = [max(dist, key=lambda t: t[1])]
         total = sum(p for _, p in kept)
-        return [(m, p / total) for m, p in kept]
+        result = [(m, p / total) for m, p in kept]
+        return (result, round(total, 4)) if return_mass else result
 
     # ---- expectimax --------------------------------------------------------
     def value(self, board, depth):
@@ -931,7 +1071,7 @@ class SCESEngine:
             best = v if best is None else max(best, v)
         return sf_eval(board, self.pov) if best is None else best
 
-    def _chance_node(self, board, depth, collect=None):
+    def _chance_node(self, board, depth, collect=None, ppm_out=None):
         \"\"\"Opponent's turn: probability-weighted average over their replies.
 
         When `collect` is given (i.e. only at the root candidates' immediate
@@ -942,10 +1082,17 @@ class SCESEngine:
         worst-for-us-but-still-possible replies more (aggressive: hunts
         blunders). At lambda=0 (the default) this reduces exactly to the plain
         expectation, so deeper, non-collecting plies are always risk-neutral
-        and the default engine is bit-for-bit unchanged.\"\"\"
+        and the default engine is bit-for-bit unchanged.
+        `ppm_out`, when provided alongside `collect`, receives the pre-pruning
+        probability mass retained by the pruning threshold (for Study A logging).\"\"\"
         ev = 0.0
         pairs = []
-        for move, p in self.opponent_dist(board):
+        if collect is not None and ppm_out is not None:
+            dist, ppm = self.opponent_dist(board, return_mass=True)
+            ppm_out[0] = ppm
+        else:
+            dist = self.opponent_dist(board)
+        for move, p in dist:
             board.push(move)
             v = self.value(board, depth - 1)
             board.pop()
@@ -1048,10 +1195,13 @@ class SCESEngine:
             board.push(move)
             t = terminal_value(board, self.pov)
             replies = []
-            ev = t if t is not None else self._chance_node(board, self.depth_limit - 1, collect=replies)
+            ppm_out = [None]
+            ev = t if t is not None else self._chance_node(
+                board, self.depth_limit - 1, collect=replies, ppm_out=ppm_out)
             board.pop()
             cands.append({"move": move, "san": board.san(move), "obj": obj,
-                          "obj_pawns": obj_pawns, "ev": ev, "replies": replies})
+                          "obj_pawns": obj_pawns, "ev": ev,
+                          "pre_prune_mass": ppm_out[0], "replies": replies})
 
         safe = max(cands, key=lambda c: c["obj"])     # objectively best candidate
 
@@ -1070,7 +1220,8 @@ class SCESEngine:
         # noise) and narrows against strong ones. Without this, ties resolve
         # to the safe move and SCES degenerates into plain Stockfish.
         best_ev = max(c["ev"] for c in cands)
-        contenders = [c for c in cands if c["ev"] >= best_ev - ev_tiebreak(self.elo)]
+        tband = ev_tiebreak(self.elo) if self.tiebreak else 0.0
+        contenders = [c for c in cands if c["ev"] >= best_ev - tband]
         chosen = max(contenders, key=lambda c: (c["blunder_prob"], c["ev"]))
 
         traps = [c for c in cands if c["is_trap"]]
@@ -1084,9 +1235,9 @@ class SCESEngine:
 
         return finish(
             chosen["move"], decision,
-            ev_chosen=round(chosen["ev"], 4),
-            ev_best_safe=round(safe["ev"], 4),
-            ev_best_trap=round(best_trap["ev"], 4) if best_trap else None,
+            ev_chosen=round(chosen["ev"], 6),
+            ev_best_safe=round(safe["ev"], 6),
+            ev_best_trap=round(best_trap["ev"], 6) if best_trap else None,
             trap_move_uci=trap_ref["move"].uci() if trap_ref else "",
             trap_move_san=trap_ref["san"] if trap_ref else "",
             trap_plan=self._trap_plan(board, trap_ref, safe["obj"]) if trap_ref else "",
@@ -1094,8 +1245,9 @@ class SCESEngine:
             chosen_blunder_prob=round(chosen["blunder_prob"], 4),
             candidates=[{"move": c["move"].uci(), "san": c["san"],
                          "obj": round(c["obj"], 4), "obj_pawns": round(c["obj_pawns"], 2),
-                         "ev": round(c["ev"], 4), "is_trap": c["is_trap"],
+                         "ev": round(c["ev"], 6), "is_trap": c["is_trap"],
                          "blunder_prob": round(c["blunder_prob"], 4),
+                         "pre_prune_mass": c["pre_prune_mass"],
                          "replies": c["replies"]} for c in cands],
         )
 
@@ -1266,7 +1418,8 @@ RESULTS_FIELDS = ["game_id", "phase", "opponent_elo", "engine_color", "result",
                   "winner", "num_moves", "num_plies", "termination",
                   "traps_played", "traps_rejected", "engine_restarts",
                   "duration_sec", "started_at", "config_hash",
-                  "engine_acpl", "opponent_acpl", "engine_accuracy", "opponent_accuracy"]
+                  "engine_acpl", "opponent_acpl", "engine_accuracy", "opponent_accuracy",
+                  "opening_fen", "opening_idx"]   # paired design fields (None for unpaired runs)
 MOVES_FIELDS = ["game_id", "phase", "opponent_elo", "ply", "move_number", "side",
                 "player", "move_uci", "move_san", "eval_after_pawns", "mate_in",
                 "eval_after_exp", "decision", "ev_chosen", "ev_best_safe",
@@ -1306,16 +1459,18 @@ def baseline_move(engine, limit, board, elo, game_token):
     return engine.play(board, limit, game=game_token).move
 
 
-def play_game(phase, elo, idx, baseline=None, on_ply=None, engine=None):
+def play_game(phase, elo, idx, baseline=None, on_ply=None, engine=None,
+             start_board=None, opening_idx=None):
     \"\"\"Play one full game; returns (game_row, move_rows, final_board).
-    `on_ply(game_id, board, eval_pawns)` is called after every half-move -
-    the run loop uses it for live progress / heartbeat output.
-    `engine` injects a preconfigured SCESEngine (used by the parameter-sweep
-    notebook); by default any non-baseline phase gets a fresh default one.\"\"\"
+    `on_ply(game_id, board, eval_pawns)` is called after every half-move.
+    `engine` injects a preconfigured SCESEngine (sweep notebook use).
+    `start_board` starts from a non-initial position (paired design); if None,
+    starts from the standard starting position.
+    `opening_idx` is stored in game_row for pairing baseline and cognimax.\"\"\"
     import math as _math
     game_id = f"{phase}_e{elo}_g{idx:03d}"
     engine_color = chess.WHITE if idx % 2 == 0 else chess.BLACK
-    board = chess.Board()
+    board = start_board.copy() if start_board is not None else chess.Board()
     sces = engine if engine is not None else (
         SCESEngine(elo) if phase != "baseline" else None)
     game_token = object()           # tells python-chess a new game started
@@ -1404,11 +1559,13 @@ def play_game(phase, elo, idx, baseline=None, on_ply=None, engine=None):
     opponent_acpl = (round(sum(opponent_cp_losses) / len(opponent_cp_losses), 1)
                      if opponent_cp_losses else None)
 
+    start_ply = start_board.ply() if start_board is not None else 0
+    game_plies = board.ply() - start_ply
     game_row = {
         "game_id": game_id, "phase": phase, "opponent_elo": elo,
         "engine_color": "white" if engine_color == chess.WHITE else "black",
         "result": result, "winner": winner,
-        "num_moves": (board.ply() + 1) // 2, "num_plies": board.ply(),
+        "num_moves": (game_plies + 1) // 2, "num_plies": game_plies,
         "termination": termination, "traps_played": traps_played,
         "traps_rejected": traps_rejected,
         "engine_restarts": getattr(scorer, "restarts", 0) + (
@@ -1418,24 +1575,33 @@ def play_game(phase, elo, idx, baseline=None, on_ply=None, engine=None):
         "engine_acpl": engine_acpl, "opponent_acpl": opponent_acpl,
         "engine_accuracy": _acpl_to_acc(engine_acpl) if engine_acpl is not None else None,
         "opponent_accuracy": _acpl_to_acc(opponent_acpl) if opponent_acpl is not None else None,
+        "opening_fen": start_board.fen() if start_board is not None else None,
+        "opening_idx": opening_idx,
     }
     return game_row, move_rows, board
 
 
-def validate_game_record(game_row, move_rows, board):
+def validate_game_record(game_row, move_rows, board, start_board=None):
     \"\"\"Refuse to persist a corrupt game - bad data must never enter the
-    dataset. Raises with a list of everything that is wrong.\"\"\"
+    dataset. Raises with a list of everything that is wrong.
+    `start_board` is the opening position for paired games (None = initial).\"\"\"
     problems = []
-    if not move_rows or board.ply() == 0:
+    # Derive start_ply from the final board and move count — do NOT use
+    # start_board.ply() because save_game_record reconstructs start_board
+    # from a FEN string (no move stack, so .ply() == 0) while the actual
+    # game board still carries the full stack.
+    game_plies = len(move_rows)
+    start_ply = board.ply() - game_plies
+    if not move_rows or game_plies == 0:
         problems.append("empty game")
-    if len(move_rows) != board.ply() or game_row["num_plies"] != board.ply():
-        problems.append(f"{len(move_rows)} move rows / num_plies "
-                        f"{game_row['num_plies']} for {board.ply()} board plies")
-    if [r["ply"] for r in move_rows] != list(range(1, len(move_rows) + 1)):
+    if game_row["num_plies"] != game_plies:
+        problems.append(f"num_plies {game_row['num_plies']} != {game_plies} move rows")
+    expected_ply_nums = list(range(start_ply + 1, start_ply + game_plies + 1))
+    if [r["ply"] for r in move_rows] != expected_ply_nums:
         problems.append("non-contiguous ply numbers")
     if game_row["result"] not in {"1-0", "0-1", "1/2-1/2"}:
         problems.append(f"bad result {game_row['result']!r}")
-    replay = chess.Board()
+    replay = start_board.copy() if start_board is not None else chess.Board()
     try:
         for r in move_rows:
             replay.push_uci(r["move_uci"])
@@ -1449,13 +1615,17 @@ def validate_game_record(game_row, move_rows, board):
                          f"game ({'; '.join(problems)})")
 
 
-def save_game_record(game_row, move_rows, board):
+def save_game_record(game_row, move_rows, board, start_board=None):
     \"\"\"Validate, then append moves + PGN first and the results.csv row LAST:
     that row is the commit marker the resume logic trusts, so a crash mid-save
     leaves an uncommitted game that simply gets replayed, never a game that is
     marked done but missing its data. (Replays can leave stale uncommitted
-    rows behind - the analysis loader deduplicates and drops them.)\"\"\"
-    validate_game_record(game_row, move_rows, board)
+    rows behind - the analysis loader deduplicates and drops them.)
+    `start_board` is the opening position for paired games (None = initial).
+    If not supplied, reconstructed from game_row['opening_fen'] when present.\"\"\"
+    if start_board is None and game_row.get("opening_fen"):
+        start_board = chess.Board(game_row["opening_fen"])
+    validate_game_record(game_row, move_rows, board, start_board=start_board)
     append_csv(MOVES_CSV, MOVES_FIELDS, move_rows)
 
     engine_name = (f"Stockfish-d{CONTROL_DEPTH}" if game_row["phase"] == "baseline"
@@ -1464,7 +1634,20 @@ def save_game_record(game_row, move_rows, board):
     white = engine_name if game_row["engine_color"] == "white" else opponent_name
     black = opponent_name if game_row["engine_color"] == "white" else engine_name
 
-    game = chess.pgn.Game.from_board(board)
+    # For paired games build the PGN from a fresh board at the opening FEN so
+    # the mainline contains ONLY the game moves.  Using from_board(board) would
+    # include the 8 opening moves in the mainline but set FEN= to the position
+    # AFTER those moves, making the PGN visitor replay them from an already-
+    # advanced position → illegal-move assertion.
+    if start_board is not None:
+        pgn_board = chess.Board(start_board.fen())   # fresh from FEN, no stack
+        for row in move_rows:
+            pgn_board.push(chess.Move.from_uci(row["move_uci"]))
+        game = chess.pgn.Game.from_board(pgn_board)
+        game.headers["SetUp"] = "1"
+        game.headers["FEN"] = start_board.fen()
+    else:
+        game = chess.pgn.Game.from_board(board)
     game.headers.update({
         "Event": "CogniMax SCES Experiment", "Site": "Google Colab",
         "Date": game_row["started_at"][:10].replace("-", "."),
@@ -1474,8 +1657,10 @@ def save_game_record(game_row, move_rows, board):
         "OpponentElo": str(game_row["opponent_elo"]), "Phase": game_row["phase"],
         "Termination": game_row["termination"], "ConfigHash": CONFIG_HASH,
     })
+    # Annotate game moves; for paired games the PGN already starts at the
+    # opening position so no node-skipping is needed.
     node = game
-    for row in move_rows:                 # annotate the mainline
+    for row in move_rows:                 # annotate the mainline (post-opening)
         node = node.next()
         if node is None:
             break
@@ -1500,6 +1685,83 @@ print("Harness ready.")
 """)
 
 # ---------------------------------------------------------------------------
+# Paired opening suite (run5 only; reused across baseline and cognimax arms)
+# ---------------------------------------------------------------------------
+
+code("c_paired_openings", """\
+# Generate or load the paired opening suite used by Run 5.
+# Only executed when PAIRED=True; otherwise PAIRED_OPENINGS is left undefined.
+import json
+import os
+
+import numpy as np
+
+PAIRED_OPENINGS_FILE = os.path.join(RUN_DIR, "openings.json")
+PAIRED_OPENING_PLIES = 8     # moves played before the engine takes over
+PAIRED_EVAL_CP_LIMIT = 200   # reject positions with |eval| > 2 pawns (≈|WE−0.5|>0.20)
+
+
+def _neutral_opponent_move(board, rng):
+    \"\"\"Sample a random balanced move. Neutral (not Elo-conditioned) so
+    openings work for both 600 and 1000 bands.\"\"\"
+    legal = sorted(board.legal_moves, key=lambda m: m.uci())
+    return legal[int(rng.integers(0, len(legal)))]
+
+
+def gen_paired_openings():
+    if os.path.exists(PAIRED_OPENINGS_FILE):
+        raw = json.load(open(PAIRED_OPENINGS_FILE))
+        if isinstance(raw, list) and len(raw) >= PAIRED_N_OPENINGS:
+            print(f"Loaded {len(raw)} paired openings from {PAIRED_OPENINGS_FILE}")
+            return raw
+    suite, seen, audit = [], set(), []
+    attempt = 0
+    while len(suite) < PAIRED_N_OPENINGS:
+        rng_local = np.random.default_rng(
+            abs(hash((SEED, "paired_open", attempt))) % (2**32))
+        board = chess.Board()
+        line = []
+        for _ in range(PAIRED_OPENING_PLIES):
+            mv = _neutral_opponent_move(board, rng_local)
+            line.append(mv.uci())
+            board.push(mv)
+            if board.is_game_over():
+                break
+        attempt += 1
+        key = tuple(line[:4])     # diversity: first 4 moves must be unique
+        if len(line) < PAIRED_OPENING_PLIES or key in seen:
+            continue
+        seen.add(key)
+        info = scorer.analyse(board, chess.engine.Limit(depth=12))
+        cp = info["score"].pov(chess.WHITE).score(mate_score=10000)
+        rejected = cp is None or abs(cp) > PAIRED_EVAL_CP_LIMIT
+        audit.append({"line": line, "fen": board.fen(), "eval_cp": cp,
+                      "rejected": rejected})
+        if rejected:
+            continue
+        suite.append({"opening_idx": len(suite), "line_uci": line,
+                      "fen": board.fen(), "eval_cp": cp})
+    with open(PAIRED_OPENINGS_FILE, "w") as f:
+        json.dump(suite, f, indent=1)
+    audit_path = os.path.join(RUN_DIR, "opening_audit.json")
+    with open(audit_path, "w") as f:
+        json.dump(audit, f, indent=1)
+    print(f"Generated {len(suite)} paired openings ({attempt} attempts); "
+          f"saved to {PAIRED_OPENINGS_FILE}")
+    return suite
+
+
+if PAIRED:
+    PAIRED_OPENINGS = gen_paired_openings()
+    print(f"Opening eval range: "
+          f"{min(o['eval_cp'] for o in PAIRED_OPENINGS)} – "
+          f"{max(o['eval_cp'] for o in PAIRED_OPENINGS)} cp")
+else:
+    PAIRED_OPENINGS = []
+print("Paired openings ready.")
+""")
+
+# ---------------------------------------------------------------------------
 # Lambda sweep setup (runs before the main run so both can execute together)
 # ---------------------------------------------------------------------------
 
@@ -1510,8 +1772,18 @@ LAMBDA_BANDS = ELO_BANDS
 N_OPENINGS_LAMBDA = 3 if QUICK_MODE else 15  # paired openings per band
 OPENING_PLIES = 6
 OPENING_EVAL_WINDOW = 1.5                    # pawns; reject decided/mate starts
-ARM_LAMBDAS = {"control": None, "cognimax_l-16": -16.0,
-               "cognimax_l+0": 0.0, "cognimax_l+16": 16.0}
+# ARM_CONFIG: full per-arm specification used by play_lambda_game().
+# Keys: "lam" (None=control Stockfish), "predictor", "tiebreak", "opponent"
+# predictor: "maia" | "uniform" | "stockfish_wdl"
+# opponent:  "maia" | "stockfish_skill" | "lc0"
+ARM_CONFIG = {
+    "control":       {"lam": None,   "predictor": "maia", "tiebreak": True,  "opponent": "maia"},
+    "cognimax_l-16": {"lam": -16.0,  "predictor": "maia", "tiebreak": True,  "opponent": "maia"},
+    "cognimax_l+0":  {"lam": 0.0,    "predictor": "maia", "tiebreak": True,  "opponent": "maia"},
+    "cognimax_l+16": {"lam": 16.0,   "predictor": "maia", "tiebreak": True,  "opponent": "maia"},
+}
+# Backward-compat alias — referenced by c_lambda_analysis and external scripts
+ARM_LAMBDAS = {name: cfg["lam"] for name, cfg in ARM_CONFIG.items()}
 
 LAMBDA_DIR = os.path.join(RUN_DIR, "lambda_sweep")
 os.makedirs(LAMBDA_DIR, exist_ok=True)
@@ -1622,11 +1894,17 @@ def play_lambda_game(band, opening_idx, opening_uci, engine_white, arm, control)
     rng = np.random.default_rng(
         abs(hash((SEED, "lambda", band, opening_idx, engine_white))) % (2**32))
     engine_color = chess.WHITE if engine_white else chess.BLACK
-    lam = ARM_LAMBDAS[arm]
+    cfg = ARM_CONFIG[arm]
+    lam = cfg["lam"]
     sces = None
     if lam is not None:
-        sces = SCESEngine(opponent_elo=band, lam=lam)
+        sces = SCESEngine(
+            opponent_elo=band, lam=lam,
+            predictor=cfg.get("predictor", "maia"),
+            tiebreak=cfg.get("tiebreak", True),
+        )
         sces.new_game()
+    arm_opponent = cfg.get("opponent", "maia")
     game_token = object()
     decisions = []
     evals = [sf_eval_white(board)[1]]
@@ -1641,7 +1919,14 @@ def play_lambda_game(band, opening_idx, opening_uci, engine_white, arm, control)
                 engine, limit = control
                 move = baseline_move(engine, limit, board, band, game_token)
         else:
-            move = opponent_move(board, band, rng)
+            if arm_opponent == "maia":
+                move = opponent_move(board, band, rng)
+            elif arm_opponent == "stockfish_skill":
+                move = sl_opponent_move(board, band)
+            elif arm_opponent == "lc0":
+                move = lc0_opponent_move(board, band)
+            else:
+                raise ValueError(f"Unknown arm opponent: {arm_opponent!r}")
         board.push(move)
         evals.append(sf_eval_white(board)[1])
 
@@ -1693,31 +1978,56 @@ import concurrent.futures
 import threading
 import time
 
+import psutil
 from tqdm.auto import tqdm
 
 _SAVE_LOCK = threading.Lock()   # serialises all CSV / PGN writes
 # Auto-tune parallelism: maia3 is serialized (GPU), so running more games
 # than CPUs is fine — other games do Stockfish work while one waits for maia3.
 # Cap at 12 to avoid too many idle Stockfish processes; floor at 4 for speed.
+# Also cap by available RAM: each slot can hold up to 3 live Stockfish
+# processes (scorer + control + candidate engines, Hash=256MB each) plus
+# process overhead, so budget ~1GB/slot and leave 3GB headroom for the rest
+# of the desktop.
 _CPU_COUNT = os.cpu_count() or 2
-N_PARALLEL_GAMES = max(4, min(12, _CPU_COUNT))
-print(f"CPU cores: {_CPU_COUNT}  Parallel games: {N_PARALLEL_GAMES}")
+_AVAIL_GB = psutil.virtual_memory().available / (1024 ** 3)
+_MEM_SLOTS = max(1, int((_AVAIL_GB - 3) // 1))
+N_PARALLEL_GAMES = max(4, min(12, _CPU_COUNT, _MEM_SLOTS))
+print(f"CPU cores: {_CPU_COUNT}  Available RAM: {_AVAIL_GB:.1f} GiB  "
+      f"Parallel games: {N_PARALLEL_GAMES}")
 
 _baseline_tls = threading.local()
 
 
 def _tls_baseline(band):
-    if not hasattr(_baseline_tls, "cache"):
-        _baseline_tls.cache = {}
-    if band not in _baseline_tls.cache:
-        _baseline_tls.cache[band] = make_baseline_engine(band)
-    return _baseline_tls.cache[band]
+    \"\"\"One cached control engine per thread, not one per (thread, band) -
+    caching by band alone never released old engines when a thread moved to
+    a new band, so a long multi-band run accumulated one Stockfish process
+    per band per thread instead of one per thread.\"\"\"
+    if getattr(_baseline_tls, "band", None) != band:
+        old = getattr(_baseline_tls, "engine", None)
+        if old is not None:
+            old[0].quit()
+        _baseline_tls.engine = make_baseline_engine(band)
+        _baseline_tls.band = band
+    return _baseline_tls.engine
 
 
 def _play_main_game(args):
-    phase, band, i = args
+    if len(args) == 3:
+        phase, band, i = args
+        opening_info = None
+    else:
+        phase, band, i, opening_info = args
     baseline = _tls_baseline(band) if phase == "baseline" else None
-    return play_game(phase, band, i, baseline, on_ply=None)
+    start_board, opening_idx = None, None
+    if opening_info is not None:
+        start_board = chess.Board()
+        for uci in opening_info["line_uci"]:
+            start_board.push(chess.Move.from_uci(uci))
+        opening_idx = opening_info["opening_idx"]
+    return play_game(phase, band, i, baseline, on_ply=None,
+                     start_board=start_board, opening_idx=opening_idx)
 
 
 def run_match(bands=None, phases=None, games=None):
@@ -1756,13 +2066,23 @@ def run_match(bands=None, phases=None, games=None):
 
 def run_all():
     \"\"\"Run main experiment + RISK_FACTOR sweep games in one shared executor.
-    The two experiment types write to separate CSVs but run concurrently.\"\"\"
+    The two experiment types write to separate CSVs but run concurrently.
+    When PAIRED=True, each game_idx maps to a fixed opening (idx//2) so both
+    arms play the same opening FEN for fair paired comparison.\"\"\"
     done_main = load_completed_ids()
     done_lambda = load_lambda_done()
 
-    main_todo = [(phase, band, i)
-                 for band in ELO_BANDS for phase in PHASES for i in range(GAMES_PER_CONDITION)
-                 if f"{phase}_e{band}_g{i:03d}" not in done_main]
+    if PAIRED:
+        # Paired design: game_idx i → opening PAIRED_OPENINGS[i//2], White if i%2==0
+        main_todo = [(phase, band, i, PAIRED_OPENINGS[i // 2])
+                     for band in ELO_BANDS
+                     for i in range(GAMES_PER_CONDITION)
+                     for phase in PHASES
+                     if f"{phase}_e{band}_g{i:03d}" not in done_main]
+    else:
+        main_todo = [(phase, band, i)
+                     for band in ELO_BANDS for phase in PHASES for i in range(GAMES_PER_CONDITION)
+                     if f"{phase}_e{band}_g{i:03d}" not in done_main]
     lambda_todo = [(band, oi, white, arm)
                    for band in LAMBDA_BANDS
                    for oi in range(N_OPENINGS_LAMBDA)
@@ -1791,7 +2111,7 @@ def run_all():
             kind, args = futs[fut]
             try:
                 if kind == "main":
-                    phase, band, i = args
+                    phase, band, i = args[0], args[1], args[2]
                     game_id = f"{phase}_e{band}_g{i:03d}"
                     game_row, move_rows, board = fut.result()
                     with _SAVE_LOCK:
@@ -2459,10 +2779,18 @@ def _clean(value):
 def build_dashboard():
     # same integrity-enforced view of the data the analysis cells use
     results, clean_moves = load_clean_dataset(verbose=False)
+    # For paired games the move rows start from the opening FEN, not the
+    # initial position. Build a lookup so each game's board can start correctly.
+    _fen_col = results["opening_fen"] if "opening_fen" in results.columns else None
+    _opening_fen_map = (
+        dict(zip(results["game_id"], _fen_col))
+        if _fen_col is not None else {}
+    )
     moves, fens = {}, {}
     for game_id, group in clean_moves.groupby("game_id", sort=False):
         group = group.sort_values("ply").reset_index(drop=True)
-        board = chess.Board()
+        _fen = _opening_fen_map.get(game_id)
+        board = chess.Board(_fen) if _fen else chess.Board()
         fen_list = [board.fen()]
         move_list = []
         for row in group.itertuples():

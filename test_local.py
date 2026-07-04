@@ -138,9 +138,28 @@ assert move in board.legal_moves, "choose_move returned illegal move"
 assert rec["decision"] in {"trap_played", "trap_rejected", "safe", "forced_mate", "only_move"}
 assert rec["candidates"], "no candidate table in the record"
 for c in rec["candidates"]:
-    assert set(c) >= {"move", "san", "obj", "ev", "is_trap", "blunder_prob", "replies"}
+    assert set(c) >= {"move", "san", "obj", "ev", "is_trap", "blunder_prob",
+                      "pre_prune_mass", "replies"}, \
+        f"candidate missing keys: {set(c)}"
+    assert len(str(c["ev"]).split(".")[-1]) >= 4, \
+        f"ev precision below 4 dp: {c['ev']}"
 print(f"SCES decision OK: {board.san(move)} ({rec['decision']}, "
       f"{rec['maia_calls']} maia calls, {rec['time_ms']} ms)")
+
+# LAMBDA_SCHEDULE: empty dict uses global LAMBDA; per-band entries override it.
+_orig_schedule = ns["LAMBDA_SCHEDULE"]
+ns["LAMBDA_SCHEDULE"] = {}
+assert ns["SCESEngine"](opponent_elo=800).lam == ns["LAMBDA"], \
+    "empty LAMBDA_SCHEDULE should use global LAMBDA"
+ns["LAMBDA_SCHEDULE"] = {600: -8.0, 1200: 4.0}
+assert ns["SCESEngine"](opponent_elo=600).lam == -8.0, \
+    "LAMBDA_SCHEDULE[600] should override global LAMBDA"
+assert ns["SCESEngine"](opponent_elo=1200).lam == 4.0, \
+    "LAMBDA_SCHEDULE[1200] should override global LAMBDA"
+assert ns["SCESEngine"](opponent_elo=800).lam == ns["LAMBDA"], \
+    "LAMBDA_SCHEDULE miss should fall back to global LAMBDA"
+ns["LAMBDA_SCHEDULE"] = _orig_schedule
+print("LAMBDA_SCHEDULE tests OK")
 
 # TT must actually cache: second identical call should add hits.
 engine.choose_move(board)
@@ -153,6 +172,9 @@ print(f"TT OK: {engine.tt.hits} hits / {engine.tt.misses} misses")
 # ---------------------------------------------------------------------------
 ns["GAMES_PER_CONDITION"] = 2
 ns["ELO_BANDS"] = [600, 1900]
+ns["PAIRED_N_OPENINGS"] = 1    # 1 opening x 2 sides = 2 games (matches GAMES_PER_CONDITION)
+# Load paired openings before c_run so run_all() can find PAIRED_OPENINGS.
+run_cell("c_paired_openings")
 # Load lambda prerequisites before c_run so run_all() can find them.
 run_cell("c_lambda_config")
 ns["LAMBDA_BANDS"] = [600, 1900]
@@ -196,7 +218,9 @@ pgn_path = os.path.join(ns["GAMES_DIR"], "cognimax_elo600.pgn")
 with open(pgn_path) as f:
     game = chess.pgn.read_game(f)
 assert game is not None and game.headers["Phase"] == "cognimax"
-assert game.headers["GameId"] == "cognimax_e600_g000"
+import re as _re
+assert _re.match(r"cognimax_e600_g\d{3}$", game.headers.get("GameId", "")), \
+    f"unexpected GameId: {game.headers.get('GameId')}"
 assert any("%eval" in node.comment for node in game.mainline()), "PGN lacks eval annotations"
 print("PGN OK:", game.headers["White"], "vs", game.headers["Black"], game.headers["Result"])
 
@@ -307,6 +331,22 @@ assert os.path.exists(os.path.join(ns["LAMBDA_DIR"], "lambda_sweep_shape.png"))
 lam_summary = json.load(open(os.path.join(ns["LAMBDA_DIR"], "lambda_sweep_summary.json")))
 assert {"win_rate", "eval_slope30", "paired_vs_control", "advantage_curve_trend"} <= set(lam_summary)
 print("lambda sweep analysis OK")
+
+# ---------------------------------------------------------------------------
+# 4c. ARM_CONFIG + predictor/tiebreak parameters
+# ---------------------------------------------------------------------------
+sces_uniform = ns["SCESEngine"](opponent_elo=800, predictor="uniform")
+assert sces_uniform.predictor == "uniform"
+assert sces_uniform.prob_threshold == 0.0, "uniform predictor must set prob_threshold=0"
+
+sces_no_tb = ns["SCESEngine"](opponent_elo=800, tiebreak=False)
+assert sces_no_tb.tiebreak == False
+
+assert ns["ARM_LAMBDAS"]["control"] is None
+assert ns["ARM_LAMBDAS"]["cognimax_l+0"] == 0.0
+assert "control" in ns["ARM_CONFIG"]
+assert ns["ARM_CONFIG"]["cognimax_l-16"]["lam"] == -16.0
+print("ARM_CONFIG + predictor/tiebreak tests OK")
 
 run_cell("c_dashboard")
 
