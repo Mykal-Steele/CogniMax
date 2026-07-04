@@ -130,7 +130,11 @@ assumption.
 **The two most promising untouched-since leads, both showing simultaneous
 speedup AND equal-or-better moves-to-win in unpowered data:**
 
-- **`PROB_THRESHOLD` 0.05→0.08**: −48% s/move, median MTW 20.0 vs default's
+- **`PROB_THRESHOLD` 0.05→0.08**: −27% s/move (recomputed directly from
+  Sweep 2's raw moves.csv: 0.05 arm mean 4786ms vs 0.08 arm mean 3485ms;
+  the 48% figure sometimes quoted elsewhere is the reduction from the
+  older 0.02 default to 0.08, not from the current 0.05 default), median
+  MTW 20.0 vs default's
   21.5 (better, not worse). This was in Sweep 2's grid but was *not* folded
   into the Run 3 candidate bundle — the bundle was frozen from Sweep 1
   results before Sweep 2 data existed. It has never been tested at power.
