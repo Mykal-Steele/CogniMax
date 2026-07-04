@@ -1,0 +1,1866 @@
+{
+  "generated_note": "All figures in this file are computed directly from cognimax_run/*/*.csv and *.json \u2014 none are hand-transcribed.",
+  "think_time": [
+    {
+      "run": "run1",
+      "started_at": "2026-06-10T14:50:01",
+      "n_moves": 1395,
+      "mean_ms": 2473.3,
+      "median_ms": 2426.0,
+      "p95_ms": 4812.2,
+      "max_ms": 7232.0,
+      "baseline_median_ms": 73.0,
+      "baseline_mean_ms": 74.0,
+      "baseline_n_moves": 2266,
+      "maia_median_ms": 71.0,
+      "maia_mean_ms": 74.9,
+      "maia_n_moves": 3625
+    },
+    {
+      "run": "run2",
+      "started_at": "2026-06-10T17:51:22",
+      "n_moves": 2152,
+      "mean_ms": 2648.0,
+      "median_ms": 2615.0,
+      "p95_ms": 5152.3,
+      "max_ms": 9445.0,
+      "baseline_median_ms": 26.0,
+      "baseline_mean_ms": 29.0,
+      "baseline_n_moves": 2786,
+      "maia_median_ms": 72.0,
+      "maia_mean_ms": 75.7,
+      "maia_n_moves": 4859
+    },
+    {
+      "run": "sweep1",
+      "started_at": "2026-06-10T20:24:13",
+      "n_moves": 3488,
+      "mean_ms": 7234.2,
+      "median_ms": 6797.5,
+      "p95_ms": 15001.1,
+      "max_ms": 144695.0,
+      "baseline_median_ms": 32.5,
+      "baseline_mean_ms": 37.2,
+      "baseline_n_moves": 226,
+      "maia_median_ms": 323.0,
+      "maia_mean_ms": 326.2,
+      "maia_n_moves": 3638
+    },
+    {
+      "run": "sweep2",
+      "started_at": "2026-06-11T09:09:26",
+      "n_moves": 5353,
+      "mean_ms": 9500.0,
+      "median_ms": 5026.0,
+      "p95_ms": 41996.4,
+      "max_ms": 213285.0,
+      "baseline_median_ms": 29.0,
+      "baseline_mean_ms": 31.8,
+      "baseline_n_moves": 1084,
+      "maia_median_ms": 289.0,
+      "maia_mean_ms": 262.9,
+      "maia_n_moves": 6307
+    },
+    {
+      "run": "run3",
+      "started_at": "2026-06-14T23:10:54",
+      "n_moves": 2051,
+      "mean_ms": 2285.2,
+      "median_ms": 2465.0,
+      "p95_ms": 4230.5,
+      "max_ms": 11795.0,
+      "baseline_median_ms": 33.0,
+      "baseline_mean_ms": 34.3,
+      "baseline_n_moves": 2324,
+      "maia_median_ms": 158.0,
+      "maia_mean_ms": 159.8,
+      "maia_n_moves": 4296
+    },
+    {
+      "run": "run4",
+      "started_at": "2026-06-15T03:28:22",
+      "n_moves": 20380,
+      "mean_ms": 15930.9,
+      "median_ms": 18173.5,
+      "p95_ms": 29149.5,
+      "max_ms": 270250.0,
+      "baseline_median_ms": 25.0,
+      "baseline_mean_ms": 29.9,
+      "baseline_n_moves": 25345,
+      "maia_median_ms": 1930.0,
+      "maia_mean_ms": 2061.5,
+      "maia_n_moves": 44941
+    },
+    {
+      "run": "run5",
+      "started_at": "2026-06-28T01:17:00",
+      "n_moves": 2865,
+      "mean_ms": 18745.9,
+      "median_ms": 24118.0,
+      "p95_ms": 28478.8,
+      "max_ms": 38707.0,
+      "baseline_median_ms": 27.0,
+      "baseline_mean_ms": 41.1,
+      "baseline_n_moves": 3630,
+      "maia_median_ms": 2950.5,
+      "maia_mean_ms": 2966.7,
+      "maia_n_moves": 6336
+    },
+    {
+      "run": "run6",
+      "started_at": "2026-06-28T18:23:44",
+      "n_moves": 8773,
+      "mean_ms": 15198.7,
+      "median_ms": 16915.0,
+      "p95_ms": 23257.0,
+      "max_ms": 1393500.0,
+      "baseline_median_ms": 22.0,
+      "baseline_mean_ms": 30.6,
+      "baseline_n_moves": 11967,
+      "maia_median_ms": 2078.0,
+      "maia_mean_ms": 2349.9,
+      "maia_n_moves": 20242
+    }
+  ],
+  "speed_and_effect_size": {
+    "run2": {
+      "config_hash": "0d987c2615",
+      "speed_tests": [],
+      "trend_tests": {}
+    },
+    "run3": {
+      "config_hash": "4fe898aecb",
+      "speed_tests": [
+        {
+          "opponent_elo": 600,
+          "n_cognimax_wins": 10,
+          "n_control_wins": 10,
+          "cognimax_median": 22.0,
+          "control_median": 17.0,
+          "U": 58.5,
+          "p_value": 0.752097362,
+          "cliffs_delta": -0.17
+        },
+        {
+          "opponent_elo": 800,
+          "n_cognimax_wins": 9,
+          "n_control_wins": 10,
+          "cognimax_median": 20.0,
+          "control_median": 23.5,
+          "U": 40.0,
+          "p_value": 0.3556803168,
+          "cliffs_delta": 0.1111111111
+        },
+        {
+          "opponent_elo": 1000,
+          "n_cognimax_wins": 10,
+          "n_control_wins": 10,
+          "cognimax_median": 26.5,
+          "control_median": 31.0,
+          "U": 42.5,
+          "p_value": 0.2978659207,
+          "cliffs_delta": 0.15
+        },
+        {
+          "opponent_elo": 1200,
+          "n_cognimax_wins": 10,
+          "n_control_wins": 10,
+          "cognimax_median": 25.0,
+          "control_median": 25.5,
+          "U": 37.0,
+          "p_value": 0.1716243205,
+          "cliffs_delta": 0.26
+        },
+        {
+          "opponent_elo": 1400,
+          "n_cognimax_wins": 10,
+          "n_control_wins": 10,
+          "cognimax_median": 28.5,
+          "control_median": 32.5,
+          "U": 28.5,
+          "p_value": 0.0557998748,
+          "cliffs_delta": 0.43
+        },
+        {
+          "opponent_elo": 1600,
+          "n_cognimax_wins": 10,
+          "n_control_wins": 10,
+          "cognimax_median": 28.0,
+          "control_median": 38.5,
+          "U": 27.0,
+          "p_value": 0.0441862246,
+          "cliffs_delta": 0.46
+        },
+        {
+          "opponent_elo": 1800,
+          "n_cognimax_wins": 10,
+          "n_control_wins": 10,
+          "cognimax_median": 23.0,
+          "control_median": 30.0,
+          "U": 42.5,
+          "p_value": 0.2980740699,
+          "cliffs_delta": 0.15
+        },
+        {
+          "opponent_elo": 2000,
+          "n_cognimax_wins": 10,
+          "n_control_wins": 10,
+          "cognimax_median": 28.5,
+          "control_median": 27.0,
+          "U": 55.0,
+          "p_value": 0.6615517721,
+          "cliffs_delta": -0.1
+        }
+      ],
+      "trend_tests": {
+        "h2_trap_rate_vs_elo": {
+          "spearman_rho": 0.016263226102953686,
+          "p_value": 0.4621999166586185,
+          "n": 2046
+        },
+        "h3_predicted_error_vs_elo": {
+          "spearman_rho": -0.06177017915787707,
+          "p_value": 0.7413213593821579,
+          "n": 31
+        },
+        "h3_anticipated_error_vs_elo": {
+          "spearman_rho": 0.2289,
+          "p_value": 0.2155,
+          "n": 31
+        },
+        "h3_any_error_vs_elo": {
+          "spearman_rho": 0.0381,
+          "p_value": 0.8388,
+          "n": 31
+        },
+        "h2_predicted_error_vs_elo": {
+          "spearman_rho": 0.058,
+          "p_value": 0.013626263983969282,
+          "n": 1809
+        }
+      }
+    },
+    "run4": {
+      "config_hash": "8ce49c2e9f",
+      "speed_tests": [
+        {
+          "opponent_elo": 600,
+          "n_cognimax_wins": 100,
+          "n_control_wins": 99,
+          "cognimax_median": 21.5,
+          "control_median": 24.0,
+          "U": 4352.5,
+          "p_value": 0.0706803952,
+          "cliffs_delta": 0.1207070707
+        },
+        {
+          "opponent_elo": 800,
+          "n_cognimax_wins": 100,
+          "n_control_wins": 97,
+          "cognimax_median": 22.0,
+          "control_median": 28.0,
+          "U": 3694.5,
+          "p_value": 0.0019324741,
+          "cliffs_delta": 0.2382474227
+        },
+        {
+          "opponent_elo": 1000,
+          "n_cognimax_wins": 99,
+          "n_control_wins": 100,
+          "cognimax_median": 24.0,
+          "control_median": 26.0,
+          "U": 4420.5,
+          "p_value": 0.0962576875,
+          "cliffs_delta": 0.106969697
+        },
+        {
+          "opponent_elo": 1200,
+          "n_cognimax_wins": 100,
+          "n_control_wins": 100,
+          "cognimax_median": 24.0,
+          "control_median": 29.0,
+          "U": 3656.5,
+          "p_value": 0.0005128666,
+          "cliffs_delta": 0.2687
+        },
+        {
+          "opponent_elo": 1400,
+          "n_cognimax_wins": 99,
+          "n_control_wins": 97,
+          "cognimax_median": 25.0,
+          "control_median": 34.0,
+          "U": 3478.0,
+          "p_value": 0.0004281413,
+          "cliffs_delta": 0.2756430282
+        },
+        {
+          "opponent_elo": 1600,
+          "n_cognimax_wins": 100,
+          "n_control_wins": 100,
+          "cognimax_median": 25.0,
+          "control_median": 30.0,
+          "U": 3488.0,
+          "p_value": 0.0001099095,
+          "cliffs_delta": 0.3024
+        },
+        {
+          "opponent_elo": 1800,
+          "n_cognimax_wins": 100,
+          "n_control_wins": 98,
+          "cognimax_median": 27.0,
+          "control_median": 34.0,
+          "U": 3620.0,
+          "p_value": 0.0007482748,
+          "cliffs_delta": 0.2612244898
+        },
+        {
+          "opponent_elo": 2000,
+          "n_cognimax_wins": 100,
+          "n_control_wins": 95,
+          "cognimax_median": 23.5,
+          "control_median": 37.0,
+          "U": 1959.0,
+          "p_value": 0.0,
+          "cliffs_delta": 0.5875789474
+        }
+      ],
+      "trend_tests": {
+        "h2_trap_rate_vs_elo": {
+          "spearman_rho": 0.008777334327310697,
+          "p_value": 0.21042326918242032,
+          "n": 20361
+        },
+        "h3_predicted_error_vs_elo": {
+          "spearman_rho": -0.18783348082252532,
+          "p_value": 0.0003201250390962098,
+          "n": 363
+        },
+        "h3_anticipated_error_vs_elo": {
+          "spearman_rho": 0.0542,
+          "p_value": 0.3031,
+          "n": 363
+        },
+        "h3_any_error_vs_elo": {
+          "spearman_rho": 0.0082,
+          "p_value": 0.8765,
+          "n": 363
+        },
+        "h2_predicted_error_vs_elo": {
+          "spearman_rho": 0.0815,
+          "p_value": 3.597785306586647e-28,
+          "n": 18195
+        }
+      }
+    },
+    "run5": {
+      "config_hash": "e2a026ef6c",
+      "speed_tests": [
+        {
+          "opponent_elo": 600,
+          "n_cognimax_wins": 80,
+          "n_control_wins": 79,
+          "cognimax_median": 17.0,
+          "control_median": 18.0,
+          "U": 2468.5,
+          "p_value": 0.0085894416,
+          "cliffs_delta": 0.2188291139
+        },
+        {
+          "opponent_elo": 1000,
+          "n_cognimax_wins": 80,
+          "n_control_wins": 80,
+          "cognimax_median": 21.0,
+          "control_median": 24.0,
+          "U": 2299.0,
+          "p_value": 0.0010521141,
+          "cliffs_delta": 0.2815625
+        }
+      ],
+      "trend_tests": {
+        "h2_trap_rate_vs_elo": {
+          "spearman_rho": 0.00039663855516321975,
+          "p_value": 0.983075205165299,
+          "n": 2863
+        },
+        "h3_predicted_error_vs_elo": {
+          "spearman_rho": -0.24381273661911104,
+          "p_value": 0.05828773100812957,
+          "n": 61
+        },
+        "h3_anticipated_error_vs_elo": {
+          "spearman_rho": -0.0198,
+          "p_value": 0.8796,
+          "n": 61
+        },
+        "h3_any_error_vs_elo": {
+          "spearman_rho": -0.1112,
+          "p_value": 0.3934,
+          "n": 61
+        },
+        "h2_predicted_error_vs_elo": {
+          "spearman_rho": 0.0288,
+          "p_value": 0.15478954892891217,
+          "n": 2445
+        }
+      },
+      "paired_wilcoxon": [
+        {
+          "opponent_elo": 600,
+          "n_pairs_both_won": 79,
+          "n_total_pairs": 80,
+          "median_diff": -4.0,
+          "cm_median": 17.0,
+          "bl_median": 18.0,
+          "p_wilcoxon_one_sided": 0.0026,
+          "p_holm": 0.0026,
+          "rank_biserial_r": -0.3758,
+          "ci_95": [
+            -6.0,
+            0.0
+          ]
+        },
+        {
+          "opponent_elo": 1000,
+          "n_pairs_both_won": 80,
+          "n_total_pairs": 80,
+          "median_diff": -4.0,
+          "cm_median": 21.0,
+          "bl_median": 24.0,
+          "p_wilcoxon_one_sided": 0.0001,
+          "p_holm": 0.0002,
+          "rank_biserial_r": -0.4786,
+          "ci_95": [
+            -8.0,
+            -1.0
+          ]
+        }
+      ],
+      "km_logrank_1000": {
+        "p_value": 0.0001,
+        "test_statistic": 14.734
+      }
+    }
+  },
+  "trap_stats": {
+    "run2": [
+      {
+        "opponent_elo": 600,
+        "decisions": 216,
+        "traps_played": 0,
+        "traps_rejected": 23,
+        "played_per100": 0.0,
+        "considered_per100": 10.6481481481,
+        "trap_success_rate": null,
+        "pred_blunder_p_played": null,
+        "chosen_blunder_p_all": 0.2816435028
+      },
+      {
+        "opponent_elo": 800,
+        "decisions": 248,
+        "traps_played": 3,
+        "traps_rejected": 20,
+        "played_per100": 1.2096774194,
+        "considered_per100": 9.2741935484,
+        "trap_success_rate": 0.0,
+        "pred_blunder_p_played": 0.6893333333,
+        "chosen_blunder_p_all": 0.2405253394
+      },
+      {
+        "opponent_elo": 1000,
+        "decisions": 252,
+        "traps_played": 2,
+        "traps_rejected": 29,
+        "played_per100": 0.7936507937,
+        "considered_per100": 12.3015873016,
+        "trap_success_rate": 0.0,
+        "pred_blunder_p_played": 0.8337,
+        "chosen_blunder_p_all": 0.2739924444
+      },
+      {
+        "opponent_elo": 1200,
+        "decisions": 248,
+        "traps_played": 3,
+        "traps_rejected": 29,
+        "played_per100": 1.2096774194,
+        "considered_per100": 12.9032258065,
+        "trap_success_rate": 0.0,
+        "pred_blunder_p_played": 0.7970333333,
+        "chosen_blunder_p_all": 0.3304108597
+      },
+      {
+        "opponent_elo": 1400,
+        "decisions": 268,
+        "traps_played": 1,
+        "traps_rejected": 18,
+        "played_per100": 0.3731343284,
+        "considered_per100": 7.0895522388,
+        "trap_success_rate": 0.0,
+        "pred_blunder_p_played": 0.672,
+        "chosen_blunder_p_all": 0.225275502
+      },
+      {
+        "opponent_elo": 1600,
+        "decisions": 340,
+        "traps_played": 3,
+        "traps_rejected": 37,
+        "played_per100": 0.8823529412,
+        "considered_per100": 11.7647058824,
+        "trap_success_rate": 0.0,
+        "pred_blunder_p_played": 0.8364,
+        "chosen_blunder_p_all": 0.3130355556
+      },
+      {
+        "opponent_elo": 1800,
+        "decisions": 262,
+        "traps_played": 1,
+        "traps_rejected": 21,
+        "played_per100": 0.3816793893,
+        "considered_per100": 8.3969465649,
+        "trap_success_rate": 0.0,
+        "pred_blunder_p_played": 0.8205,
+        "chosen_blunder_p_all": 0.350048927
+      },
+      {
+        "opponent_elo": 2000,
+        "decisions": 318,
+        "traps_played": 5,
+        "traps_rejected": 33,
+        "played_per100": 1.572327044,
+        "considered_per100": 11.9496855346,
+        "trap_success_rate": 0.0,
+        "pred_blunder_p_played": 0.63618,
+        "chosen_blunder_p_all": 0.298825
+      }
+    ],
+    "run3": [
+      {
+        "opponent_elo": 600,
+        "decisions": 198,
+        "traps_played": 2,
+        "traps_rejected": 26,
+        "played_per100": 1.0101010101,
+        "considered_per100": 14.1414141414,
+        "success_strict_rate": 0.5,
+        "success_any_rate": 1.0,
+        "pred_blunder_p_played": 0.8442,
+        "chosen_blunder_p_all": 0.2608074534,
+        "n_trap_played_scored": 2
+      },
+      {
+        "opponent_elo": 800,
+        "decisions": 224,
+        "traps_played": 4,
+        "traps_rejected": 25,
+        "played_per100": 1.7857142857,
+        "considered_per100": 12.9464285714,
+        "success_strict_rate": 0.0,
+        "success_any_rate": 0.5,
+        "pred_blunder_p_played": 0.7313,
+        "chosen_blunder_p_all": 0.2910179894,
+        "n_trap_played_scored": 4
+      },
+      {
+        "opponent_elo": 1000,
+        "decisions": 253,
+        "traps_played": 2,
+        "traps_rejected": 39,
+        "played_per100": 0.790513834,
+        "considered_per100": 16.2055335968,
+        "success_strict_rate": 0.5,
+        "success_any_rate": 0.5,
+        "pred_blunder_p_played": 0.82315,
+        "chosen_blunder_p_all": 0.3419482456,
+        "n_trap_played_scored": 2
+      },
+      {
+        "opponent_elo": 1200,
+        "decisions": 235,
+        "traps_played": 4,
+        "traps_rejected": 27,
+        "played_per100": 1.7021276596,
+        "considered_per100": 13.1914893617,
+        "success_strict_rate": 0.5,
+        "success_any_rate": 0.75,
+        "pred_blunder_p_played": 0.57545,
+        "chosen_blunder_p_all": 0.2964231132,
+        "n_trap_played_scored": 4
+      },
+      {
+        "opponent_elo": 1400,
+        "decisions": 264,
+        "traps_played": 5,
+        "traps_rejected": 33,
+        "played_per100": 1.8939393939,
+        "considered_per100": 14.3939393939,
+        "success_strict_rate": 0.4,
+        "success_any_rate": 0.4,
+        "pred_blunder_p_played": 0.6243,
+        "chosen_blunder_p_all": 0.3175715517,
+        "n_trap_played_scored": 5
+      },
+      {
+        "opponent_elo": 1600,
+        "decisions": 302,
+        "traps_played": 3,
+        "traps_rejected": 35,
+        "played_per100": 0.9933774834,
+        "considered_per100": 12.582781457,
+        "success_strict_rate": 0.3333,
+        "success_any_rate": 0.6667,
+        "pred_blunder_p_played": 0.9033,
+        "chosen_blunder_p_all": 0.299552381,
+        "n_trap_played_scored": 3
+      },
+      {
+        "opponent_elo": 1800,
+        "decisions": 247,
+        "traps_played": 5,
+        "traps_rejected": 30,
+        "played_per100": 2.024291498,
+        "considered_per100": 14.1700404858,
+        "success_strict_rate": 0.4,
+        "success_any_rate": 0.8,
+        "pred_blunder_p_played": 0.89138,
+        "chosen_blunder_p_all": 0.3715068182,
+        "n_trap_played_scored": 5
+      },
+      {
+        "opponent_elo": 2000,
+        "decisions": 328,
+        "traps_played": 6,
+        "traps_rejected": 32,
+        "played_per100": 1.8292682927,
+        "considered_per100": 11.5853658537,
+        "success_strict_rate": 0.6667,
+        "success_any_rate": 0.6667,
+        "pred_blunder_p_played": 0.5673333333,
+        "chosen_blunder_p_all": 0.3413928571,
+        "n_trap_played_scored": 6
+      }
+    ],
+    "run4": [
+      {
+        "opponent_elo": 600,
+        "decisions": 2190,
+        "traps_played": 35,
+        "traps_rejected": 253,
+        "played_per100": 1.598173516,
+        "considered_per100": 13.1506849315,
+        "success_strict_rate": 0.2286,
+        "success_any_rate": 0.4857,
+        "pred_blunder_p_played": 0.7761942857,
+        "chosen_blunder_p_all": 0.2665360879,
+        "n_trap_played_scored": 35
+      },
+      {
+        "opponent_elo": 800,
+        "decisions": 2347,
+        "traps_played": 44,
+        "traps_rejected": 299,
+        "played_per100": 1.8747337026,
+        "considered_per100": 14.6144013634,
+        "success_strict_rate": 0.2727,
+        "success_any_rate": 0.5455,
+        "pred_blunder_p_played": 0.7235045455,
+        "chosen_blunder_p_all": 0.2942965318,
+        "n_trap_played_scored": 44
+      },
+      {
+        "opponent_elo": 1000,
+        "decisions": 2477,
+        "traps_played": 44,
+        "traps_rejected": 293,
+        "played_per100": 1.7763423496,
+        "considered_per100": 13.6051675414,
+        "success_strict_rate": 0.4773,
+        "success_any_rate": 0.75,
+        "pred_blunder_p_played": 0.7548409091,
+        "chosen_blunder_p_all": 0.2882600814,
+        "n_trap_played_scored": 44
+      },
+      {
+        "opponent_elo": 1200,
+        "decisions": 2556,
+        "traps_played": 41,
+        "traps_rejected": 327,
+        "played_per100": 1.6040688576,
+        "considered_per100": 14.3974960876,
+        "success_strict_rate": 0.3659,
+        "success_any_rate": 0.5854,
+        "pred_blunder_p_played": 0.7454682927,
+        "chosen_blunder_p_all": 0.3273218969,
+        "n_trap_played_scored": 41
+      },
+      {
+        "opponent_elo": 1400,
+        "decisions": 2725,
+        "traps_played": 55,
+        "traps_rejected": 371,
+        "played_per100": 2.0183486239,
+        "considered_per100": 15.6330275229,
+        "success_strict_rate": 0.4182,
+        "success_any_rate": 0.6,
+        "pred_blunder_p_played": 0.7247527273,
+        "chosen_blunder_p_all": 0.3278018092,
+        "n_trap_played_scored": 55
+      },
+      {
+        "opponent_elo": 1600,
+        "decisions": 2637,
+        "traps_played": 37,
+        "traps_rejected": 302,
+        "played_per100": 1.4031095942,
+        "considered_per100": 12.8555176337,
+        "success_strict_rate": 0.5405,
+        "success_any_rate": 0.7297,
+        "pred_blunder_p_played": 0.6876378378,
+        "chosen_blunder_p_all": 0.316918827,
+        "n_trap_played_scored": 37
+      },
+      {
+        "opponent_elo": 1800,
+        "decisions": 2840,
+        "traps_played": 33,
+        "traps_rejected": 320,
+        "played_per100": 1.161971831,
+        "considered_per100": 12.4295774648,
+        "success_strict_rate": 0.3636,
+        "success_any_rate": 0.5758,
+        "pred_blunder_p_played": 0.6308484848,
+        "chosen_blunder_p_all": 0.3477304836,
+        "n_trap_played_scored": 33
+      },
+      {
+        "opponent_elo": 2000,
+        "decisions": 2608,
+        "traps_played": 74,
+        "traps_rejected": 366,
+        "played_per100": 2.8374233129,
+        "considered_per100": 16.8711656442,
+        "success_strict_rate": 0.3378,
+        "success_any_rate": 0.5541,
+        "pred_blunder_p_played": 0.6388608108,
+        "chosen_blunder_p_all": 0.3762312366,
+        "n_trap_played_scored": 74
+      }
+    ],
+    "run5": [
+      {
+        "opponent_elo": 600,
+        "decisions": 1318,
+        "traps_played": 28,
+        "traps_rejected": 98,
+        "played_per100": 2.124430956,
+        "considered_per100": 9.559939302,
+        "success_strict_rate": 0.3214,
+        "success_any_rate": 0.5357,
+        "pred_blunder_p_played": 0.8781321429,
+        "chosen_blunder_p_all": 0.2199816637,
+        "n_trap_played_scored": 28
+      },
+      {
+        "opponent_elo": 1000,
+        "decisions": 1547,
+        "traps_played": 33,
+        "traps_rejected": 115,
+        "played_per100": 2.1331609567,
+        "considered_per100": 9.5669036846,
+        "success_strict_rate": 0.303,
+        "success_any_rate": 0.4242,
+        "pred_blunder_p_played": 0.7998424242,
+        "chosen_blunder_p_all": 0.2381712886,
+        "n_trap_played_scored": 33
+      }
+    ]
+  },
+  "sweep_cost_by_arm": {
+    "sweep1": [
+      {
+        "arm": "cm_K_ROOT_4",
+        "sec_per_move": 4.895685624317204,
+        "moves_to_win_median": 18.0,
+        "win_rate": 1.0
+      },
+      {
+        "arm": "cm_LEAF_NODES_10000",
+        "sec_per_move": 5.777195724103622,
+        "moves_to_win_median": 20.0,
+        "win_rate": 1.0
+      },
+      {
+        "arm": "cm_DEPTH_LIMIT_5",
+        "sec_per_move": 48.97,
+        "moves_to_win_median": 20.0,
+        "win_rate": 1.0
+      },
+      {
+        "arm": "cm_PROB_THRESHOLD_0.05",
+        "sec_per_move": 5.00474326791947,
+        "moves_to_win_median": 20.0,
+        "win_rate": 1.0
+      },
+      {
+        "arm": "cm_EV_TIEBREAK_MAX_0.06",
+        "sec_per_move": 7.036204470967628,
+        "moves_to_win_median": 21.0,
+        "win_rate": 1.0
+      },
+      {
+        "arm": "baseline",
+        "sec_per_move": 0.3624332068610507,
+        "moves_to_win_median": 21.0,
+        "win_rate": 1.0
+      },
+      {
+        "arm": "cm_K_ROOT_10",
+        "sec_per_move": 9.35972865843307,
+        "moves_to_win_median": 21.5,
+        "win_rate": 1.0
+      },
+      {
+        "arm": "cm_MAX_SACRIFICE_0.25",
+        "sec_per_move": 7.999622711022208,
+        "moves_to_win_median": 22.5,
+        "win_rate": 1.0
+      },
+      {
+        "arm": "cm_MAX_SACRIFICE_0.2",
+        "sec_per_move": 8.19091978227087,
+        "moves_to_win_median": 24.0,
+        "win_rate": 1.0
+      },
+      {
+        "arm": "cognimax",
+        "sec_per_move": 7.989116831401501,
+        "moves_to_win_median": 24.0,
+        "win_rate": 1.0
+      },
+      {
+        "arm": "cm_MAX_SACRIFICE_0.1",
+        "sec_per_move": 7.551939204824945,
+        "moves_to_win_median": 25.0,
+        "win_rate": 1.0
+      },
+      {
+        "arm": "cm_PROB_THRESHOLD_0.01",
+        "sec_per_move": 9.777919058764166,
+        "moves_to_win_median": 26.5,
+        "win_rate": 1.0
+      },
+      {
+        "arm": "cm_K_ROOT_6",
+        "sec_per_move": 5.636020024591259,
+        "moves_to_win_median": 26.5,
+        "win_rate": 1.0
+      },
+      {
+        "arm": "cm_K_INNER_1",
+        "sec_per_move": 5.14404432631699,
+        "moves_to_win_median": 27.0,
+        "win_rate": 1.0
+      },
+      {
+        "arm": "cm_K_INNER_3",
+        "sec_per_move": 9.629103961832152,
+        "moves_to_win_median": 28.5,
+        "win_rate": 1.0
+      },
+      {
+        "arm": "cm_EV_TIEBREAK_MAX_0.02",
+        "sec_per_move": 7.83540821040881,
+        "moves_to_win_median": 31.0,
+        "win_rate": 1.0
+      }
+    ],
+    "sweep2": [
+      {
+        "arm": "baseline",
+        "sec_per_move": 0.1034215754113893,
+        "moves_to_win_median": 21.0,
+        "win_rate": 1.0,
+        "elo": 600
+      },
+      {
+        "arm": "candidate",
+        "sec_per_move": 2.065882661782662,
+        "moves_to_win_median": 22.0,
+        "win_rate": 1.0,
+        "elo": 600
+      },
+      {
+        "arm": "cm_PROB_THRESHOLD_0.08",
+        "sec_per_move": 3.7112790560076263,
+        "moves_to_win_median": 20.0,
+        "win_rate": 1.0,
+        "elo": 800
+      },
+      {
+        "arm": "cm_K_PROVOCATIVE_2",
+        "sec_per_move": 5.560952983420089,
+        "moves_to_win_median": 20.0,
+        "win_rate": 1.0,
+        "elo": 800
+      },
+      {
+        "arm": "cognimax",
+        "sec_per_move": 7.067838789396511,
+        "moves_to_win_median": 21.5,
+        "win_rate": 1.0,
+        "elo": 800
+      },
+      {
+        "arm": "candidate",
+        "sec_per_move": 4.523692310187746,
+        "moves_to_win_median": 21.5,
+        "win_rate": 1.0,
+        "elo": 800
+      },
+      {
+        "arm": "cm_PROB_THRESHOLD_0.05",
+        "sec_per_move": 5.11044073501094,
+        "moves_to_win_median": 22.0,
+        "win_rate": 1.0,
+        "elo": 800
+      },
+      {
+        "arm": "cm_K_TOP_6",
+        "sec_per_move": 7.428284067760659,
+        "moves_to_win_median": 22.0,
+        "win_rate": 1.0,
+        "elo": 800
+      },
+      {
+        "arm": "cm_LEAF_NODES_10000",
+        "sec_per_move": 5.19736251570446,
+        "moves_to_win_median": 23.0,
+        "win_rate": 1.0,
+        "elo": 800
+      },
+      {
+        "arm": "cm_K_TOP_3",
+        "sec_per_move": 5.47759963320897,
+        "moves_to_win_median": 24.5,
+        "win_rate": 1.0,
+        "elo": 800
+      },
+      {
+        "arm": "cm_K_PROVOCATIVE_0",
+        "sec_per_move": 3.9894705095629006,
+        "moves_to_win_median": 24.5,
+        "win_rate": 1.0,
+        "elo": 800
+      },
+      {
+        "arm": "baseline",
+        "sec_per_move": 0.3534152371396953,
+        "moves_to_win_median": 25.0,
+        "win_rate": 1.0,
+        "elo": 800
+      },
+      {
+        "arm": "cm_LEAF_NODES_6000",
+        "sec_per_move": 3.778080374975288,
+        "moves_to_win_median": 25.0,
+        "win_rate": 1.0,
+        "elo": 800
+      },
+      {
+        "arm": "cm_EV_TIEBREAK_MAX_0.06",
+        "sec_per_move": 6.658746157633448,
+        "moves_to_win_median": 25.0,
+        "win_rate": 1.0,
+        "elo": 800
+      },
+      {
+        "arm": "cm_DEPTH_LIMIT_4",
+        "sec_per_move": 61.992558268718106,
+        "moves_to_win_median": 25.0,
+        "win_rate": 1.0,
+        "elo": 800
+      },
+      {
+        "arm": "cm_EV_TIEBREAK_MAX_0.08",
+        "sec_per_move": 7.212003552003551,
+        "moves_to_win_median": 26.0,
+        "win_rate": 1.0,
+        "elo": 800
+      },
+      {
+        "arm": "cm_K_PROVOCATIVE_6",
+        "sec_per_move": 7.53047323202929,
+        "moves_to_win_median": 28.0,
+        "win_rate": 0.9,
+        "elo": 800
+      },
+      {
+        "arm": "cm_DEPTH_LIMIT_5",
+        "sec_per_move": 78.09919075548109,
+        "moves_to_win_median": 31.0,
+        "win_rate": 1.0,
+        "elo": 800
+      },
+      {
+        "arm": "candidate",
+        "sec_per_move": 1.965933776372037,
+        "moves_to_win_median": 26.5,
+        "win_rate": 1.0,
+        "elo": 1800
+      },
+      {
+        "arm": "baseline",
+        "sec_per_move": 0.1026384644766997,
+        "moves_to_win_median": 32.0,
+        "win_rate": 1.0,
+        "elo": 1800
+      }
+    ]
+  },
+  "run6_completion": {
+    "per_band": [
+      {
+        "opponent_elo": 600,
+        "games_done": 200,
+        "games_target": 200,
+        "pct_complete": 100.0
+      },
+      {
+        "opponent_elo": 800,
+        "games_done": 200,
+        "games_target": 200,
+        "pct_complete": 100.0
+      },
+      {
+        "opponent_elo": 1000,
+        "games_done": 200,
+        "games_target": 200,
+        "pct_complete": 100.0
+      },
+      {
+        "opponent_elo": 1200,
+        "games_done": 200,
+        "games_target": 200,
+        "pct_complete": 100.0
+      },
+      {
+        "opponent_elo": 1400,
+        "games_done": 197,
+        "games_target": 200,
+        "pct_complete": 98.5
+      },
+      {
+        "opponent_elo": 1600,
+        "games_done": 6,
+        "games_target": 200,
+        "pct_complete": 3.0
+      },
+      {
+        "opponent_elo": 1800,
+        "games_done": 0,
+        "games_target": 200,
+        "pct_complete": 0.0
+      },
+      {
+        "opponent_elo": 2000,
+        "games_done": 0,
+        "games_target": 200,
+        "pct_complete": 0.0
+      }
+    ],
+    "total_done": 1003,
+    "total_target": 1600,
+    "pct_complete": 62.7,
+    "config_hash": "af5f4f75ae",
+    "started_at": "2026-06-28T18:23:44",
+    "last_at": "2026-07-02T05:47:37"
+  },
+  "win_rates": {
+    "run1": [
+      {
+        "opponent_elo": 600,
+        "phase": "baseline",
+        "games": 10.0,
+        "win_rate": 0.4,
+        "win_lo95": 0.1682,
+        "win_hi95": 0.6873,
+        "avg_moves_to_win": 45.5
+      },
+      {
+        "opponent_elo": 600,
+        "phase": "cognimax",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 19.4
+      },
+      {
+        "opponent_elo": 1300,
+        "phase": "baseline",
+        "games": 10.0,
+        "win_rate": 0.4,
+        "win_lo95": 0.1682,
+        "win_hi95": 0.6873,
+        "avg_moves_to_win": 50.5
+      },
+      {
+        "opponent_elo": 1300,
+        "phase": "cognimax",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 26.9
+      },
+      {
+        "opponent_elo": 1500,
+        "phase": "baseline",
+        "games": 10.0,
+        "win_rate": 0.7,
+        "win_lo95": 0.3968,
+        "win_hi95": 0.8922,
+        "avg_moves_to_win": 35.4286
+      },
+      {
+        "opponent_elo": 1500,
+        "phase": "cognimax",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 29.7
+      },
+      {
+        "opponent_elo": 1700,
+        "phase": "baseline",
+        "games": 10.0,
+        "win_rate": 0.7,
+        "win_lo95": 0.3968,
+        "win_hi95": 0.8922,
+        "avg_moves_to_win": 46.0
+      },
+      {
+        "opponent_elo": 1700,
+        "phase": "cognimax",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 33.6
+      },
+      {
+        "opponent_elo": 1900,
+        "phase": "baseline",
+        "games": 10.0,
+        "win_rate": 0.8,
+        "win_lo95": 0.4902,
+        "win_hi95": 0.9433,
+        "avg_moves_to_win": 36.75
+      },
+      {
+        "opponent_elo": 1900,
+        "phase": "cognimax",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 29.9
+      }
+    ],
+    "run2": [
+      {
+        "opponent_elo": 600,
+        "phase": "baseline",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 23.6
+      },
+      {
+        "opponent_elo": 600,
+        "phase": "cognimax",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 21.6
+      },
+      {
+        "opponent_elo": 800,
+        "phase": "baseline",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 25.8
+      },
+      {
+        "opponent_elo": 800,
+        "phase": "cognimax",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 24.8
+      },
+      {
+        "opponent_elo": 1000,
+        "phase": "baseline",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 35.7
+      },
+      {
+        "opponent_elo": 1000,
+        "phase": "cognimax",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 25.2
+      },
+      {
+        "opponent_elo": 1200,
+        "phase": "baseline",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 32.2
+      },
+      {
+        "opponent_elo": 1200,
+        "phase": "cognimax",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 24.8
+      },
+      {
+        "opponent_elo": 1400,
+        "phase": "baseline",
+        "games": 10.0,
+        "win_rate": 0.9,
+        "win_lo95": 0.5958,
+        "win_hi95": 0.9821,
+        "avg_moves_to_win": 34.2222
+      },
+      {
+        "opponent_elo": 1400,
+        "phase": "cognimax",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 26.8
+      },
+      {
+        "opponent_elo": 1600,
+        "phase": "baseline",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 45.7
+      },
+      {
+        "opponent_elo": 1600,
+        "phase": "cognimax",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 34.0
+      },
+      {
+        "opponent_elo": 1800,
+        "phase": "baseline",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 40.2
+      },
+      {
+        "opponent_elo": 1800,
+        "phase": "cognimax",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 26.2
+      },
+      {
+        "opponent_elo": 2000,
+        "phase": "baseline",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 39.4
+      },
+      {
+        "opponent_elo": 2000,
+        "phase": "cognimax",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 31.8
+      }
+    ],
+    "run3": [
+      {
+        "opponent_elo": 600,
+        "phase": "baseline",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 20.8
+      },
+      {
+        "opponent_elo": 600,
+        "phase": "cognimax",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 19.8
+      },
+      {
+        "opponent_elo": 800,
+        "phase": "baseline",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 25.6
+      },
+      {
+        "opponent_elo": 800,
+        "phase": "cognimax",
+        "games": 10.0,
+        "win_rate": 0.9,
+        "win_lo95": 0.5958,
+        "win_hi95": 0.9821,
+        "avg_moves_to_win": 22.1111
+      },
+      {
+        "opponent_elo": 1000,
+        "phase": "baseline",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 27.6
+      },
+      {
+        "opponent_elo": 1000,
+        "phase": "cognimax",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 25.3
+      },
+      {
+        "opponent_elo": 1200,
+        "phase": "baseline",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 28.6
+      },
+      {
+        "opponent_elo": 1200,
+        "phase": "cognimax",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 23.5
+      },
+      {
+        "opponent_elo": 1400,
+        "phase": "baseline",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 30.5
+      },
+      {
+        "opponent_elo": 1400,
+        "phase": "cognimax",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 26.4
+      },
+      {
+        "opponent_elo": 1600,
+        "phase": "baseline",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 37.4
+      },
+      {
+        "opponent_elo": 1600,
+        "phase": "cognimax",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 30.2
+      },
+      {
+        "opponent_elo": 1800,
+        "phase": "baseline",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 27.6
+      },
+      {
+        "opponent_elo": 1800,
+        "phase": "cognimax",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 24.7
+      },
+      {
+        "opponent_elo": 2000,
+        "phase": "baseline",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 34.3
+      },
+      {
+        "opponent_elo": 2000,
+        "phase": "cognimax",
+        "games": 10.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.7225,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 32.8
+      }
+    ],
+    "run4": [
+      {
+        "opponent_elo": 600,
+        "phase": "baseline",
+        "games": 100.0,
+        "win_rate": 0.99,
+        "win_lo95": 0.9455,
+        "win_hi95": 0.9982,
+        "avg_moves_to_win": 23.7172
+      },
+      {
+        "opponent_elo": 600,
+        "phase": "cognimax",
+        "games": 100.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.963,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 21.9
+      },
+      {
+        "opponent_elo": 800,
+        "phase": "baseline",
+        "games": 100.0,
+        "win_rate": 0.97,
+        "win_lo95": 0.9155,
+        "win_hi95": 0.9897,
+        "avg_moves_to_win": 27.2887
+      },
+      {
+        "opponent_elo": 800,
+        "phase": "cognimax",
+        "games": 100.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.963,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 23.47
+      },
+      {
+        "opponent_elo": 1000,
+        "phase": "baseline",
+        "games": 100.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.963,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 27.21
+      },
+      {
+        "opponent_elo": 1000,
+        "phase": "cognimax",
+        "games": 100.0,
+        "win_rate": 0.99,
+        "win_lo95": 0.9455,
+        "win_hi95": 0.9982,
+        "avg_moves_to_win": 24.7374
+      },
+      {
+        "opponent_elo": 1200,
+        "phase": "baseline",
+        "games": 100.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.963,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 31.1
+      },
+      {
+        "opponent_elo": 1200,
+        "phase": "cognimax",
+        "games": 100.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.963,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 25.56
+      },
+      {
+        "opponent_elo": 1400,
+        "phase": "baseline",
+        "games": 100.0,
+        "win_rate": 0.97,
+        "win_lo95": 0.9155,
+        "win_hi95": 0.9897,
+        "avg_moves_to_win": 33.6082
+      },
+      {
+        "opponent_elo": 1400,
+        "phase": "cognimax",
+        "games": 100.0,
+        "win_rate": 0.99,
+        "win_lo95": 0.9455,
+        "win_hi95": 0.9982,
+        "avg_moves_to_win": 27.404
+      },
+      {
+        "opponent_elo": 1600,
+        "phase": "baseline",
+        "games": 100.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.963,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 32.97
+      },
+      {
+        "opponent_elo": 1600,
+        "phase": "cognimax",
+        "games": 100.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.963,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 26.37
+      },
+      {
+        "opponent_elo": 1800,
+        "phase": "baseline",
+        "games": 100.0,
+        "win_rate": 0.98,
+        "win_lo95": 0.93,
+        "win_hi95": 0.9945,
+        "avg_moves_to_win": 36.2245
+      },
+      {
+        "opponent_elo": 1800,
+        "phase": "cognimax",
+        "games": 100.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.963,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 28.4
+      },
+      {
+        "opponent_elo": 2000,
+        "phase": "baseline",
+        "games": 100.0,
+        "win_rate": 0.95,
+        "win_lo95": 0.8882,
+        "win_hi95": 0.9785,
+        "avg_moves_to_win": 40.0842
+      },
+      {
+        "opponent_elo": 2000,
+        "phase": "cognimax",
+        "games": 100.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.963,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 26.08
+      }
+    ],
+    "run5": [
+      {
+        "opponent_elo": 600,
+        "phase": "baseline",
+        "games": 80.0,
+        "win_rate": 0.9875,
+        "win_lo95": 0.9325,
+        "win_hi95": 0.9978,
+        "avg_moves_to_win": 20.4304
+      },
+      {
+        "opponent_elo": 600,
+        "phase": "cognimax",
+        "games": 80.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.9542,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 16.475
+      },
+      {
+        "opponent_elo": 1000,
+        "phase": "baseline",
+        "games": 80.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.9542,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 24.875
+      },
+      {
+        "opponent_elo": 1000,
+        "phase": "cognimax",
+        "games": 80.0,
+        "win_rate": 1.0,
+        "win_lo95": 0.9542,
+        "win_hi95": 1.0,
+        "avg_moves_to_win": 19.3375
+      }
+    ],
+    "run6": []
+  },
+  "accuracy_caveat": {
+    "engine_acpl_mean": 62.4,
+    "engine_acpl_median": 56.6,
+    "engine_acpl_max": 509.5,
+    "engine_accuracy_mean": 7.1,
+    "engine_accuracy_max": 69.0,
+    "quick_eval_nodes": 10000,
+    "caveat": "engine_accuracy/opponent_accuracy are computed from ACPL against a 10,000-node (~depth 4-5) quick-eval reference, not a stable deep search. The resulting ACPL values (mean 62.4cp, max 509.5cp in Run 4) are far too high to be consistent with the engines' actual >=95% win rates at depth-8 search, indicating eval noise rather than genuine move quality. Do not cite these fields as accuracy figures."
+  },
+  "chosen_blunder_prob_by_band_run4": [
+    {
+      "opponent_elo": 600,
+      "mean_chosen_blunder_prob": 0.2665
+    },
+    {
+      "opponent_elo": 800,
+      "mean_chosen_blunder_prob": 0.2943
+    },
+    {
+      "opponent_elo": 1000,
+      "mean_chosen_blunder_prob": 0.2883
+    },
+    {
+      "opponent_elo": 1200,
+      "mean_chosen_blunder_prob": 0.3273
+    },
+    {
+      "opponent_elo": 1400,
+      "mean_chosen_blunder_prob": 0.3278
+    },
+    {
+      "opponent_elo": 1600,
+      "mean_chosen_blunder_prob": 0.3169
+    },
+    {
+      "opponent_elo": 1800,
+      "mean_chosen_blunder_prob": 0.3477
+    },
+    {
+      "opponent_elo": 2000,
+      "mean_chosen_blunder_prob": 0.3762
+    }
+  ],
+  "decision_blunder_rate_run4": [
+    {
+      "decision": "safe",
+      "n": 13074,
+      "rate": 0.2267
+    },
+    {
+      "decision": "trap_rejected",
+      "n": 2152,
+      "rate": 0.842
+    },
+    {
+      "decision": "trap_played",
+      "n": 311,
+      "rate": 0.701
+    }
+  ],
+  "coverage_by_band_run4": [
+    {
+      "opponent_elo": 600,
+      "coverage": 0.7652
+    },
+    {
+      "opponent_elo": 800,
+      "coverage": 0.8333
+    },
+    {
+      "opponent_elo": 1000,
+      "coverage": 0.8504
+    },
+    {
+      "opponent_elo": 1200,
+      "coverage": 0.8448
+    },
+    {
+      "opponent_elo": 1400,
+      "coverage": 0.8639
+    },
+    {
+      "opponent_elo": 1600,
+      "coverage": 0.8687
+    },
+    {
+      "opponent_elo": 1800,
+      "coverage": 0.8843
+    },
+    {
+      "opponent_elo": 2000,
+      "coverage": 0.8982
+    }
+  ],
+  "coverage_vs_effect_size_run4": {
+    "spearman_rho": 0.6905,
+    "p_value": 0.058,
+    "n": 8
+  },
+  "acpl_comparison_run4": {
+    "engine_acpl": [
+      {
+        "opponent_elo": 600,
+        "baseline_mean": 78.6,
+        "cognimax_mean": 72.5,
+        "p_value": 0.4321,
+        "significant": false
+      },
+      {
+        "opponent_elo": 800,
+        "baseline_mean": 73.2,
+        "cognimax_mean": 69.4,
+        "p_value": 0.4985,
+        "significant": false
+      },
+      {
+        "opponent_elo": 1000,
+        "baseline_mean": 70.4,
+        "cognimax_mean": 61.8,
+        "p_value": 0.0166,
+        "significant": true
+      },
+      {
+        "opponent_elo": 1200,
+        "baseline_mean": 63.3,
+        "cognimax_mean": 59.5,
+        "p_value": 0.5691,
+        "significant": false
+      },
+      {
+        "opponent_elo": 1400,
+        "baseline_mean": 60.5,
+        "cognimax_mean": 55.0,
+        "p_value": 0.1682,
+        "significant": false
+      },
+      {
+        "opponent_elo": 1600,
+        "baseline_mean": 57.1,
+        "cognimax_mean": 57.6,
+        "p_value": 0.6823,
+        "significant": false
+      },
+      {
+        "opponent_elo": 1800,
+        "baseline_mean": 58.9,
+        "cognimax_mean": 53.4,
+        "p_value": 0.181,
+        "significant": false
+      },
+      {
+        "opponent_elo": 2000,
+        "baseline_mean": 52.6,
+        "cognimax_mean": 55.0,
+        "p_value": 0.1806,
+        "significant": false
+      }
+    ],
+    "opponent_acpl": [
+      {
+        "opponent_elo": 600,
+        "baseline_mean": 119.4,
+        "cognimax_mean": 112.8,
+        "p_value": 0.7113,
+        "significant": false
+      },
+      {
+        "opponent_elo": 800,
+        "baseline_mean": 105.5,
+        "cognimax_mean": 105.9,
+        "p_value": 0.897,
+        "significant": false
+      },
+      {
+        "opponent_elo": 1000,
+        "baseline_mean": 103.4,
+        "cognimax_mean": 95.2,
+        "p_value": 0.143,
+        "significant": false
+      },
+      {
+        "opponent_elo": 1200,
+        "baseline_mean": 89.8,
+        "cognimax_mean": 91.7,
+        "p_value": 0.6743,
+        "significant": false
+      },
+      {
+        "opponent_elo": 1400,
+        "baseline_mean": 83.3,
+        "cognimax_mean": 78.5,
+        "p_value": 0.451,
+        "significant": false
+      },
+      {
+        "opponent_elo": 1600,
+        "baseline_mean": 81.9,
+        "cognimax_mean": 84.7,
+        "p_value": 0.6574,
+        "significant": false
+      },
+      {
+        "opponent_elo": 1800,
+        "baseline_mean": 80.5,
+        "cognimax_mean": 76.9,
+        "p_value": 0.4082,
+        "significant": false
+      },
+      {
+        "opponent_elo": 2000,
+        "baseline_mean": 70.7,
+        "cognimax_mean": 82.7,
+        "p_value": 0.0029,
+        "significant": true
+      }
+    ],
+    "n_significant": 2,
+    "n_total_comparisons": 16
+  }
+}
