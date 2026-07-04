@@ -949,4 +949,4 @@ Note: the engine-rule change between Run 2 (pure argmax) and Sweep 1 / Run 3 (EV
 
 ---
 
-*Document written 2026-06-16. Data sources: `cognimax_results_run1/`, `cognimax_results_run2/`, `cognimax_run/run3/`, `cognimax_run/run4/`, `cognimax_results_sweep1/`, `cognimax_results_sweep2/`, `local_analysis/out/FINDINGS.md`, `local_analysis/out/RUN3_DESIGN.md`, `local_analysis/out/sweep1_analysis.md`, `local_analysis/out/sweep2_crosscheck.md`, `plan.md`, `essay.md`.*
+*Document written 2026-06-16, updated through Run 5/6. Data sources: `cognimax_run/run1/` through `cognimax_run/run6/`, `cognimax_run/sweep1/`, `cognimax_run/sweep2/`, `local_analysis/out/FINDINGS.md`, `local_analysis/out/RUN3_DESIGN.md`, `local_analysis/out/sweep1_analysis.md`, `local_analysis/out/sweep2_crosscheck.md`, `docs/plan.md`.*

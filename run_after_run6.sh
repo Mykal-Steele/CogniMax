@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run this after Run 6 finishes.
-# Verifies run6/summary.json exists, patches config for Run 7, runs Run 7, generates report.
+# Verifies run6/summary.json exists, patches config for Run 7, runs Run 7.
 
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -25,8 +25,4 @@ if [[ ! -f cognimax_run/run7/summary.json ]]; then
 fi
 
 echo ""
-echo "=== Generating REPORT6.html ==="
-$VENV gen_report6.py
-
-echo ""
-echo "Done. Open REPORT6.html in your browser."
+echo "Done. Run report/build_docx_report.py to fold Run 7 into the report."
