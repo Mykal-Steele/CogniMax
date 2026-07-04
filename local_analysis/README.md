@@ -5,6 +5,10 @@ Run any script with: `local_analysis/.venv-maia/bin/python local_analysis/<scrip
 
 Stockfish is at `local_analysis/stockfish/stockfish-ubuntu-x86-64-avx2`.
 
+Most scripts hardcode an absolute path to the run they read (e.g.
+`RUN = "/home/oakar/Projects/CogniMax/cognimax_run/run4"`) near the top of the file.
+Edit that constant if running on a different machine or against a different run.
+
 ---
 
 ## Analysis tools, Run 2 (first valid baseline)
@@ -34,7 +38,7 @@ These ran against Run 2 and are kept as-is, they're a distinct historical datase
 | `objectivity_loss_run4.py` | How much objective evaluation CogniMax gives up per move, and whether it pays off | `out/objectivity_loss_run4.md` |
 | `win_rate_and_survival.py` | Win rate plus Kaplan-Meier survival curves | `out/win_rate_and_survival_run4.md` |
 | `lambda_sweep_mtw.py` | Moves-to-win by lambda setting from the internal risk-factor sweep | `out/lambda_sweep_mtw.md` |
-| `lichess_offline_eval.py` | Retrospective check against real Lichess games | `out/lichess_offline_eval.md` |
+| `lichess_offline_eval.py` | Retrospective check against real Lichess games (currently runs in **simulation mode** with a planted effect, not real Lichess data yet, see `docs/continuation_plan.md`) | `out/lichess_offline_eval.md` |
 
 *`bootstrap_ab.py`, `power_analysis.py`, and `predictor_calibration.py` were updated in place to point at Run 4, run the same file for either run by editing the `RUN` constant at the top.
 
