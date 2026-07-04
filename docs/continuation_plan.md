@@ -337,14 +337,20 @@ KM log-rank at all 8 bands (all games, non-wins censored). Secondary: advantage 
 
 ### Calibration gate (run BEFORE the full 300 games)
 
-Study A verified ECE = 0.013–0.025 at 600–2000. Run 50-position calibration check:
+Study A (run2, N=1925) reported ECE = 0.013–0.025 at 600–2000, but that used the
+original PROB_THRESHOLD=0.02. The current engine (run3 onward, PROB_THRESHOLD=0.05,
+which is what run4 and Run 7 actually use) has its own recomputed calibration in
+`local_analysis/out/predictor_calibration_run4.md` (N=18195): ECE = 0.027–0.047 at
+600–2000, roughly double Study A's run2-era figure. Use the run4 numbers, not
+Study A's, as the baseline run4 actually relied on. Run 50-position calibration check:
 1. Sample 50 positions each from maia3-5m at 2200/2400/2600
 2. Measure coverage and ECE
 3. **Gate (S7 revised):** if coverage < **76.5%** at 2200 (= run4 baseline at 600, the
    weakest verified band) OR ECE > 0.05 at any new band, maia3-5m predictions are
    weaker than what run4 relied on — report as limitation, do not run full experiment.
    The original 90% threshold was arbitrary and far above the 76.5% that already
-   supported run4's significant results.
+   supported run4's significant results. (The 0.05 gate still sits above run4's own
+   0.027–0.047 range, so it remains a meaningful cutoff even with the corrected baseline.)
 
 ### Configuration
 
