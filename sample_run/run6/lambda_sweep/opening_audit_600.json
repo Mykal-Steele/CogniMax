@@ -1,0 +1,26 @@
+[
+ {
+  "line": [
+   "a2a3",
+   "a7a5",
+   "a1a2",
+   "b7b5",
+   "b1c3",
+   "a5a4"
+  ],
+  "eval_cp": -194,
+  "rejected": true
+ },
+ {
+  "line": [
+   "a2a3",
+   "a7a5",
+   "a3a4",
+   "b8a6",
+   "a1a2",
+   "a8b8"
+  ],
+  "eval_cp": 68,
+  "rejected": false
+ }
+]

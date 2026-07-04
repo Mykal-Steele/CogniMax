@@ -1,0 +1,161 @@
+{
+  "run_id": "run6",
+  "config_hash": "af5f4f75ae",
+  "versions": {
+    "python": "3.12.13",
+    "python_chess": "1.11.2",
+    "torch": "2.12.0+cpu",
+    "stockfish": "nonexistent",
+    "maia_model": "maia3-5m",
+    "seed": 42
+  },
+  "conditions": [
+    {
+      "opponent_elo": 600,
+      "baseline": {
+        "opponent_elo": 600.0,
+        "games": 2.0,
+        "wins": 0.0,
+        "draws": 2.0,
+        "losses": 0.0,
+        "win_rate": 0.0,
+        "win_lo95": 0.0,
+        "win_hi95": 0.6576,
+        "score": 0.5,
+        "avg_moves_to_win": null,
+        "traps_played": 0.0,
+        "traps_rejected": 0.0
+      },
+      "cognimax": {
+        "opponent_elo": 600.0,
+        "games": 2.0,
+        "wins": 0.0,
+        "draws": 2.0,
+        "losses": 0.0,
+        "win_rate": 0.0,
+        "win_lo95": 0.0,
+        "win_hi95": 0.6576,
+        "score": 0.5,
+        "avg_moves_to_win": null,
+        "traps_played": 6.0,
+        "traps_rejected": 4.0
+      }
+    },
+    {
+      "opponent_elo": 1900,
+      "baseline": {
+        "opponent_elo": 1900.0,
+        "games": 2.0,
+        "wins": 0.0,
+        "draws": 2.0,
+        "losses": 0.0,
+        "win_rate": 0.0,
+        "win_lo95": 0.0,
+        "win_hi95": 0.6576,
+        "score": 0.5,
+        "avg_moves_to_win": null,
+        "traps_played": 0.0,
+        "traps_rejected": 0.0
+      },
+      "cognimax": {
+        "opponent_elo": 1900.0,
+        "games": 2.0,
+        "wins": 0.0,
+        "draws": 2.0,
+        "losses": 0.0,
+        "win_rate": 0.0,
+        "win_lo95": 0.0,
+        "win_hi95": 0.6576,
+        "score": 0.5,
+        "avg_moves_to_win": null,
+        "traps_played": 1.0,
+        "traps_rejected": 3.0
+      }
+    }
+  ],
+  "trap_stats": [
+    {
+      "opponent_elo": 600,
+      "decisions": 27,
+      "traps_played": 6,
+      "traps_rejected": 4,
+      "played_per100": 22.2222222222,
+      "considered_per100": 37.037037037,
+      "success_strict_rate": 0.0,
+      "success_any_rate": 0.0,
+      "pred_blunder_p_played": 0.6213166667,
+      "chosen_blunder_p_all": 0.5404185185
+    },
+    {
+      "opponent_elo": 1900,
+      "decisions": 30,
+      "traps_played": 1,
+      "traps_rejected": 3,
+      "played_per100": 3.3333333333,
+      "considered_per100": 13.3333333333,
+      "success_strict_rate": 0.0,
+      "success_any_rate": 0.0,
+      "pred_blunder_p_played": 1.0,
+      "chosen_blunder_p_all": 0.4784766667
+    }
+  ],
+  "pressure_stats": [
+    {
+      "phase": "baseline",
+      "opponent_elo": 600,
+      "opp_moves": 21,
+      "errors": 12,
+      "errors_per100": 57.1428571429
+    },
+    {
+      "phase": "baseline",
+      "opponent_elo": 1900,
+      "opp_moves": 21,
+      "errors": 12,
+      "errors_per100": 57.1428571429
+    },
+    {
+      "phase": "cognimax",
+      "opponent_elo": 600,
+      "opp_moves": 28,
+      "errors": 11,
+      "errors_per100": 39.2857142857
+    },
+    {
+      "phase": "cognimax",
+      "opponent_elo": 1900,
+      "opp_moves": 31,
+      "errors": 14,
+      "errors_per100": 45.1612903226
+    }
+  ],
+  "speed_tests": [
+    {
+      "opponent_elo": 600,
+      "n_cognimax_wins": 0,
+      "n_control_wins": 0,
+      "cognimax_median": null,
+      "control_median": null,
+      "U": null,
+      "p_value": null,
+      "cliffs_delta": null
+    },
+    {
+      "opponent_elo": 1900,
+      "n_cognimax_wins": 0,
+      "n_control_wins": 0,
+      "cognimax_median": null,
+      "control_median": null,
+      "U": null,
+      "p_value": null,
+      "cliffs_delta": null
+    }
+  ],
+  "trend_tests": {
+    "h2_trap_rate_vs_elo": {
+      "spearman_rho": -0.2873524466076957,
+      "p_value": 0.030209211474279393,
+      "n": 57
+    }
+  }
+}

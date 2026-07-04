@@ -1,0 +1,7 @@
+game_id,phase,opponent_elo,engine_color,result,winner,num_moves,num_plies,termination,traps_played,traps_rejected,engine_restarts,duration_sec,started_at,config_hash,engine_acpl,opponent_acpl,engine_accuracy,opponent_accuracy,opening_fen,opening_idx
+baseline_e800_g000,baseline,800,white,1/2-1/2,draw,7,13,threefold_repetition,0,0,0,0.0,2026-06-28T18:20:27,0e57f174f4,20.0,9.0,40.0,66.6,,
+cognimax_e800_g000,cognimax,800,white,1/2-1/2,draw,17,34,threefold_repetition,3,4,0,0.2,2026-06-28T18:20:27,0e57f174f4,67.6,54.8,2.3,6.3,,
+candidate_e800_g000,candidate,800,white,1/2-1/2,draw,6,11,threefold_repetition,2,1,0,0.1,2026-06-28T18:20:27,0e57f174f4,119.3,134.8,0.0,0.0,,
+cm_K_PROVOCATIVE_2_e800_g000,cm_K_PROVOCATIVE_2,800,white,1/2-1/2,draw,17,34,threefold_repetition,3,4,0,0.2,2026-06-28T18:20:27,0e57f174f4,67.6,54.8,2.3,6.3,,
+baseline_e600_g000,baseline,600,white,1/2-1/2,draw,7,13,threefold_repetition,0,0,0,0.0,2026-06-28T18:20:27,0e57f174f4,20.0,9.0,40.0,66.6,,
+candidate_e600_g000,candidate,600,white,1/2-1/2,draw,7,13,threefold_repetition,6,0,0,0.1,2026-06-28T18:20:27,0e57f174f4,20.0,9.0,40.0,66.6,,

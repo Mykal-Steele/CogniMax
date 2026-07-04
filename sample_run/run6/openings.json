@@ -1,0 +1,17 @@
+[
+ {
+  "opening_idx": 0,
+  "line_uci": [
+   "d2d4",
+   "e7e6",
+   "c2c3",
+   "g7g5",
+   "a2a3",
+   "g5g4",
+   "b2b3",
+   "f8a3"
+  ],
+  "fen": "rnbqk1nr/pppp1p1p/4p3/8/3P2p1/bPP5/4PPPP/RNBQKBNR w KQkq - 0 5",
+  "eval_cp": -53
+ }
+]

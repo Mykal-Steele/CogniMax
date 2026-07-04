@@ -1,0 +1,7 @@
+arm,elo,overrides,games,win_rate,moves_to_win_median,moves_to_win_mean,sec_per_move,traps_played,traps_per100,induced_err_per100,p_vs_default,cliffs_delta_vs_default,p_holm
+baseline,600,control,1,0.0,,,0.0,0,,16.666666666666668,,,
+candidate,600,"{""PROB_THRESHOLD"": 0.05, ""MAX_SACRIFICE"": 0.3}",1,0.0,,,0.014285714285714287,6,85.71428571428571,16.666666666666668,,,
+baseline,800,control,1,0.0,,,0.0,0,,16.666666666666668,,,
+cognimax,800,defaults,1,0.0,,,0.011764705882352941,3,17.647058823529413,41.1764705882353,,,
+candidate,800,"{""PROB_THRESHOLD"": 0.05, ""MAX_SACRIFICE"": 0.3}",1,0.0,,,0.016666666666666666,2,33.333333333333336,100.0,,,
+cm_K_PROVOCATIVE_2,800,"{""K_PROVOCATIVE"": 2}",1,0.0,,,0.011764705882352941,3,17.647058823529413,41.1764705882353,,,

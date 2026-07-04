@@ -1,0 +1,15 @@
+[Event "CogniMax SCES Experiment"]
+[Site "Google Colab"]
+[Date "2026.06.28"]
+[Round "000"]
+[White "CogniMax-SCES"]
+[Black "maia3-800"]
+[Result "1/2-1/2"]
+[GameId "cm_K_PROVOCATIVE_2_e800_g000"]
+[OpponentElo "800"]
+[Phase "cm_K_PROVOCATIVE_2"]
+[Termination "threefold_repetition"]
+[ConfigHash "0e57f174f4"]
+
+1. a4 { [%eval 0.42] trap_rejected(a3) ev_trap=0.689596 ev_safe=0.703584 } 1... a5 { [%eval 1.52] } 2. Ra2 { [%eval -0.9] } 2... Ra6 { [%eval -0.2] } 3. b3 { [%eval -1.44] trap_rejected(Ra1) ev_trap=0.695156 ev_safe=0.792911 } 3... Ra7 { [%eval -0.98] } 4. b4 { [%eval 1.73] trap_played ev=0.695257 blunder_p=0.781 plan: if axb4? (p=64%) then 5. Ra1 } 4... axb4 { [%eval -1.11] } 5. Rb2 { [%eval 0.4] trap_rejected(Ra3) ev_trap=0.556723 ev_safe=0.6442 } 5... Rxa4 { [%eval 1.22] } 6. Nc3 { [%eval 1.36] trap_played ev=0.786849 blunder_p=0.8163 plan: if Ra1? (p=64%) then 7. Ra2 } 6... Ra1 { [%eval -0.7] } 7. Rxb4 { [%eval -1.56] trap_rejected(Na2) ev_trap=0.632064 ev_safe=0.983 } 7... Ra2 { [%eval -0.06] } 8. Rb1 { [%eval 1.94] } 8... Ra1 { [%eval 1.85] } 9. Rxa1 { [%eval -1.66] } 9... b5 { [%eval 2.0] } 10. Ra2 { [%eval 0.43] } 10... b4 { [%eval 1.51] } 11. Ra1 { [%eval -0.38] } 11... b3 { [%eval -1.68] } 12. Ra5 { [%eval 1.18] } 12... b2 { [%eval 0.01] } 13. Ra7 { [%eval 0.21] trap_played ev=0.736732 blunder_p=0.8587 plan: if b1=B? (p=64%) then 14. Ra1 } 13... b1=B { [%eval -1.63] } 14. Ra3 { [%eval 1.97] } 14... Ba2 { [%eval 0.23] } 15. Ra5 { [%eval 1.54] } 15... Bb1 { [%eval -1.63] } 16. Ra3 { [%eval 1.97] } 16... Ba2 { [%eval 0.23] } 17. Ra5 { [%eval 1.54] } 17... Bb1 { [%eval 0.0] } 1/2-1/2
+

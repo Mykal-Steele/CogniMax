@@ -1,0 +1,34 @@
+[Event "CogniMax SCES Experiment"]
+[Site "Google Colab"]
+[Date "2026.06.28"]
+[Round "001"]
+[White "maia3-1900"]
+[Black "Stockfish-d8"]
+[Result "1/2-1/2"]
+[FEN "rnbqk1nr/pppp1p1p/4p3/8/3P2p1/bPP5/4PPPP/RNBQKBNR w KQkq - 0 5"]
+[SetUp "1"]
+[GameId "baseline_e1900_g001"]
+[OpponentElo "1900"]
+[Phase "baseline"]
+[Termination "threefold_repetition"]
+[ConfigHash "af5f4f75ae"]
+
+5. Ra2 { [%eval -0.64] } 5... Bb2 { [%eval -0.02] } 6. Ra1 { [%eval -0.78] } 6... a5 { [%eval 0.8] } 7. Ra2 { [%eval -0.3] } 7... a4 { [%eval 0.96] } 8. Ra1 { [%eval 0.84] } 8... a3 { [%eval -1.5] } 9. Ra2 { [%eval -1.99] } 9... Ra4 { [%eval 0.05] } 10. Ra1 { [%eval 0.19] } 10... a2 { [%eval -0.17] } 11. Rxa2 { [%eval -1.57] } 11... Rxa2 { [%eval 1.31] } 12. Na3 { [%eval 1.86] } 12... Ra1 { [%eval 0.92] } 13. Nb1 { [%eval -1.57] } 13... Ra2 { [%eval 1.31] } 14. Na3 { [%eval 1.86] } 14... Ra1 { [%eval 0.92] } 15. Nb1 { [%eval 0.0] } 1/2-1/2
+
+[Event "CogniMax SCES Experiment"]
+[Site "Google Colab"]
+[Date "2026.06.28"]
+[Round "000"]
+[White "Stockfish-d8"]
+[Black "maia3-1900"]
+[Result "1/2-1/2"]
+[FEN "rnbqk1nr/pppp1p1p/4p3/8/3P2p1/bPP5/4PPPP/RNBQKBNR w KQkq - 0 5"]
+[SetUp "1"]
+[GameId "baseline_e1900_g000"]
+[OpponentElo "1900"]
+[Phase "baseline"]
+[Termination "threefold_repetition"]
+[ConfigHash "af5f4f75ae"]
+
+5. Ra2 { [%eval -0.64] } 5... Bb2 { [%eval -0.02] } 6. Ra1 { [%eval -0.78] } 6... a5 { [%eval 0.8] } 7. Ra2 { [%eval -0.3] } 7... a4 { [%eval 0.96] } 8. Ra1 { [%eval 0.84] } 8... a3 { [%eval -1.5] } 9. Ra2 { [%eval -1.99] } 9... Ra4 { [%eval 0.05] } 10. Ra1 { [%eval 0.19] } 10... a2 { [%eval -0.17] } 11. Rxa2 { [%eval -1.57] } 11... Rxa2 { [%eval 1.31] } 12. Na3 { [%eval 1.86] } 12... Ra1 { [%eval 0.92] } 13. Nb1 { [%eval -1.57] } 13... Ra2 { [%eval 1.31] } 14. Na3 { [%eval 1.86] } 14... Ra1 { [%eval 0.92] } 15. Nb1 { [%eval 0.0] } 1/2-1/2
+
