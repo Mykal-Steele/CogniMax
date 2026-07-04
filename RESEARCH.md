@@ -581,7 +581,7 @@ CogniMax induced more opponent errors per 100 moves than the Stockfish baseline 
 | 1800 | 27.0 | 34.0 | 3620.0 | **0.0007** | +0.261 |
 | 2000 | 23.5 | 37.0 | 1959.0 | **<0.0001** | +0.588 |
 
-Six of eight per-band tests reached p<0.01 (Mann-Whitney, two-sided). The 600-band result did not reach significance (p=0.071), consistent with the local pilot's floor-effect analysis and the broader finding that the advantage is smallest at the lowest Elo.
+Six of eight per-band tests reached p<0.01 (Mann-Whitney, one-sided, testing whether CogniMax wins in fewer moves). The 600-band result did not reach significance (p=0.071), consistent with the local pilot's floor-effect analysis and the broader finding that the advantage is smallest at the lowest Elo.
 
 ### Trend Tests (Run 4)
 
@@ -642,16 +642,18 @@ Config hash: `e2a026ef6c`
 
 | Band | Pairs (both won) | CM median | BL median | Δ median | Wilcoxon p | Holm p | r (rank-biserial) | Verdict |
 |------|-----------------|-----------|-----------|----------|------------|--------|-------------------|---------|
-| Elo 600 | 79/80 | 20.0 | 26.0 | −6.0 | 0.0025 | 0.0050 | −0.380 | **H1a SUPPORTED** |
-| Elo 1000 | 80/80 | 25.0 | 30.0 | −5.0 | 0.0004 | 0.0008 | −0.481 | **H1b SUPPORTED** |
+| Elo 600 | 79/80 | 17.0 | 18.0 | −4.0 | 0.0026 | 0.0026 | −0.376 | **H1a SUPPORTED** |
+| Elo 1000 | 80/80 | 21.0 | 24.0 | −4.0 | 0.0001 | 0.0002 | −0.479 | **H1b SUPPORTED** |
 
-KM log-rank (all games, co-primary at Elo 1000): p = 0.006 — confirms the Run 4 KM finding (p=0.020) at higher power.
+KM log-rank (all games, co-primary at Elo 1000): p = 0.0001 — confirms the Run 4 KM finding (p=0.020) at higher power.
 
 Direction check: negative r means CogniMax is faster (fewer moves). Absolute magnitudes: |r|=0.38 at 600, |r|=0.48 at 1000. Both are medium-to-large effects by Cohen's benchmarks.
 
 Bootstrap 95% CI on median difference:
 - Elo 600: [−6, 0] — CI touches zero, consistent with wide variance in short games; Wilcoxon (rank-based) is the more powerful test
-- Elo 1000: [−8, −3] — CI excludes zero
+- Elo 1000: [−8, −1] — CI excludes zero
+
+(Table regenerated from `local_analysis/out/hypothesis_tests_run5.md`, the authoritative source; an earlier hand-transcription in this section had incorrect medians and p-values.)
 
 **Verdict: H1 confirmed at all 8 bands. Proceed to X0.**
 
@@ -669,7 +671,61 @@ Full design audit: `local_analysis/out/design_audit.md`
 
 ---
 
-## 9. Local Analysis Studies (Run 2–4)
+## 9. Run 6 — Adaptive Lambda Schedule (Interim, In Progress)
+
+### Purpose
+
+Tests whether letting the risk-factor dial (lambda) vary by Elo band, instead of one
+fixed value for all bands, produces a flatter, more evenly significant advantage curve
+than Run 4's fixed lambda=0.
+
+### Config
+
+```
+RUN_ID                 run6
+ELO_BANDS              [600, 800, 1000, 1200, 1400, 1600, 1800, 2000]
+GAMES_PER_CONDITION    100   # 50 openings × 2 colors, paired
+PAIRED                 True
+PAIRED_N_OPENINGS      50
+LAMBDA_SCHEDULE        {600: -16, 800: -4, 1000: 0, 1200: 4, 1400: 8, 1600: 10, 1800: 12, 2000: 12}
+config_hash            af5f4f75ae
+```
+
+### Status
+
+**STALLED, not complete** — halted 2026-07-02 after a system out-of-memory crash, not
+an engine fault. 1,003 of 1,600 planned main games (62.7%): Elo 600–1200 finished (100
+pairs each), Elo 1400 nearly finished (96/97 pairs), Elo 1600 barely started (1 pair
+with both engines winning, too few to test), Elo 1800 and 2000 not started. The
+`lambda_sweep/` companion sub-experiment for this run has no completed games yet either.
+
+### Results (interim, from `local_analysis/out/hypothesis_tests_run6_interim.md`)
+
+| Band | Pairs (both won) | CM median | BL median | Median of paired diffs [95% CI] | Wilcoxon p | Holm p | r (rank-biserial) | Verdict |
+|------|-----------------|-----------|-----------|----------------------------------|------------|--------|--------------------|---------|
+| Elo 600 | 99/100 | 14.0 | 18.0 | −3.0 [−7.0, −1.0] | <0.0001 | 0.0001 | −0.495 | SUPPORTED |
+| Elo 800 | 100/100 | 16.0 | 22.5 | −6.0 [−9.0, −3.0] | <0.0001 | <0.0001 | −0.546 | SUPPORTED |
+| Elo 1000 | 97/100 | 20.0 | 25.0 | −4.0 [−7.0, 0.0] | 0.0132 | 0.0132 | −0.309 | SUPPORTED |
+| Elo 1200 | 100/100 | 20.0 | 26.0 | −6.0 [−9.0, −4.0] | <0.0001 | <0.0001 | −0.580 | SUPPORTED |
+| Elo 1400 | 96/97 | 19.0 | 24.0 | −8.0 [−12.0, −3.5] | <0.0001 | <0.0001 | −0.567 | SUPPORTED |
+| Elo 1600 | 1/5 | — | — | too few pairs to test | — | — | — | not testable yet |
+| Elo 1800 | 0 | — | — | no data | — | — | — | not started |
+| Elo 2000 | 0 | — | — | no data | — | — | — | not started |
+
+All five testable bands are significant, including after Holm correction across the five.
+Moves saved per game (Run 4's fixed lambda=0 over the same five bands, for comparison):
+2.5, 6.0, 2.0, 5.0, 9.0. Run 6's early numbers (using the difference-of-medians framing
+to match that comparison: 4.0, 6.5, 5.0, 6.0, 5.0) sit in a tighter, more even range —
+consistent with the adaptive schedule's goal, though this covers only 5 of 8 bands and
+not yet the high-Elo range where Run 4's largest effects were.
+
+**No conclusion should be drawn from Run 6 as a whole yet.** Rerun
+`local_analysis/analysis/hypothesis_tests_run6.py` once the run is resumed and finishes,
+and update this section with the complete 8-band result.
+
+---
+
+## 10. Local Analysis Studies (Run 2–4)
 
 Between Run 2 and Run 3, a local verification campaign (`local_analysis/`) systematically tested 28 assumptions using decision replay, real Stockfish computations, and bootstrap methods. All key results are in `local_analysis/out/FINDINGS.md`. The studies are summarized here.
 
@@ -867,7 +923,7 @@ The current default (λ=0) was the **slowest arm** at both bands, slower than ev
 
 ---
 
-## 10. Overall Findings and Conclusions
+## 11. Overall Findings and Conclusions
 
 ### H1: Exploitative Advantage Curve
 
@@ -899,7 +955,7 @@ No trap played across all runs produced a logged `trap_success` event. This does
 
 ---
 
-## 11. Open Questions and Roadmap
+## 12. Open Questions and Roadmap
 
 ### Unresolved Structural Questions
 
