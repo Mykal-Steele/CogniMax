@@ -62,7 +62,10 @@ our move (MAX over up to 8 root candidates: from a Stockfish multipv
    win-expectation vs the best move, then take the K_TOP=4 objectively
    best + the K_PROVOCATIVE=4 most provocative of the rest — the trap zone)
   → opponent reply (CHANCE node: maia3 policy at target Elo,
-     pruned at PROB_THRESHOLD = 0.02, renormalized;
+     pruned at PROB_THRESHOLD = 0.05, renormalized (Run 2 and Sweep 1
+     used 0.02; raised from Run 3 onward after Sweep 1 found the more
+     aggressive pruning cut compute by about 39% with no measurable
+     cost to outcomes);
      if pruning empties the list, keep the single top move)
     → our best response (MAX over top-K_INNER=2)
       → Stockfish leaf evaluation (win-expectation, CogniMax's POV)
