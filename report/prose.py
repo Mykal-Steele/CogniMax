@@ -1,5 +1,5 @@
 """Chapter prose for the CogniMax formal report, grounded in RESEARCH.md,
-docs/essay.md, docs/plan.md, and docs/continuation_plan.md. Numbers that
+docs/plan.md, and docs/continuation_plan.md. Numbers that
 data_aggregate.py computed are interpolated here so they cannot drift from
 report_data.json. Style rules for this file: no em dashes, no meta
 commentary about the document itself, short paragraphs, one idea per
@@ -8,7 +8,7 @@ caption already says.
 
 Each function returns a list of (kind, text) tuples that build_docx_report.py
 walks to emit the document: kind is one of "p" (paragraph), "h2", "h3",
-"bullet", "callout" (a highlighted limitation), or "figure".
+"bullet", or "figure".
 """
 import json
 from pathlib import Path
@@ -276,9 +276,16 @@ def system_design():
          "threshold drops to roughly 7%, a long-shot gamble. Run 6 tests "
          "an Elo-dependent schedule for this dial instead of one fixed "
          "value."),
+        ("p",
+         "The three categories just defined (safe, trap rejected, trap "
+         "played) already separate the data sharply: in Run 4, the "
+         "opponent's very next move was itself a mistake after 23% of "
+         "safe moves (n = 13,074), 84% of rejected-trap decisions "
+         "(n = 2,152), and 70% of played traps (n = 311), shown in "
+         "Figure 3.1 below."),
         ("figure", "decision_blunder_rate.png",
          "How often the opponent's reply was itself a mistake, split by "
-         "what kind of decision CogniMax made. See Chapter 5.4."),
+         "what kind of decision CogniMax made."),
     ]
 
 
@@ -353,7 +360,7 @@ def methodology():
          f"against strong ones) changes the shape of the advantage curve, "
          f"using the Run 5 paired protocol at all 8 bands. As of this "
          f"report it is {DATA['run6_completion']['pct_complete']}% "
-         f"complete after a system crash halted it (Chapter 5.5)."),
+         f"complete after a system crash halted it (Section 5.5)."),
         ("h2", "Statistical standards"),
         ("p",
          "The primary outcome is moves to win, not win rate: both engines "
@@ -377,7 +384,7 @@ def methodology():
          "2% setting, maia3's prediction coverage (the fraction of an "
          "opponent's actual replies that fall inside the engine's pruned "
          "candidate set) rose from about 88% at Elo 600 to about 97% at "
-         "Elo 2000, a real, measured gradient. Section 7 reports the same "
+         "Elo 2000, a real, measured gradient. Chapter 7 reports the same "
          "measurement recomputed on Run 4, after the threshold was raised "
          "to 5%, which prunes more aggressively and so shows lower "
          "absolute coverage at every band, the same rising shape. The "
@@ -394,7 +401,10 @@ def results():
         ("p",
          "This chapter covers each hypothesis in turn, then how often a "
          "played trap actually works, and closes with the incomplete "
-         "status of Run 6."),
+         "status of Run 6. Figure 5.1 shows why win rate is not the "
+         "primary outcome here: both engines win 95% or higher at every "
+         "band in Run 4, leaving moves to win as the only measure with "
+         "real room to discriminate between them."),
         ("figure", "win_rate_run4.png",
          "Win rate by Elo band, Run 4. Both engines win nearly every "
          "game, which is why moves to win, not win rate, is the primary "
@@ -402,12 +412,14 @@ def results():
         ("h2", "5.1  H1: the win-speed advantage"),
         ("p",
          f"In Run 4, CogniMax won in fewer moves than the control at all "
-         f"8 Elo bands, reaching significance at 6 of them. The effect "
+         f"8 Elo bands, reaching significance at 6 of them (Figure 5.2). "
+         f"The effect "
          f"grows with Elo: Cliff's delta rises from a negligible "
          f"{r4['speed_tests'][0]['cliffs_delta']:.2f} at Elo 600 (below "
          f"the 0.147 small-effect threshold used in Appendix A) to a "
-         f"large {r4['speed_tests'][-1]['cliffs_delta']:.2f} at Elo 2000, "
-         f"the reverse of the shape the original hypothesis predicted."),
+         f"large {r4['speed_tests'][-1]['cliffs_delta']:.2f} at Elo 2000 "
+         f"(Figure 5.3), the reverse of the shape the original hypothesis "
+         f"predicted."),
         ("figure", "moves_to_win_run4.png",
          "Median moves to win, CogniMax versus control, Run 4. Stars mark "
          "the statistically significant bands."),
@@ -421,9 +433,11 @@ def results():
          "r = -0.376), Elo 1000 at p = 0.0001 (Holm-corrected p = 0.0002, "
          "r = -0.479). A Kaplan-Meier survival analysis at Elo 1000, which "
          "scores every game rather than only wins, independently "
-         "confirmed the result (log-rank p = 0.0001). H1 is now supported "
-         "at all 8 bands tested, shown together below: 6 bands from Run 4 "
-         "directly, and Elo 600 and 1000 from Run 5's paired retest."),
+         "confirmed the result (log-rank p = 0.0001; survival curves for "
+         "all 8 bands are in Figure 5.5). H1 is now supported "
+         "at all 8 bands tested, shown together in Figure 5.4: 6 bands "
+         "from Run 4 directly, and Elo 600 and 1000 from Run 5's paired "
+         "retest."),
         ("figure", "h1_all_bands_final.png",
          "The complete H1 result: all 8 bands, each significant, using "
          "whichever test actually applies to that band."),
@@ -447,7 +461,8 @@ def results():
          f"probability of the chosen move rises slightly with Elo rather "
          f"than falling "
          f"(rho = {r4['trend_tests']['h2_predicted_error_vs_elo']['spearman_rho']:.3f}, "
-         f"p < 0.0001), from 27% at Elo 600 to 38% at Elo 2000. The "
+         f"p < 0.0001), from 27% at Elo 600 to 38% at Elo 2000 "
+         f"(Figure 5.6). The "
          f"effect is small (rho under 0.1) but the sample is large enough "
          f"to rule out noise as the explanation."),
         ("figure", "h2_primary_trend.png",
@@ -458,8 +473,8 @@ def results():
          f"different reason: trap usage is simply flat, not falling "
          f"(rho = {r4['trend_tests']['h2_trap_rate_vs_elo']['spearman_rho']:.3f}, "
          f"p = {r4['trend_tests']['h2_trap_rate_vs_elo']['p_value']:.3f}, "
-         f"n = 20,361). Section 5.4 explains why this is not actually "
-         f"surprising."),
+         f"n = 20,361), as Figure 5.7 shows. Section 5.4 explains why "
+         f"this is not actually surprising."),
         ("figure", "h2_trend.png",
          "H2's secondary measure: trap rate versus Elo, Run 4. No real "
          "trend."),
@@ -484,6 +499,34 @@ def results():
          f"The trap success chart in Section 5.4 shows the same data "
          f"broken out by band: strict success moves between 23% and 54% with no "
          f"consistent direction as Elo rises. H3 is not supported."),
+        ("p",
+         f"A related but distinct quantity is easy to mistake for support "
+         f"of H3 if read on its own: restricted to the same 363 "
+         f"trap-played decisions, the blunder probability CogniMax's own "
+         f"search attached to the anticipated reply at the moment it "
+         f"chose to play the trap falls from a mean of 78% at Elo 600 to "
+         f"63% at Elo 1800 and 2000 (Spearman "
+         f"rho = {r4['trend_tests']['h3_predicted_error_vs_elo']['spearman_rho']:.2f}, "
+         f"p = {r4['trend_tests']['h3_predicted_error_vs_elo']['p_value']:.4f}). "
+         f"That figure is a belief recorded before the move was played, "
+         f"not a measurement of what the opponent then did; it is the "
+         f"same threshold a candidate has to clear against the safe "
+         f"alternative to be classified and played as a trap at all "
+         f"(Chapter 3)."),
+        ("p",
+         "A model can reasonably demand less certainty at higher Elo "
+         "without the traps that clear that lower bar landing any less "
+         "often once played, and the outcome data confirms that is what "
+         "happens here: strict and any-reply success stay flat against "
+         "Elo. Figure 5.8 plots both quantities on the same axis so the "
+         "divergence is visible directly. The declining-confidence trend "
+         "is real and describes how CogniMax calibrates its own "
+         "risk-taking across bands; it is not a second measurement of "
+         "H3, and it does not change the verdict above."),
+        ("figure", "h3_confidence_vs_success.png",
+         "H3's confidence-versus-outcome comparison, Run 4: the engine's "
+         "own pre-move confidence declines with Elo (blue); whether the "
+         "trap actually lands does not (red)."),
         ("h2", "5.4  How often a played trap actually works"),
         ("p",
          "A trap succeeds two ways: strictly, if the opponent's reply "
@@ -492,14 +535,15 @@ def results():
          "have been. Computed directly from the logged game data for "
          "Run 4's 363 played traps, strict success averages 37% (23% to "
          "54% by Elo band) and broad success averages 60% (45% to 75% by "
-         "band). Traps succeed at a real, substantial rate."),
+         "band), broken out by Elo band in Figure 5.9. Traps succeed at "
+         "a real, substantial rate."),
         ("figure", "trap_success_rate.png",
          "Trap success rate by Elo band, Run 4: the exact anticipated "
          "reply, and any reply worse than playing safe."),
         ("p",
-         "The chart above breaks the broad measure down by Elo band "
-         "(grey bars, averaging 60%) alongside the stricter exact-reply "
-         "measure (blue bars, averaging 37%). Neither shows the decline "
+         "The breakdown by band (grey bars for the any-reply measure, "
+         "blue bars for the stricter exact-reply measure) shows the same "
+         "pattern at every Elo level: neither measure shows the decline "
          "with Elo that H3 predicted."),
         ("p",
          "The remaining share of traps, roughly 40% by the any-reply "
@@ -512,9 +556,9 @@ def results():
          "the opponent is more likely to misplay later. Induced opponent "
          "errors, moves that lose at least 0.10 win-expectation, were "
          "measurably higher under CogniMax than under the control at "
-         "every Elo band in Run 4. Discrete trap conversions and this "
-         "steady background pressure are complementary explanations, not "
-         "competing ones."),
+         "every Elo band in Run 4, as Figure 5.10 shows. Discrete trap "
+         "conversions and this steady background pressure are "
+         "complementary explanations, not competing ones."),
         ("figure", "reused_induced_errors.png",
          "Induced opponent error rate, CogniMax versus control, by Elo "
          "band."),
@@ -548,7 +592,8 @@ def results():
         ("p",
          f"Run 6 stands at {DATA['run6_completion']['total_done']} of "
          f"{DATA['run6_completion']['total_target']} planned games "
-         f"({DATA['run6_completion']['pct_complete']}% complete): Elo "
+         f"({DATA['run6_completion']['pct_complete']}% complete), broken "
+         f"down by band in Figure 5.11: Elo "
          f"600 through 1200 finished, Elo 1400 nearly finished (98%), Elo "
          f"1600 barely started (3%), and Elo 1800 and 2000 not started at "
          f"all, after a system out-of-memory crash. No conclusion is "
@@ -581,7 +626,8 @@ def cost_chapter():
          f"milliseconds at the median in Run 4, {r5['baseline_median_ms']:.0f} "
          f"in Run 5, and {r6['baseline_median_ms']:.0f} in Run 6. CogniMax "
          f"takes {ratio4:.0f} times longer in Run 4, {ratio5:.0f} times "
-         f"longer in Run 5, and {ratio6:.0f} times longer in Run 6, a gap "
+         f"longer in Run 5, and {ratio6:.0f} times longer in Run 6 "
+         f"(Figure 6.1), a gap "
          f"of roughly two and a half to three orders of magnitude, "
          f"consistent with an internal engineering estimate of 500 to "
          f"1000 times."),
@@ -608,8 +654,11 @@ def cost_chapter():
          f"{r4['median_ms']/1000:.1f} seconds by Run 4 (15 June) and "
          f"{r5['median_ms']/1000:.1f} seconds in Run 5 (28 June), before "
          f"settling to {r6['median_ms']/1000:.1f} seconds in the "
-         f"incomplete Run 6. The largest jump is between Run 3 and Run 4, "
-         f"where the current trap-search machinery went into full effect."),
+         f"incomplete Run 6 (Figure 6.2, left). The largest jump is "
+         f"between Run 3 and Run 4, "
+         f"where the current trap-search machinery went into full "
+         f"effect, while the right panel of Figure 6.2 shows outcome "
+         f"quality improving on a separate track from this cost trend."),
         ("p",
          "Not all of that rise is explained by search changes alone. "
          "The two hyperparameter sweeps measured this exact default "
@@ -640,7 +689,8 @@ def cost_chapter():
         ("p",
          "The two sweeps measured seconds per move directly for every "
          "tested configuration. Reading that data straight from its "
-         "source CSVs shows search depth as by far the most expensive "
+         "source CSVs, and shown by configuration in Figure 6.3, search "
+         "depth is by far the most expensive "
          "single dial: raising it from 3 to 5 plies increased cost from "
          "about 8 seconds to 49 to 78 seconds per move, for a benefit "
          "both sweeps judged not worth the cost. Other parameters, such "
@@ -685,7 +735,8 @@ def discussion():
          "higher skill."),
         ("p",
          "Both explanations fit the data and are not mutually exclusive. "
-         "A Spearman correlation between per-band coverage and per-band "
+         "Figure 7.1 stacks the two trends on the same Elo axis: a "
+         "Spearman correlation between per-band coverage and per-band "
          "effect size is strong and positive (rho = 0.69), just short of "
          "conventional significance at only 8 data points (p = 0.058). "
          "With eight bands the test has little power either way, so this "
@@ -708,7 +759,7 @@ def limitations():
          "item below) and applies to every result in this report. The "
          "rest are narrower."),
         ("h2", "The accuracy metric is unreliable"),
-        ("callout",
+        ("p",
          f"engine_accuracy applies the chess.com formula [6] to centipawn-loss "
          f"values from a shallow, 10,000-node quick evaluation, not the "
          f"deep search the formula assumes. In Run 4 this produces an "
@@ -716,7 +767,9 @@ def limitations():
          f"far too high to be consistent with an engine that wins nearly "
          f"every game at depth 8. The resulting accuracy scores (mean "
          f"{acc['engine_accuracy_mean']} of 100) reflect evaluation noise, "
-         f"not move quality, and are not cited elsewhere in this report."),
+         f"not move quality, and are not cited elsewhere in this report; "
+         f"the underlying centipawn-loss data is in Figure 8.1, shown for "
+         f"completeness only."),
         ("p",
          f"A Mann-Whitney test comparing baseline and CogniMax on "
          f"engine_acpl and opponent_acpl, separately at each of the 8 "
@@ -727,7 +780,7 @@ def limitations():
          f"indistinguishable on this metric, consistent with the "
          f"evaluation noise described above."),
         ("h2", "Predictor and opponent are the same model"),
-        ("callout",
+        ("p",
          "In every game reported here, maia3 predicts the opponent's "
          "moves and also generates them. When the opponent's policy is "
          "known exactly, an expectimax search that maximizes expected "
@@ -750,11 +803,16 @@ def limitations():
                     "95% or higher), which limits the concern, and the "
                     "Kaplan-Meier check in Run 5 is robust to it since it "
                     "scores every game."),
-        ("bullet", "The 15 openings used through Run 4 were not screened "
-                    "for tactical richness. If they were quiet, CogniMax "
-                    "had less to exploit at every band, which may partly "
-                    "explain why Elo 600 and 1000 were the weakest bands. "
-                    "Run 8 (Chapter 9) tests this directly."),
+        ("bullet", "Run 4's main batch drew games from a large, uncurated "
+                    "pool of openings rather than a fixed, "
+                    "tactically-screened set (a curated 15-opening suite "
+                    "was used only in the smaller, separate lambda sweep, "
+                    "not the primary 1,600-game comparison). If that "
+                    "uncurated pool skewed toward quiet positions, "
+                    "CogniMax had less to exploit at every band, which "
+                    "may partly explain why Elo 600 and 1000 were the "
+                    "weakest bands. Run 8 (Chapter 9) tests this directly "
+                    "with an opening set chosen for tactical complexity."),
         ("figure", "reused_accuracy_acpl.png",
          "Engine and opponent centipawn loss by Elo band, Run 4. Shown "
          "for completeness; see the accuracy caveat above."),
@@ -817,7 +875,7 @@ def future_work():
          "arm, well below the sample size needed to trust a result "
          "(Chapter 4). Both need to be retested at power before being "
          "adopted: raising the reply-pruning threshold from 5% to 8% cut "
-         "measured cost by about 48% with a better, not worse, median "
+         "measured cost by about 27% with a better, not worse, median "
          "moves-to-win in the unpowered data; narrowing the provocative-"
          "candidate count from 4 to 2 cut cost by about 21%, also with a "
          "better unpowered median. A sweep testing these, and a "
@@ -831,7 +889,7 @@ def future_work():
         ("p",
          "The single most repeated expensive step in one move decision "
          "is the inner follow-up search, which runs roughly 45 times per "
-         "move (Chapter 6.1) at a fixed search depth rather than a fixed "
+         "move (Section 6.1) at a fixed search depth rather than a fixed "
          "node budget. Capping it by node count instead, the way the "
          "leaf evaluation already is, is the largest untested lever, but "
          "it changes which follow-up move the engine believes is best at "

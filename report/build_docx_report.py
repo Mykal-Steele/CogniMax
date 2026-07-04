@@ -24,7 +24,6 @@ NAVY = RGBColor(0x0D, 0x2C, 0x54)
 ACCENT = RGBColor(0x15, 0x65, 0xC0)
 DARK = RGBColor(0x22, 0x22, 0x22)
 LINK_COL = "1155CC"
-CALLOUT_SHADE = "FDEEEC"
 
 
 # ---------------------------------------------------------------------------
@@ -68,15 +67,6 @@ def add_hyperlink(paragraph, url, text, size=None):
     hyperlink.append(run)
     paragraph._p.append(hyperlink)
     return hyperlink
-
-
-def shade_paragraph(paragraph, color_hex):
-    pPr = paragraph._p.get_or_add_pPr()
-    shd = OxmlElement("w:shd")
-    shd.set(qn("w:val"), "clear")
-    shd.set(qn("w:color"), "auto")
-    shd.set(qn("w:fill"), color_hex)
-    pPr.append(shd)
 
 
 def bottom_border(paragraph, color_hex, size=6):
@@ -163,6 +153,11 @@ def add_title_page(doc):
     run3.font.size = Pt(12.5)
     run3.font.bold = True
 
+    p_author = doc.add_paragraph()
+    p_author.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    run_author = p_author.add_run("Oakar Oo")
+    run_author.font.size = Pt(12.5)
+
     p4 = doc.add_paragraph()
     p4.alignment = WD_ALIGN_PARAGRAPH.CENTER
     run4 = p4.add_run(
@@ -242,15 +237,6 @@ def render_block(doc, kind, text):
         doc.add_heading(text, level=3)
     elif kind == "bullet":
         doc.add_paragraph(text, style="List Bullet")
-    elif kind == "callout":
-        p = doc.add_paragraph()
-        p.paragraph_format.left_indent = Inches(0.25)
-        p.paragraph_format.space_before = Pt(6)
-        p.paragraph_format.space_after = Pt(10)
-        p.paragraph_format.keep_together = True
-        run = p.add_run(text)
-        run.font.color.rgb = RGBColor(0x5A, 0x1A, 0x12)
-        shade_paragraph(p, CALLOUT_SHADE)
 
 
 def no_split_row(row):
@@ -260,6 +246,18 @@ def no_split_row(row):
     trPr = row._tr.get_or_add_trPr()
     cant_split = OxmlElement("w:cantSplit")
     trPr.append(cant_split)
+
+
+def _tighten_row(row):
+    # Default paragraph spacing wastes enough vertical space that a table
+    # with 25+ rows (Run 6's, with lambda_schedule) can spill 1-2 rows onto
+    # an otherwise-empty page. Tightening cell spacing keeps every run's
+    # table on a single page.
+    for cell in row.cells:
+        for p in cell.paragraphs:
+            p.paragraph_format.space_before = Pt(0)
+            p.paragraph_format.space_after = Pt(2)
+            p.paragraph_format.line_spacing = 1.0
 
 
 def add_simple_table(doc, headers, rows):
@@ -273,11 +271,13 @@ def add_simple_table(doc, headers, rows):
             for r in p.runs:
                 r.font.bold = True
     no_split_row(table.rows[0])
+    _tighten_row(table.rows[0])
     for row in rows:
         cells = table.add_row().cells
         for i, val in enumerate(row):
             cells[i].text = str(val)
         no_split_row(table.rows[-1])
+        _tighten_row(table.rows[-1])
     keep_table_header(table)
     doc.add_paragraph()
     return table
@@ -305,6 +305,7 @@ def render_chapter(doc, number, title, blocks):
 # ---------------------------------------------------------------------------
 def build():
     doc = Document()
+    doc.core_properties.author = "Oakar Oo"
     setup_styles(doc)
 
     add_title_page(doc)
@@ -379,12 +380,18 @@ def build():
         ("sweep1", "Sweep 1 (hyperparameter search, baseline settings)"),
         ("sweep2", "Sweep 2 (hyperparameter search, baseline settings)"),
     ]
-    for run_dir, label in RUN_LABELS:
+    for i, (run_dir, label) in enumerate(RUN_LABELS):
         cfg_path = REPORT_DIR.parent / "cognimax_run" / run_dir / "config.json"
         if not cfg_path.exists():
             continue
         cfg = json.loads(cfg_path.read_text())
-        doc.add_heading(label, level=3)
+        heading = doc.add_heading(label, level=3)
+        if i > 0:
+            # Run 1's table is short enough to sit under the chapter intro;
+            # every table after that gets its own page so a long one (e.g.
+            # Run 6's, with lambda_schedule) never starts mid-page and
+            # spills onto an otherwise-empty next page.
+            heading.paragraph_format.page_break_before = True
         rows = [[k, str(cfg[k])] for k in CANONICAL_KEYS if k in cfg]
         add_simple_table(doc, ["Parameter", "Value"], rows)
 
