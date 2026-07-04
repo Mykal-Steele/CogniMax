@@ -464,7 +464,7 @@ Write one section explaining the inverted H1 shape:
 - [ ] Set `LAMBDA_SCHEDULE={}`, `ROOT_MULTIPV=12` (match run4)
 - [ ] Upload notebook to Colab, run, download results to `cognimax_run/run5/`
 - [ ] Run paired Wilcoxon + KM log-rank (600 primary Wilcoxon; 1000 co-primary KM+Wilcoxon)
-- [ ] Update RESEARCH.md and REPORT.html
+- [ ] Update RESEARCH.md and the written report (report/out/CogniMax_Research_Report.pdf)
 
 ### Phase 4 — Run 6
 - [ ] Set `LAMBDA_SCHEDULE = {600: -16, 800: -4, 1000: 0, 1200: 4, 1400: 8, 1600: 10, 1800: 12, 2000: 12}`
@@ -482,7 +482,7 @@ Write one section explaining the inverted H1 shape:
 ### Phase 6 — Post-run analysis
 - [ ] Write `trap_success_redef.py` on run4 data
 - [ ] Write mechanistic narrative section
-- [ ] Final RESEARCH.md + REPORT.html rebuild
+- [ ] Final RESEARCH.md update and report rebuild (report/build_docx_report.py)
 
 ---
 
@@ -502,23 +502,23 @@ Write one section explaining the inverted H1 shape:
 
 | Path | What it is |
 |---|---|
-| `cognimax_run/run1–run4/` | Completed experiment data. run4 is the authoritative dataset. |
+| `cognimax_run/run1–run4/` | Completed experiment data. run4 is the primary dataset. |
+| `cognimax_run/run5/` | Completed paired retest at Elo 600/1000. |
+| `cognimax_run/run6/` | Adaptive lambda schedule, stalled at 1003/1600 games after an OOM crash. |
 | `cognimax_run/sweep1–sweep2/` | Completed parameter sweeps. sweep2 is the last completed sweep. |
 | `cognimax_run/logs/` | Session-level logs from all past runs (not per-game) |
-| `experiments/run5–run8/` | Stub READMEs only — no data yet. run5/run6 READMEs are outdated (see §13) |
-| `local_analysis/analysis/` | Re-runnable analysis scripts. run4-targeting scripts are the active ones. |
+| `experiments/run7–run8/` | Stub READMEs only, no data yet, still accurate forward plans. run6's README documents the run already in progress above; run5's plan was folded into RESEARCH.md once Run 5 completed. |
+| `local_analysis/analysis/` | Re-runnable analysis scripts, run2 and run4/5/6-targeting versions coexist as distinct historical datasets. |
 | `local_analysis/validation/` | One-time validation studies (pool ablation, quickeval fidelity, etc.) — already run |
-| `local_analysis/out/` | All analysis outputs. Legacy run2 outputs coexist with run4 outputs. |
+| `local_analysis/out/` | All analysis outputs. Legacy run2 outputs coexist with run4/5/6 outputs; both are real, distinct data. |
 | `local_analysis/stockfish/` | Stockfish 18 binary (`stockfish-ubuntu-x86-64-avx2`) — confirmed works on Arch |
 | `local_analysis/.venv-maia/` | Python venv with maia3, lifelines, statsmodels, tabulate, torch (CPU) |
 | `notebooks/` | Generated ipynb files — do not edit manually, regenerate via `python build_notebook.py` |
 | `sample_run/` | Test harness output from `test_local.py` — not real experiment data, safe to delete |
 | `docs/` | Plan and report files. `plan.md` = original, `continuation_plan.md` = this file |
-| `docs/essay.md` | Narrative write-up (work in progress) |
-| `docs/build_report.py`, `build_report2.py` | REPORT.html generators — run against `cognimax_run/run4/` |
-| `docs/generate_charts.py` | Chart generation for REPORT.html |
-| `build_notebook.py` | Source of truth for all experiment code — generates `notebooks/CogniMax_Experiment.ipynb` |
-| `build_sweep_notebook.py` | Source of truth for sweep code — generates `notebooks/CogniMax_Sweep.ipynb` |
+| `report/` | Full written report pipeline: `prose.py`, `data_aggregate.py`, `build_docx_report.py`, `generate_report_charts.py`; output in `report/out/CogniMax_Research_Report.{docx,pdf}` |
+| `build_notebook.py` | Source of truth for all experiment code — generates `CogniMax_Experiment.ipynb` (copy into `notebooks/` after regenerating) |
+| `build_sweep_notebook.py` | Source of truth for sweep code — generates `CogniMax_Sweep.ipynb` (copy into `notebooks/` after regenerating) |
 
 **Environment quick-start:**
 ```bash
@@ -1238,12 +1238,12 @@ TIER 3 — Validate against real humans (gold standard):
   [ ]  X7: Lichess offline evaluation                (~1 day active, ~3 h Colab)
 
 TIER 4 — Engine extensions (once Tier 2 establishes valid ground):
-  [~]  Run 6: adaptive lambda schedule               (~0.5 days active, ~10 h Colab) — STALLED 2026-07-02 at ~39% (1003/2560 games; bands 600–1200 complete, 1400 near-complete, 1600+ not run) after a system OOM crash killed the process. Needs resume.
+  [~]  Run 6: adaptive lambda schedule               (~0.5 days active, ~10 h Colab) — STALLED 2026-07-02 at ~63% (1003/1600 games; bands 600–1200 complete, 1400 near-complete, 1600 barely started, 1800/2000 not run) after a system OOM crash killed the process. Needs resume.
   [ ]  Run 7: Elo extension to 2200–2600             (~0.5 days active, ~4 h Colab) — user flagged 2026-07-02 as also important, do not treat as low-priority filler; see priority note below
   [ ]  Run 8: curated openings                       (~2 days active, ~6 h Colab)
 
 TIER 5 — Post-run writeup:
-  [ ]  trap_success_redef.py, mechanistic narrative, final REPORT.html rebuild
+  [ ]  trap_success_redef.py, mechanistic narrative, final report rebuild
 ```
 
 ### Priority note (2026-07-02)
@@ -1287,7 +1287,7 @@ ECE > 0.05 at 2200) still applies before committing to the full 300-game run.
 | Run 6 adaptive lambda | λ=−16 at 600 (S6), 8 bands, 100/arm | 2 h config + 3 h analysis | ~10 h | 3 |
 | Run 7 Elo extension | gate at 76.5% coverage (S7), 3 new bands | 3 h + analysis | ~4 h + gate | 2 |
 | Run 8 curated openings | 5 bands + opening prep | 2 days (openings + analysis) | ~6 h | 4 |
-| Post-run writeup | narrative, REPORT.html | 1 day | 0 | 1 |
+| Post-run writeup | narrative, report rebuild | 1 day | 0 | 1 |
 | **Total** | | **~8 days active** | **~75 h Colab** | **~22 calendar days** |
 
 ### Minimum viable result (scientifically defensible paper)
