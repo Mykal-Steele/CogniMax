@@ -8,7 +8,7 @@ import os
 import numpy as np
 import pandas as pd
 
-RUN = "/home/oakar/Projects/CogniMax/cognimax_run/run2"
+RUN = "/home/oakar/Projects/CogniMax/cognimax_run/run4"
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "out")
 B = 5000
@@ -41,7 +41,7 @@ def per_game(frame, col):
 
 
 # ---------- Study A: coverage + calibration gap per band ---------------------
-df = pd.read_csv(os.path.join(OUT, "predictor_calibration.csv"))
+df = pd.read_csv(os.path.join(OUT, "predictor_calibration_run4.csv"))
 cb = df[df.covered & df.blunder_prob.notna()].copy()
 cb["gap"] = cb.blunder_prob - cb.realized_blunder.astype(float)
 
@@ -91,7 +91,7 @@ for thr in (0.05, 0.10, 0.15):
 fres = pd.DataFrame(rows_f).round(4)
 pres = pd.DataFrame(pooled).round(4)
 
-with open(os.path.join(OUT, "bootstrap_ab.md"), "w") as f:
+with open(os.path.join(OUT, "bootstrap_ab_run4.md"), "w") as f:
     f.write(f"# R2a - cluster-bootstrap 95% CIs (games resampled, B={B})\n\n")
     f.write("## Study A: reply coverage and blunder-calibration gap "
             "(pred - real)\n\n" + ares.to_string() + "\n\n")

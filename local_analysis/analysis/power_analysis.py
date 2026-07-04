@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-RUN = "/home/oakar/Projects/CogniMax/cognimax_run/run2"
+RUN = "/home/oakar/Projects/CogniMax/cognimax_run/run4"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out")
 os.makedirs(OUT, exist_ok=True)
 
@@ -81,8 +81,8 @@ ci_note = (f"Win-rate Wilson 95% CI half-width at p={p_mid}: "
            f"n=30 -> ±{wilson_halfwidth(p_mid,30):.2f}, "
            f"n=100 -> ±{wilson_halfwidth(p_mid,100):.2f}")
 
-with open(os.path.join(OUT, "power_analysis.md"), "w") as f:
-    f.write("# Study B - variance & power analysis (run2, old engine)\n\n")
+with open(os.path.join(OUT, "power_analysis_run4.md"), "w") as f:
+    f.write("# Study B - variance & power analysis (run4, N=100/arm)\n\n")
     f.write("moves-to-win statistics use WON games only; delta_mean = "
             "cognimax - baseline (negative = CogniMax faster).\n\n")
     f.write(df.to_string() + "\n\n")
@@ -95,4 +95,4 @@ with open(os.path.join(OUT, "power_analysis.md"), "w") as f:
 print(df.to_string())
 print()
 print(ci_note)
-print("\nWrote", os.path.join(OUT, "power_analysis.md"))
+print("\nWrote", os.path.join(OUT, "power_analysis_run4.md"))

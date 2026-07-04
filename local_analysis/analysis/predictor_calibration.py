@@ -22,7 +22,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-RUN = "/home/oakar/Projects/CogniMax/cognimax_run/run2"
+RUN = "/home/oakar/Projects/CogniMax/cognimax_run/run4"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out")
 os.makedirs(OUT, exist_ok=True)
 
@@ -72,7 +72,7 @@ for r in mv.itertuples():
 
 df = pd.DataFrame(rows)
 ro = pd.DataFrame(reply_obs, columns=["elo", "p", "happened"])
-df.to_csv(os.path.join(OUT, "predictor_calibration.csv"), index=False)
+df.to_csv(os.path.join(OUT, "predictor_calibration_run4.csv"), index=False)
 
 # ---------------------------------------------------------------- summaries
 def wavg(g, col, w="p"):
@@ -148,12 +148,12 @@ for elo, g in ro.groupby("elo"):
 ece = pd.DataFrame(ece, columns=["elo", "reply_ECE"]).set_index("elo").round(4)
 band = band.join(ece)
 
-with open(os.path.join(OUT, "predictor_calibration.md"), "w") as f:
-    f.write("# Study A - predictor & blunder calibration (run2)\n\n")
+with open(os.path.join(OUT, "predictor_calibration_run4.md"), "w") as f:
+    f.write("# Study A - predictor & blunder calibration (run4, N=100/arm)\n\n")
     f.write(f"Decisions analyzed: {len(df)} (CogniMax moves with detail_json "
             f"and an actual opponent reply). Reply observations: {len(ro)}.\n\n")
     f.write("Note: the opponent samples the same maia3 policy the predictor uses, "
-            "so deviation here = truncation (top-20) + pruning (p>=0.02) + "
+            "so deviation here = truncation (top-20) + pruning (p>=0.05) + "
             "renormalization + eval noise, not 'human unpredictability'.\n\n")
     f.write("## Per-band summary\n\n" + band.to_string() + "\n\n")
     f.write("- **coverage**: how often the actual reply was inside the predicted "
@@ -167,4 +167,4 @@ with open(os.path.join(OUT, "predictor_calibration.md"), "w") as f:
 print(band)
 print()
 print(trap_summary)
-print("\nWrote", OUT)
+print("\nWrote", os.path.join(OUT, "predictor_calibration_run4.md"))
