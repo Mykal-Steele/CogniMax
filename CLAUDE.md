@@ -13,6 +13,8 @@ Run locally: `local_analysis/.venv-maia/bin/python run_experiment.py`
 | `REPORT.html` | Visual report with all charts and results |
 | `docs/INSTRUCTIONS.md` | Original experiment instructions |
 | `docs/plan.md` | Research plan |
+| `docs/continuation_plan.md` | Continuation plan — Runs 5–8, phases 1–6, checklist |
+| `docs/speed_optimization_plan.md` | Per-move latency analysis (CogniMax vs control) and a ranked, evidence-cited catalog of speedup levers for a future powered experiment |
 
 ## Data
 All experiment results in `cognimax_run/`: `run1` `run2` `run3` `run4` `sweep1` `sweep2`
