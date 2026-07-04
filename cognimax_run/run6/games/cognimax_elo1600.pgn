@@ -1,0 +1,17 @@
+[Event "CogniMax SCES Experiment"]
+[Site "Google Colab"]
+[Date "2026.07.02"]
+[Round "000"]
+[White "CogniMax-SCES"]
+[Black "maia3-1600"]
+[Result "1-0"]
+[FEN "r1bqkb1r/pp1pppp1/n1p4n/6Np/5P2/7P/PPPPP1P1/RNBQKB1R w KQkq - 2 5"]
+[SetUp "1"]
+[GameId "cognimax_e1600_g000"]
+[OpponentElo "1600"]
+[Phase "cognimax"]
+[Termination "checkmate"]
+[ConfigHash "af5f4f75ae"]
+
+5. e4 { [%eval 0.31] trap_rejected(e3) ev_trap=0.922722 ev_safe=0.942214 } 5... f6 { [%eval 999.97] } 6. Qxh5+ { [%eval 999.98] forced_mate } 6... g6 { [%eval 999.98] } 7. Qxg6+ { [%eval 999.99] forced_mate } 7... Nf7 { [%eval 999.99] } 8. Qxf7# { [%eval 99.0] forced_mate } 1-0
+

@@ -1,0 +1,155 @@
+{
+  "config_hash": "e2a026ef6c",
+  "bands": [
+    600,
+    1000
+  ],
+  "n_openings": 15,
+  "arms": [
+    "control",
+    "cognimax_l-16",
+    "cognimax_l+0",
+    "cognimax_l+16"
+  ],
+  "win_rate": [
+    {
+      "band": 600,
+      "arm": "cognimax_l+0",
+      "engine_score": 1.0
+    },
+    {
+      "band": 600,
+      "arm": "cognimax_l+16",
+      "engine_score": 1.0
+    },
+    {
+      "band": 600,
+      "arm": "cognimax_l-16",
+      "engine_score": 1.0
+    },
+    {
+      "band": 600,
+      "arm": "control",
+      "engine_score": 1.0
+    },
+    {
+      "band": 1000,
+      "arm": "cognimax_l+0",
+      "engine_score": 1.0
+    },
+    {
+      "band": 1000,
+      "arm": "cognimax_l+16",
+      "engine_score": 1.0
+    },
+    {
+      "band": 1000,
+      "arm": "cognimax_l-16",
+      "engine_score": 1.0
+    },
+    {
+      "band": 1000,
+      "arm": "control",
+      "engine_score": 1.0
+    }
+  ],
+  "eval_slope30": [
+    {
+      "band": 600,
+      "arm": "cognimax_l+0",
+      "eval_slope30": 0.0253331196
+    },
+    {
+      "band": 600,
+      "arm": "cognimax_l+16",
+      "eval_slope30": 0.0241360339
+    },
+    {
+      "band": 600,
+      "arm": "cognimax_l-16",
+      "eval_slope30": 0.0198119245
+    },
+    {
+      "band": 600,
+      "arm": "control",
+      "eval_slope30": 0.017482929
+    },
+    {
+      "band": 1000,
+      "arm": "cognimax_l+0",
+      "eval_slope30": 0.0185576555
+    },
+    {
+      "band": 1000,
+      "arm": "cognimax_l+16",
+      "eval_slope30": 0.0216172657
+    },
+    {
+      "band": 1000,
+      "arm": "cognimax_l-16",
+      "eval_slope30": 0.0209913444
+    },
+    {
+      "band": 1000,
+      "arm": "control",
+      "eval_slope30": 0.0178595459
+    }
+  ],
+  "paired_vs_control": [
+    {
+      "band": 600,
+      "arm": "cognimax_l-16",
+      "n_pairs": 30,
+      "mean_delta_slope": 0.0023289955,
+      "effect_size": 0.2289697176,
+      "wilcoxon_p": 0.552085452,
+      "p_holm": 1.0
+    },
+    {
+      "band": 600,
+      "arm": "cognimax_l+0",
+      "n_pairs": 30,
+      "mean_delta_slope": 0.0078501906,
+      "effect_size": 0.2496374074,
+      "wilcoxon_p": 0.358102869,
+      "p_holm": 1.0
+    },
+    {
+      "band": 600,
+      "arm": "cognimax_l+16",
+      "n_pairs": 30,
+      "mean_delta_slope": 0.0066531049,
+      "effect_size": 0.2411487359,
+      "wilcoxon_p": 0.6265970924,
+      "p_holm": 1.0
+    },
+    {
+      "band": 1000,
+      "arm": "cognimax_l-16",
+      "n_pairs": 30,
+      "mean_delta_slope": 0.0031317984,
+      "effect_size": 0.2544359491,
+      "wilcoxon_p": 0.0208498519,
+      "p_holm": 0.1042492595
+    },
+    {
+      "band": 1000,
+      "arm": "cognimax_l+0",
+      "n_pairs": 30,
+      "mean_delta_slope": 0.0006981095,
+      "effect_size": 0.1066518189,
+      "wilcoxon_p": 0.0117629658,
+      "p_holm": 0.0705777947
+    },
+    {
+      "band": 1000,
+      "arm": "cognimax_l+16",
+      "n_pairs": 30,
+      "mean_delta_slope": 0.0037577198,
+      "effect_size": 0.1560241767,
+      "wilcoxon_p": 0.9032264724,
+      "p_holm": 1.0
+    }
+  ],
+  "advantage_curve_trend": []
+}
