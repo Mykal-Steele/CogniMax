@@ -66,7 +66,7 @@ for r in mv.itertuples():
         "p_top1": top_reply["p"],
         "blunder_prob": chosen.get("blunder_prob", np.nan),
         "safe_obj": safe_obj, "val_actual_reply": val_actual,
-        "realized_blunder": (val_actual > safe_obj) if covered else np.nan,
+        "realized_blunder": float(val_actual > safe_obj) if covered else np.nan,
         "ev_chosen": r.ev_chosen,
     })
 
