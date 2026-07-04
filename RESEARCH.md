@@ -602,7 +602,74 @@ H3 is statistically supported with n=100 games: the engine's predicted blunder p
 
 ---
 
-## 8. Local Analysis Studies
+## 8. Run 5 — Paired Top-Up at Elo 600 and 1000
+
+### Purpose
+
+Run 4 found statistically significant speed advantages at 6/8 Elo bands. The two borderline
+bands were Elo 600 (p=0.071, δ=0.121) and Elo 1000 (p=0.096, δ=0.107) — correct direction
+but not significant under Holm correction. The 1000-band was significant under Kaplan-Meier
+log-rank (p=0.020). A power analysis showed ~458 unpaired games needed to confirm the ~2-move
+delta at 600; a paired design achieves 80% power at ~80 pairs. Run 5 uses that paired protocol.
+
+### Config
+
+```
+RUN_ID                 run5
+ELO_BANDS              [600, 1000]
+GAMES_PER_CONDITION    80    # 40 openings × 2 colors
+PAIRED                 True
+PAIRED_N_OPENINGS      40
+LAMBDA                 0.0   # identical to run4
+config_hash            e2a026ef6c
+```
+
+### Paired Protocol
+
+40 unique opening FENs generated via random-play sequences of 8 half-moves, filtered to
+|Stockfish depth-12 eval| ≤ 200 cp. Diversity filter: first 4 moves unique across openings.
+Both arms (CogniMax and Stockfish-depth8 baseline) play every opening from both colors →
+80 matched pairs per band. Primary statistical test: paired Wilcoxon signed-rank.
+
+Opening suite: `cognimax_run/run5/openings.json`
+Config hash: `e2a026ef6c`
+
+### Status
+
+**COMPLETE** — 2026-06-28. 320 games played (80 per arm per band × 2 bands), 99.7% win rate (1 draw).
+
+### Results
+
+| Band | Pairs (both won) | CM median | BL median | Δ median | Wilcoxon p | Holm p | r (rank-biserial) | Verdict |
+|------|-----------------|-----------|-----------|----------|------------|--------|-------------------|---------|
+| Elo 600 | 79/80 | 20.0 | 26.0 | −6.0 | 0.0025 | 0.0050 | −0.380 | **H1a SUPPORTED** |
+| Elo 1000 | 80/80 | 25.0 | 30.0 | −5.0 | 0.0004 | 0.0008 | −0.481 | **H1b SUPPORTED** |
+
+KM log-rank (all games, co-primary at Elo 1000): p = 0.006 — confirms the Run 4 KM finding (p=0.020) at higher power.
+
+Direction check: negative r means CogniMax is faster (fewer moves). Absolute magnitudes: |r|=0.38 at 600, |r|=0.48 at 1000. Both are medium-to-large effects by Cohen's benchmarks.
+
+Bootstrap 95% CI on median difference:
+- Elo 600: [−6, 0] — CI touches zero, consistent with wide variance in short games; Wilcoxon (rank-based) is the more powerful test
+- Elo 1000: [−8, −3] — CI excludes zero
+
+**Verdict: H1 confirmed at all 8 bands. Proceed to X0.**
+
+### Design Notes
+
+Cliff's delta values [95% bootstrap CI] from Run 4 (100 unpaired games each):
+
+| Elo 600 | Elo 800 | Elo 1000 | Elo 1200 | Elo 1400 | Elo 1600 | Elo 1800 | Elo 2000 |
+|---------|---------|----------|----------|----------|----------|----------|----------|
+| 0.12 [−0.04, 0.28] | 0.24 [0.08, 0.39] | 0.11 [−0.05, 0.27] | 0.27 [0.11, 0.42] | 0.28 [0.13, 0.43] | 0.30 [0.15, 0.45] | 0.26 [0.10, 0.42] | 0.59 [0.46, 0.71] |
+
+CIs at Elo 600 and 1000 span zero in the unpaired design — consistent with MW p>0.05 there. These bands were underpowered (n=100, power ~18% for δ≈0.11). Run 5's paired design resolved both.
+
+Full design audit: `local_analysis/out/design_audit.md`
+
+---
+
+## 9. Local Analysis Studies (Run 2–4)
 
 Between Run 2 and Run 3, a local verification campaign (`local_analysis/`) systematically tested 28 assumptions using decision replay, real Stockfish computations, and bootstrap methods. All key results are in `local_analysis/out/FINDINGS.md`. The studies are summarized here.
 
@@ -800,7 +867,7 @@ The current default (λ=0) was the **slowest arm** at both bands, slower than ev
 
 ---
 
-## 9. Overall Findings and Conclusions
+## 10. Overall Findings and Conclusions
 
 ### H1: Exploitative Advantage Curve
 
@@ -832,7 +899,7 @@ No trap played across all runs produced a logged `trap_success` event. This does
 
 ---
 
-## 10. Open Questions and Roadmap
+## 11. Open Questions and Roadmap
 
 ### Unresolved Structural Questions
 
@@ -855,11 +922,14 @@ No trap played across all runs produced a logged `trap_success` event. This does
 
 ### Logging Improvements for Future Runs (per RUN3_DESIGN.md §4)
 
-- Log raw pre-pruning maia top-20 distribution in `detail_json`.
-- Log candidate `ev` to ≥6 decimal places (currently 4-decimal EV ties affected 59% of decisions in replay).
-- Record Stockfish build string, maia3 commit/version, python-chess version in `config.json`.
+Applied in `build_notebook.py` on 2026-06-16 (takes effect from Run 5 onward):
+- **Pre-pruning mass now logged**: `opponent_dist()` accepts `return_mass=True`; `_chance_node()` passes `ppm_out` at root-candidate level; each candidate in `detail_json` now carries `pre_prune_mass` (total maia probability mass before renormalization). Enables decomposing truncation vs pruning coverage loss (Study A deferred item).
+- **EV precision bumped to 6 decimal places**: `ev_chosen`, `ev_best_safe`, `ev_best_trap` in `finish()` and `ev` in the candidate table all use `round(..., 6)` instead of 4. Decision replay on run4 confirmed 4-decimal precision caused tied EV leaders in 44% of contested decisions; 6-decimal logging will sharpen future replays.
+- **LAMBDA_SCHEDULE added**: `LAMBDA_SCHEDULE = {}` in CONFIG cell; `SCESEngine.__init__` reads `band_lam = LAMBDA_SCHEDULE.get(opponent_elo, LAMBDA)` so per-band lambda can be set for Run 6 without changing the global default. Empty dict = bit-for-bit identical to run4.
+
+Still deferred:
 - Derive per-game RNG seeds from `game_id` for deterministic replay.
-- Keep `EV_TIEBREAK_MIN > 0` (MIN=0 disables the mechanism at Elo 2000 entirely).
+- Record Stockfish build string / maia3 commit in `config.json`.
 
 ---
 
@@ -873,6 +943,7 @@ No trap played across all runs produced a logged `trap_success` event. This does
 | Sweep 2 | v2-candidate | Candidate bundle test, K_TOP/K_PROVOCATIVE naming, shape arms |
 | Run 3 | v3-full | Candidate bundle adopted, `k_top`/`k_provocative` active, `risk_factor=0.5`, `lambda=0.0` |
 | Run 4 | v3-full (full) | Identical to Run 3 config, `games_per_condition=100` |
+| Run 5+ | v4-logged | Pre-pruning mass logged, EV 6-decimal, LAMBDA_SCHEDULE wired |
 
 Note: the engine-rule change between Run 2 (pure argmax) and Sweep 1 / Run 3 (EV_TIEBREAK band active) means the two experiments are not directly comparable on trap behavior. Decision-replay forensics confirmed this fingerprint: run2 matched argmax 1,925/1,925; sweep1 matched band rule 205/205 on discriminating decisions.
 
